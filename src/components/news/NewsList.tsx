@@ -5,6 +5,7 @@ import { memo } from 'react';
 
 import type { NewsPost } from '~/cms/content';
 import { NEWS_KINDS } from '~/data/news';
+import { THUMB_SIZES } from '~/styles/media';
 import { date, formatDate, SHORT_DATE } from '~/utils/dates';
 
 import { KIND_COLORS } from './kinds';
@@ -36,7 +37,7 @@ export const NewsList = memo<Props>(({ posts }) => {
               {post.summary}
             </Text>
           </div>
-          <PostBanner post={post} aspect={4 / 3} sizes="88px" decorative className={classes.thumb} />
+          <PostBanner post={post} aspect={4 / 3} sizes={THUMB_SIZES} decorative className={classes.thumb} />
         </Link>
       ))}
     </Stack>

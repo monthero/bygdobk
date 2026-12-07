@@ -6,6 +6,7 @@ import { memo } from 'react';
 import type { NewsPost } from '~/cms/content';
 import { KIND_COLORS, PostBanner } from '~/components/news';
 import { NEWS_KINDS } from '~/data/news';
+import { THUMB_SIZES } from '~/styles/media';
 import { date, formatDate, SHORT_DATE } from '~/utils/dates';
 
 import classes from './LatestList.module.css';
@@ -27,7 +28,7 @@ export const LatestList = memo<{ posts: NewsPost[] }>(({ posts }) => {
               {i18n._(NEWS_KINDS[post.kind])}
             </Badge>
           </Stack>
-          <PostBanner post={post} aspect={4 / 3} sizes="88px" decorative className={classes.thumb} />
+          <PostBanner post={post} aspect={4 / 3} sizes={THUMB_SIZES} decorative className={classes.thumb} />
         </Link>
       ))}
     </Paper>

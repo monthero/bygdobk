@@ -6,6 +6,7 @@ import { memo, type FC } from 'react';
 import { isOngoing, isPast } from '~/cms/calendar';
 import { Clock, HandHeart } from '~/components/ui';
 import { EVENT_KINDS } from '~/data/events';
+import { THUMB_SIZES } from '~/styles/media';
 import { today } from '~/utils/dates';
 import { useShiftCounts } from '~/volunteers/queries';
 
@@ -117,7 +118,9 @@ export const EventCard = memo<Props & { withIcon?: boolean }>(({ event, compact 
         <div className={classes.summary}>
           <EventSummary event={event} compact={compact} />
         </div>
-        {compact && <EventBanner event={event} aspect={4 / 3} sizes="88px" decorative className={classes.thumb} />}
+        {compact && (
+          <EventBanner event={event} aspect={4 / 3} sizes={THUMB_SIZES} decorative className={classes.thumb} />
+        )}
       </Group>
     </Card>
   );
