@@ -4,6 +4,7 @@ import { useDisclosure, useMediaQuery } from '@mantine/hooks';
 import { Outlet, useRouterState, type RouterState } from '@tanstack/react-router';
 import { lazy, Suspense, useEffect, useState, type FC } from 'react';
 
+import { NamePrompt } from '~/components/auth/NamePrompt';
 import { usePreferenceSync } from '~/components/auth/preferences';
 import { useStyleKit } from '~/components/styles';
 import { useAppManifest } from '~/hooks/useInstallApp';
@@ -119,6 +120,7 @@ export const RootLayout: FC = () => {
           <LoginModal />
         </Suspense>
       )}
+      <NamePrompt />
     </>
   );
 };

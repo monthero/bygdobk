@@ -6,7 +6,7 @@ import { Clock, Coffee, Users } from '~/components/ui';
 import { gamesProblem, matchWinner } from '~/shuttlekaos/engine';
 import type { Match, Round, Session, Settings } from '~/shuttlekaos/model';
 
-import { firstName, isMe, matchMinutes, namesOf, playersOf, type PlayerMap } from './labels';
+import { isMe, matchMinutes, namesOf, playersOf, type PlayerMap } from './labels';
 import { PlayerAvatar, PlayerNames } from './People';
 
 import classes from './MatchGrid.module.css';
@@ -109,7 +109,7 @@ type GroupProps = { round: Round; settings: Settings; players: PlayerMap };
 
 const RoundGroup: FC<GroupProps> = ({ round, settings, players }) => {
   const number = round.number;
-  const names = namesOf(playersOf(players, round.resting).map((p) => ({ ...p, name: firstName(p.name) })));
+  const names = namesOf(playersOf(players, round.resting));
   return (
     <section className={classes.group}>
       <div className={classes.groupHead}>

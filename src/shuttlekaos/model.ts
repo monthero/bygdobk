@@ -158,7 +158,9 @@ export type SessionSummaryPage = { total: number; items: SessionSummary[] };
 
 export type PublicSession = Omit<SessionSummary, 'isOwner' | 'isActive' | 'myResult'> & { organizerId: string };
 
-export type AccountMatch = { profileId: string; name: string; avatarUrl: string | null; busy: boolean };
+export type AccountNames = { name: string; firstName: string | null; lastName: string | null };
+
+export type AccountMatch = AccountNames & { profileId: string; avatarUrl: string | null; busy: boolean };
 
 export const SetupProblem = z.enum([
   'tooFewPlayers',

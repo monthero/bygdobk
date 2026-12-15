@@ -958,6 +958,7 @@ msgstr "Palvelimeen ei saada yhteyttä. Tarkista verkkoyhteys."
 #. Button that drops your own volunteer shift
 #. Button that drops your own volunteer shift
 #: src/components/auth/AvatarCropper.tsx
+#: src/components/auth/NameModal.tsx
 #: src/components/events/ShiftBoard.tsx
 #: src/components/ui/ConfirmActions.tsx
 #: src/pages/board/MarkPaidModal.tsx
@@ -1321,6 +1322,10 @@ msgstr "Vuoron tallennus ei onnistunut. Yritä uudelleen."
 msgid "Couldn’t save this to your profile. It still works on this device."
 msgstr "Tätä ei voitu tallentaa profiiliisi. Se toimii silti tällä laitteella."
 
+#: src/components/auth/NameModal.tsx
+msgid "Couldn't save your name. Try again."
+msgstr "Nimen tallennus ei onnistunut. Yritä uudelleen."
+
 #: src/components/auth/avatar.ts
 msgid "Couldn't save your photo. Try again."
 msgstr "Kuvan tallennus ei onnistunut. Yritä uudelleen."
@@ -1614,6 +1619,10 @@ msgstr "Muokkaa tulosta"
 msgid "Edit site content"
 msgstr "Muokkaa sivuston sisältöä"
 
+#: src/components/auth/ProfileCard.tsx
+msgid "Edit your name"
+msgstr "Muokkaa nimeäsi"
+
 #. Badminton level E, from NBF ranking points
 #: src/pages/shuttlekaos/labels.ts
 msgid "Elite. 500+ ranking points, the top of Norway."
@@ -1846,6 +1855,10 @@ msgstr "Lopeta sessio"
 #: src/pages/shuttlekaos/home/SessionCards.tsx
 msgid "Finished"
 msgstr "Päättynyt"
+
+#: src/components/auth/NameModal.tsx
+msgid "First name"
+msgstr "Etunimi"
 
 #: src/pages/shuttlekaos/SettingsSummary.tsx
 msgid "First to {points}"
@@ -2276,6 +2289,10 @@ msgstr "Viimeksi muuttanut {who} · {day}"
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Last date"
 msgstr "Viimeinen päivä"
+
+#: src/components/auth/NameModal.tsx
+msgid "Last name"
+msgstr "Sukunimi"
 
 #: src/pages/shuttlekaos/StandingsTable.tsx
 msgid "Last results, oldest first"
@@ -2979,6 +2996,7 @@ msgid "Not marked as paid: {missedNames}"
 msgstr "Ei merkitty maksetuksi: {missedNames}"
 
 #. Hides the banner that suggests adding ShuttleKaos to the Home screen
+#: src/components/auth/NameModal.tsx
 #: src/pages/shuttlekaos/AddToHome.tsx
 msgid "Not now"
 msgstr "Ei nyt"
@@ -3535,6 +3553,10 @@ msgstr "Pelaajan nimi"
 msgid "Players"
 msgstr "Pelaajat"
 
+#: src/components/auth/NameModal.tsx
+msgid "Players see your first name. Your last name only shows when two people share a first name."
+msgstr "Pelaajat näkevät etunimesi. Sukunimi näkyy vain, jos kahdella on sama etunimi."
+
 #: src/data/photos.ts
 msgid "Players training on the courts at Bygdøhus"
 msgstr "Pelaajat harjoittelevat Bygdøhusin kentillä"
@@ -3962,6 +3984,7 @@ msgstr "Sama pari koko session ajan."
 msgid "Same people and plans, at today's prices. They start as not paid. Period: {period}."
 msgstr "Samat henkilöt ja jäsenyydet tämän päivän hinnoin. Ne ovat aluksi maksamatta. Jakso: {period}."
 
+#: src/components/auth/NameModal.tsx
 #: src/pages/board/MembershipForm.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 #: src/pages/shuttlekaos/OpenSession.tsx
@@ -5203,6 +5226,10 @@ msgstr "Mitä ottaa mukaan"
 msgid "What we store about you, why, and who helps us keep it."
 msgstr "Mitä tietoja sinusta tallennamme, miksi ja kuka auttaa meitä säilyttämään niitä."
 
+#: src/components/auth/NameModal.tsx
+msgid "What's your name?"
+msgstr "Mikä sinun nimesi on?"
+
 #: src/pages/shuttlekaos/SettingsForm.tsx
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "When"
@@ -5394,6 +5421,10 @@ msgstr "Jäsenyytesi ja hakemuksesi samassa paikassa."
 #: src/pages/contact/ContactSection.tsx
 msgid "Your message is on its way to the board."
 msgstr "Viestisi on matkalla hallitukselle."
+
+#: src/components/auth/NameModal.tsx
+msgid "Your name"
+msgstr "Nimesi"
 
 #: src/pages/join/JoinPage.tsx
 msgid "Your pick"

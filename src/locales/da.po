@@ -958,6 +958,7 @@ msgstr "Kan ikke få forbindelse til serveren. Tjek din forbindelse."
 #. Button that drops your own volunteer shift
 #. Button that drops your own volunteer shift
 #: src/components/auth/AvatarCropper.tsx
+#: src/components/auth/NameModal.tsx
 #: src/components/events/ShiftBoard.tsx
 #: src/components/ui/ConfirmActions.tsx
 #: src/pages/board/MarkPaidModal.tsx
@@ -1321,6 +1322,10 @@ msgstr "Kunne ikke gemme vagten. Prøv igen."
 msgid "Couldn’t save this to your profile. It still works on this device."
 msgstr "Kunne ikke gemme dette på din profil. Det virker stadig på denne enhed."
 
+#: src/components/auth/NameModal.tsx
+msgid "Couldn't save your name. Try again."
+msgstr "Kunne ikke gemme dit navn. Prøv igen."
+
 #: src/components/auth/avatar.ts
 msgid "Couldn't save your photo. Try again."
 msgstr "Kunne ikke gemme dit billede. Prøv igen."
@@ -1614,6 +1619,10 @@ msgstr "Ret resultat"
 msgid "Edit site content"
 msgstr "Redigér indholdet på hjemmesiden"
 
+#: src/components/auth/ProfileCard.tsx
+msgid "Edit your name"
+msgstr "Ret dit navn"
+
 #. Badminton level E, from NBF ranking points
 #: src/pages/shuttlekaos/labels.ts
 msgid "Elite. 500+ ranking points, the top of Norway."
@@ -1846,6 +1855,10 @@ msgstr "Afslut sessionen"
 #: src/pages/shuttlekaos/home/SessionCards.tsx
 msgid "Finished"
 msgstr "Afsluttet"
+
+#: src/components/auth/NameModal.tsx
+msgid "First name"
+msgstr "Fornavn"
 
 #: src/pages/shuttlekaos/SettingsSummary.tsx
 msgid "First to {points}"
@@ -2276,6 +2289,10 @@ msgstr "Senest ændret af {who} · {day}"
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Last date"
 msgstr "Sidste dato"
+
+#: src/components/auth/NameModal.tsx
+msgid "Last name"
+msgstr "Efternavn"
 
 #: src/pages/shuttlekaos/StandingsTable.tsx
 msgid "Last results, oldest first"
@@ -2979,6 +2996,7 @@ msgid "Not marked as paid: {missedNames}"
 msgstr "Ikke markeret som betalt: {missedNames}"
 
 #. Hides the banner that suggests adding ShuttleKaos to the Home screen
+#: src/components/auth/NameModal.tsx
 #: src/pages/shuttlekaos/AddToHome.tsx
 msgid "Not now"
 msgstr "Ikke nu"
@@ -3535,6 +3553,10 @@ msgstr "Spillerens navn"
 msgid "Players"
 msgstr "Spillere"
 
+#: src/components/auth/NameModal.tsx
+msgid "Players see your first name. Your last name only shows when two people share a first name."
+msgstr "Spillerne ser dit fornavn. Efternavnet vises kun, når to har samme fornavn."
+
 #: src/data/photos.ts
 msgid "Players training on the courts at Bygdøhus"
 msgstr "Spillere træner på banerne i Bygdøhus"
@@ -3962,6 +3984,7 @@ msgstr "Samme makker hele sessionen."
 msgid "Same people and plans, at today's prices. They start as not paid. Period: {period}."
 msgstr "Samme personer og medlemskaber, til dagens priser. De starter som ikke betalt. Periode: {period}."
 
+#: src/components/auth/NameModal.tsx
 #: src/pages/board/MembershipForm.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 #: src/pages/shuttlekaos/OpenSession.tsx
@@ -5203,6 +5226,10 @@ msgstr "Det skal du have med"
 msgid "What we store about you, why, and who helps us keep it."
 msgstr "Hvad vi gemmer om dig, hvorfor, og hvem der hjælper os med at passe på det."
 
+#: src/components/auth/NameModal.tsx
+msgid "What's your name?"
+msgstr "Hvad hedder du?"
+
 #: src/pages/shuttlekaos/SettingsForm.tsx
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "When"
@@ -5394,6 +5421,10 @@ msgstr "Dine medlemskaber og anmodninger samlet ét sted."
 #: src/pages/contact/ContactSection.tsx
 msgid "Your message is on its way to the board."
 msgstr "Din besked er på vej til bestyrelsen."
+
+#: src/components/auth/NameModal.tsx
+msgid "Your name"
+msgstr "Dit navn"
 
 #: src/pages/join/JoinPage.tsx
 msgid "Your pick"

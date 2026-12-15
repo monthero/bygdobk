@@ -2,6 +2,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import {
+  ActionIcon,
   Avatar,
   Badge,
   Box,
@@ -16,7 +17,7 @@ import {
 } from '@mantine/core';
 import { useRef, useState, type FC } from 'react';
 
-import { Camera, Trash } from '~/components/ui';
+import { Camera, PencilSimple, Trash } from '~/components/ui';
 import type { User } from '~/stores/auth';
 
 import {
@@ -34,9 +35,9 @@ const MEMBER_LABEL = msg({ message: 'Member', comment: 'Badge: has a club member
 const CAMERA_BADGE = <Camera width={14} height={14} />;
 const OVERLAY_LOADER = { size: 'sm' } as const;
 const OVERLAY_PROPS = { radius: 'xl' } as const;
-type Props = { user: User; isMember: boolean; onPickPhoto: (file: File) => void };
+type Props = { user: User; isMember: boolean; onPickPhoto: (file: File) => void; onEditName: () => void };
 
-export const ProfileCard: FC<Props> = ({ user, isMember, onPickPhoto }) => {
+export const ProfileCard: FC<Props> = ({ user, isMember, onPickPhoto, onEditName }) => {
   const { i18n, t } = useLingui();
   const resetRef = useRef<() => void>(null);
   const [fileError, setFileError] = useState<MessageDescriptor>();
@@ -90,9 +91,21 @@ export const ProfileCard: FC<Props> = ({ user, isMember, onPickPhoto }) => {
             </Box>
             <Stack gap={4} miw={0}>
               <Stack gap={0} miw={0}>
-                <Text fw={600} truncate>
-                  {user.name}
-                </Text>
+                <Group gap={4} wrap="nowrap" miw={0}>
+                  <Text fw={600} truncate>
+                    {user.name}
+                  </Text>
+                  <ActionIcon
+                    variant="subtle"
+                    color="gray"
+                    size="sm"
+                    radius="xl"
+                    aria-label={t`Edit your name`}
+                    onClick={onEditName}
+                  >
+                    <PencilSimple />
+                  </ActionIcon>
+                </Group>
                 <Text size="xs" c="dimmed" truncate>
                   {user.email}
                 </Text>

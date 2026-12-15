@@ -10,8 +10,16 @@ import { Play, Plus, ResponsiveModal } from '~/components/ui';
 import { useIsMobile } from '~/hooks/useIsMobile';
 import { notifyFailed } from '~/pages/board/format';
 import { LoadError } from '~/pages/board/LoadError';
-import { createSession, setupProblem, shortName } from '~/shuttlekaos/engine';
-import { Partners, PlayStyle, Settings, type Pair, type Player, type SessionLocation } from '~/shuttlekaos/model';
+import { accountName, createSession, setupProblem } from '~/shuttlekaos/engine';
+import {
+  Partners,
+  PlayStyle,
+  Settings,
+  type AccountNames,
+  type Pair,
+  type Player,
+  type SessionLocation,
+} from '~/shuttlekaos/model';
 import {
   ShuttleKaosError,
   shuttleKaosErrorMessage,
@@ -111,11 +119,11 @@ const freshIds = ({ players, pairs, location }: Lineup): Lineup => {
 const usesPairs = (settings: Settings) =>
   settings.style === PlayStyle.enum.doubles && settings.partners === Partners.enum.fixed;
 
-type Me = { userId: string; name: string; avatarUrl: string | null };
+type Me = AccountNames & { userId: string; avatarUrl: string | null };
 
-const meAsPlayer = (me: Me): Player => ({
+const meAsPlayer = (me: Me, players: Player[] = []): Player => ({
   id: crypto.randomUUID(),
-  name: shortName(me.name, []),
+  name: accountName(me, players),
   profileId: me.userId,
   avatarUrl: me.avatarUrl,
 });
@@ -143,7 +151,7 @@ const SetupForm: FC<{ initial: Draft; me: Me; prefilled: boolean }> = ({ initial
   const [startingNow, setStartingNow] = useState(false);
 
   const [defaultTitle] = useState(() => {
-    const name = firstName(me.name);
+    const name = me.firstName ?? firstName(me.name);
     return name ? t`${name}'s session` : BRAND;
   });
   const [title, setTitle] = useState(defaultTitle);
@@ -189,7 +197,9 @@ const SetupForm: FC<{ initial: Draft; me: Me; prefilled: boolean }> = ({ initial
   };
 
   const togglePlaying = (notPlaying: boolean) =>
-    changePlayers(notPlaying ? players.filter((p) => p.profileId !== me.userId) : [meAsPlayer(me), ...players]);
+    changePlayers(
+      notPlaying ? players.filter((p) => p.profileId !== me.userId) : [meAsPlayer(me, players), ...players],
+    );
 
   const sessionPairs = fixedPairs ? pairs : EMPTY_PAIRS;
   const canStart = valid && !later && setupProblem(effective, players, sessionPairs) === null;
@@ -548,7 +558,13 @@ export const SetupPage: FC = () => {
   const profile = useProfile();
 
   if (userId && profile.data) {
-    const me: Me = { userId, name: profile.data.name, avatarUrl: profile.data.avatarUrl ?? null };
+    const me: Me = {
+      userId,
+      name: profile.data.name,
+      firstName: profile.data.firstName,
+      lastName: profile.data.lastName,
+      avatarUrl: profile.data.avatarUrl ?? null,
+    };
     if (fra) return <CopiedSetup key={fra} code={fra} me={me} />;
     return siste ? <LastSetup me={me} /> : <FreshSetup me={me} />;
   }

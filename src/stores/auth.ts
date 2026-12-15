@@ -12,6 +12,8 @@ import { useUi } from './ui';
 
 export const User = z.object({
   name: z.string(),
+  firstName: z.string().nullable(),
+  lastName: z.string().nullable(),
   email: z.string(),
   isAdmin: z.boolean(),
   locale: z.enum(LOCALES).nullable().catch(null),

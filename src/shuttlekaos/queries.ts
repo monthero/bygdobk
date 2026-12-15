@@ -9,7 +9,6 @@ import { queryClient } from '~/cms/queryClient';
 import { useSessionUserId } from '~/components/auth/hooks';
 import { getSupabase } from '~/supabase/client';
 
-import { shortLinkedNames } from './engine';
 import {
   Format,
   Level,
@@ -170,7 +169,14 @@ const SummaryList = z.array(
 const SummaryPage = z.object({ total: z.number().int(), items: SummaryList }) satisfies z.ZodType<SessionSummaryPage>;
 
 const AccountList = z.array(
-  z.object({ profileId: z.uuid(), name: z.string(), avatarUrl: z.string().nullable(), busy: z.boolean() }),
+  z.object({
+    profileId: z.uuid(),
+    name: z.string(),
+    firstName: z.string().nullable(),
+    lastName: z.string().nullable(),
+    avatarUrl: z.string().nullable(),
+    busy: z.boolean(),
+  }),
 ) satisfies z.ZodType<AccountMatch[]>;
 
 const Findable = z.boolean();
@@ -294,10 +300,8 @@ const refreshLists = () =>
 
 const refreshAll = () => Promise.all([refreshLists(), queryClient.invalidateQueries({ queryKey: [SESSION_KEY] })]);
 
-const fetchSession = async (code: string) => {
-  const view = MaybeSessionView.parse(await callRpc('shuttlekaos_session', { p_code: code }));
-  return view && { ...view, session: { ...view.session, players: shortLinkedNames(view.session.players) } };
-};
+const fetchSession = async (code: string) =>
+  MaybeSessionView.parse(await callRpc('shuttlekaos_session', { p_code: code }));
 
 const fetchPublic = async (levels: string[]) =>
   PublicList.parse(await callRpc('public_shuttlekaos_sessions', { p_levels: levels }));

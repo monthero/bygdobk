@@ -29,7 +29,9 @@ const fetchProfile = async (id: string) => {
   const supabase = await getSupabase();
   const { data, error } = await supabase
     .from('profiles')
-    .select('name, email, isAdmin:is_admin, locale, colorScheme:color_scheme, avatarUrl:avatar_url')
+    .select(
+      'name, firstName:first_name, lastName:last_name, email, isAdmin:is_admin, locale, colorScheme:color_scheme, avatarUrl:avatar_url',
+    )
     .eq('id', id)
     .single();
   if (error) throw error;

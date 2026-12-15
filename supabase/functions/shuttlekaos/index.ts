@@ -2,10 +2,10 @@ import { withSupabase, type SupabaseContext } from '@supabase/server';
 import { z } from 'zod';
 
 import {
+  accountName,
   gamesProblem,
   setPlayers,
   setupProblem,
-  shortName,
   standings,
   startSession,
 } from '../../../src/shuttlekaos/engine.ts';
@@ -85,7 +85,12 @@ type Written = z.infer<typeof Written>;
 type Outcome = { shareCode: string; session: Session | null; nudge: Nudge | null };
 const DbError = z.object({ code: z.string(), details: z.string().nullish() });
 const Names = z.array(z.string()).catch([]);
-const Profile = z.object({ name: z.string(), avatar_url: z.string().nullable() });
+const Profile = z.object({
+  name: z.string(),
+  firstName: z.string().nullable(),
+  lastName: z.string().nullable(),
+  avatar_url: z.string().nullable(),
+});
 const LocationRow = z.object({
   id: z.uuid(),
   name: z.string(),
@@ -360,12 +365,16 @@ const join = (admin: Admin, userId: string, code: string) =>
     if (row.status !== SessionStatus.enum.open || isIdle(row)) throw new Rejection(ShuttleKaosProblem.enum.locked);
     if (current.players.length >= (current.maxPlayers ?? MAX_PLAYERS))
       throw new Rejection(ShuttleKaosProblem.enum.full);
-    const { data, error } = await admin.from('profiles').select('name, avatar_url').eq('id', userId).single();
+    const { data, error } = await admin
+      .from('profiles')
+      .select('name, firstName:first_name, lastName:last_name, avatar_url')
+      .eq('id', userId)
+      .single();
     if (error) throw error;
     const profile = Profile.parse(data);
     const me: Player = {
       id: crypto.randomUUID(),
-      name: freeName(shortName(profile.name, current.players), current.players),
+      name: freeName(accountName(profile, current.players), current.players),
       profileId: userId,
       avatarUrl: profile.avatar_url,
     };

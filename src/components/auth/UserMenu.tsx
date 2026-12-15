@@ -42,12 +42,14 @@ import { AVATAR_IMAGE_PROPS, loadAvatarCropper } from './avatar';
 import { authErrorMessage } from './errors';
 import { useAuthReady, useIsAdmin, useProfile, useSessionEmail, useSessionUserId } from './hooks';
 import { MyMemberships } from './MyMemberships';
+import { loadNameModal } from './name';
 import { ProfileCard } from './ProfileCard';
 import { RequestCountBadge } from './RequestCountBadge';
 
 import classes from './UserMenu.module.css';
 
 const AvatarCropper = lazy(loadAvatarCropper);
+const NameModal = lazy(loadNameModal);
 
 const EDITOR_PARAMS = { _splat: '' };
 const REQUESTS_SEARCH = { fane: MembersTab.enum.foresporsler };
@@ -108,7 +110,9 @@ const FindableCheckbox: FC = () => {
   );
 };
 
-const LoggedIn: FC<{ close: () => void; onPickPhoto: (file: File) => void }> = ({ close, onPickPhoto }) => {
+type LoggedInProps = { close: () => void; onPickPhoto: (file: File) => void; onEditName: () => void };
+
+const LoggedIn: FC<LoggedInProps> = ({ close, onPickPhoto, onEditName }) => {
   const { i18n } = useLingui();
   const email = useSessionEmail();
   const profile = useProfile();
@@ -129,6 +133,10 @@ const LoggedIn: FC<{ close: () => void; onPickPhoto: (file: File) => void }> = (
           onPickPhoto={(file) => {
             close();
             onPickPhoto(file);
+          }}
+          onEditName={() => {
+            close();
+            onEditName();
           }}
         />
       )}
@@ -219,6 +227,7 @@ export const AccountButton: FC<{ position?: FloatingPosition }> = ({ position })
   const requests = t`${plural(requestCount, { one: '# open membership request', other: '# open membership requests' })}`;
   const label = requestCount > 0 ? `${account}, ${requests}` : account;
   const [photo, setPhoto] = useState<File | null>(null);
+  const [editingName, setEditingName] = useState(false);
 
   return (
     <>
@@ -263,11 +272,22 @@ export const AccountButton: FC<{ position?: FloatingPosition }> = ({ position })
           )
         }
       >
-        {({ close }) => (userId ? <LoggedIn close={close} onPickPhoto={setPhoto} /> : <LoggedOut close={close} />)}
+        {({ close }) =>
+          userId ? (
+            <LoggedIn close={close} onPickPhoto={setPhoto} onEditName={() => setEditingName(true)} />
+          ) : (
+            <LoggedOut close={close} />
+          )
+        }
       </ResponsivePanel>
       {photo && (
         <Suspense fallback={null}>
           <AvatarCropper file={photo} onClose={() => setPhoto(null)} />
+        </Suspense>
+      )}
+      {editingName && profile.data && (
+        <Suspense fallback={null}>
+          <NameModal user={profile.data} onClose={() => setEditingName(false)} />
         </Suspense>
       )}
     </>

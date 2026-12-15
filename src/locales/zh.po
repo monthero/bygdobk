@@ -958,6 +958,7 @@ msgstr "连不上服务器，请检查网络。"
 #. Button that drops your own volunteer shift
 #. Button that drops your own volunteer shift
 #: src/components/auth/AvatarCropper.tsx
+#: src/components/auth/NameModal.tsx
 #: src/components/events/ShiftBoard.tsx
 #: src/components/ui/ConfirmActions.tsx
 #: src/pages/board/MarkPaidModal.tsx
@@ -1321,6 +1322,10 @@ msgstr "班次保存失败，请再试一次。"
 msgid "Couldn’t save this to your profile. It still works on this device."
 msgstr "没能保存到你的个人资料，但在这台设备上仍然有效。"
 
+#: src/components/auth/NameModal.tsx
+msgid "Couldn't save your name. Try again."
+msgstr "名字保存失败，请再试一次。"
+
 #: src/components/auth/avatar.ts
 msgid "Couldn't save your photo. Try again."
 msgstr "照片保存失败，请再试一次。"
@@ -1614,6 +1619,10 @@ msgstr "修改比分"
 msgid "Edit site content"
 msgstr "编辑网站内容"
 
+#: src/components/auth/ProfileCard.tsx
+msgid "Edit your name"
+msgstr "修改名字"
+
 #. Badminton level E, from NBF ranking points
 #: src/pages/shuttlekaos/labels.ts
 msgid "Elite. 500+ ranking points, the top of Norway."
@@ -1846,6 +1855,10 @@ msgstr "结束球局"
 #: src/pages/shuttlekaos/home/SessionCards.tsx
 msgid "Finished"
 msgstr "已结束"
+
+#: src/components/auth/NameModal.tsx
+msgid "First name"
+msgstr "名"
 
 #: src/pages/shuttlekaos/SettingsSummary.tsx
 msgid "First to {points}"
@@ -2276,6 +2289,10 @@ msgstr "最后由{who}修改 · {day}"
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Last date"
 msgstr "结束日期"
+
+#: src/components/auth/NameModal.tsx
+msgid "Last name"
+msgstr "姓"
 
 #: src/pages/shuttlekaos/StandingsTable.tsx
 msgid "Last results, oldest first"
@@ -2979,6 +2996,7 @@ msgid "Not marked as paid: {missedNames}"
 msgstr "未标记为已付款：{missedNames}"
 
 #. Hides the banner that suggests adding ShuttleKaos to the Home screen
+#: src/components/auth/NameModal.tsx
 #: src/pages/shuttlekaos/AddToHome.tsx
 msgid "Not now"
 msgstr "以后再说"
@@ -3535,6 +3553,10 @@ msgstr "球员姓名"
 msgid "Players"
 msgstr "球员"
 
+#: src/components/auth/NameModal.tsx
+msgid "Players see your first name. Your last name only shows when two people share a first name."
+msgstr "其他球员看到的是你的名。只有两人同名时，才会显示你的姓。"
+
 #: src/data/photos.ts
 msgid "Players training on the courts at Bygdøhus"
 msgstr "球员们在Bygdøhus的球场上训练"
@@ -3962,6 +3984,7 @@ msgstr "整场固定搭档。"
 msgid "Same people and plans, at today's prices. They start as not paid. Period: {period}."
 msgstr "同样的人和会员类型，按现在的价格。初始状态为未付款。有效期：{period}。"
 
+#: src/components/auth/NameModal.tsx
 #: src/pages/board/MembershipForm.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 #: src/pages/shuttlekaos/OpenSession.tsx
@@ -5203,6 +5226,10 @@ msgstr "要带什么"
 msgid "What we store about you, why, and who helps us keep it."
 msgstr "我们保存你的哪些信息、为什么保存，以及谁帮我们保管。"
 
+#: src/components/auth/NameModal.tsx
+msgid "What's your name?"
+msgstr "你叫什么名字？"
+
 #: src/pages/shuttlekaos/SettingsForm.tsx
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "When"
@@ -5394,6 +5421,10 @@ msgstr "你的会员和申请，都在这里。"
 #: src/pages/contact/ContactSection.tsx
 msgid "Your message is on its way to the board."
 msgstr "你的消息正在发给理事会。"
+
+#: src/components/auth/NameModal.tsx
+msgid "Your name"
+msgstr "你的名字"
 
 #: src/pages/join/JoinPage.tsx
 msgid "Your pick"

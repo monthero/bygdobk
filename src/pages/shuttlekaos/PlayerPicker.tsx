@@ -3,7 +3,7 @@ import { ActionIcon, Badge, Button, Combobox, Loader, Stack, Text, TextInput, us
 import { useRef, useState, type FC, type KeyboardEvent } from 'react';
 
 import { LinkSimple, Plus, X } from '~/components/ui';
-import { shortName } from '~/shuttlekaos/engine';
+import { accountName } from '~/shuttlekaos/engine';
 import { MAX_NAME, MAX_PLAYERS, type AccountMatch, type Player } from '~/shuttlekaos/model';
 
 import { asMe, sameName, YOU } from './labels';
@@ -94,10 +94,10 @@ export const PlayerPicker: FC<Props> = ({ players, signedIn, onChange }) => {
   const link = (profileId: string) => {
     const account = matches.find((a) => a.profileId === profileId);
     if (!account || account.busy) return;
-    const first = shortName(account.name, []);
+    const first = account.firstName ?? account.name;
     const plain = players.find((p) => !p.profileId && (sameName(p.name, account.name) || sameName(p.name, first)));
-    const playerName = shortName(
-      account.name,
+    const playerName = accountName(
+      account,
       players.filter((p) => p !== plain),
     );
     if (plain) {

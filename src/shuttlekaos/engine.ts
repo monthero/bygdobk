@@ -2,7 +2,7 @@ import { roundsLeft } from './engine/coverage.ts';
 import { isFixedPairs } from './engine/entrants.ts';
 import { nextRound } from './engine/rounds.ts';
 import { gamesProblem } from './engine/scores.ts';
-import type { Game, Match, Pair, Player, Round, Session, SessionLocation } from './model.ts';
+import type { AccountNames, Game, Match, Pair, Player, Round, Session, SessionLocation } from './model.ts';
 import { MAX_NAME, MAX_PLAYERS, MAX_ROUNDS, PlayStyle, SessionStatus, Settings, SetupProblem } from './model.ts';
 
 export type { Coverage } from './engine/coverage.ts';
@@ -13,26 +13,11 @@ const MAX_TITLE = 80;
 
 const nameKey = (name: string): string => name.trim().toLocaleLowerCase();
 
-export const shortName = (fullName: string, players: Pick<Player, 'name'>[]): string => {
-  const parts = fullName.trim().split(/\s+/);
-  const first = parts.at(0) ?? '';
+export const accountName = ({ name, firstName, lastName }: AccountNames, players: Pick<Player, 'name'>[]): string => {
+  if (!firstName) return name.trim().slice(0, MAX_NAME);
   const taken = new Set(players.map((player) => nameKey(player.name)));
-  const initial = parts.length > 1 ? parts.at(-1)?.at(0)?.toLocaleUpperCase() : undefined;
-  const short = taken.has(nameKey(first)) && initial ? `${first} ${initial}.` : first;
-  return short.slice(0, MAX_NAME);
-};
-
-export const shortLinkedNames = (players: Player[]): Player[] => {
-  const result: Player[] = [];
-  for (const [index, player] of players.entries()) {
-    if (!player.profileId || !/\s/.test(player.name.trim())) {
-      result.push(player);
-      continue;
-    }
-    const others = [...result, ...players.slice(index + 1)];
-    result.push({ ...player, name: shortName(player.name, others) });
-  }
-  return result;
+  const shown = taken.has(nameKey(firstName)) && lastName ? `${firstName} ${lastName}` : firstName;
+  return shown.slice(0, MAX_NAME).trimEnd();
 };
 
 export const entrantsNeeded = (settings: Settings): number => (settings.style === PlayStyle.enum.doubles ? 4 : 2);

@@ -31,7 +31,7 @@ const EMPTY_SUMMARIES: SessionSummary[] = [];
 const ROW_LIMIT = 6;
 const ROW_SKELETONS = [0, 1, 2];
 
-const selectFirstName = (user: User) => firstName(user.name);
+const selectFirstName = (user: User) => user.firstName ?? firstName(user.name);
 const selectHasLineup = (s: PrefsState) => s.lineup !== null;
 const selectIds = (sessions: SessionSummary[]) => new Set(sessions.map((s) => s.id));
 const byStatus = (sessions: SessionSummary[]) => Map.groupBy(sessions, (s) => s.status);
