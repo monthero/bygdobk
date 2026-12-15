@@ -365,6 +365,7 @@ const SetupForm: FC<{ initial: Draft; me: Me; prefilled: boolean }> = ({ initial
         <Text>
           <Trans>Nobody can join after this.</Trans>
         </Text>
+        <SessionEstimate settings={effective} playerCount={players.length} pairs={sessionPairs} />
         <Group justify="flex-end">
           <Button variant="default" onClick={confirmControls.close} data-autofocus>
             <Trans>Not yet</Trans>

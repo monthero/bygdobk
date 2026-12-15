@@ -1,8 +1,8 @@
 import { entrantsNeeded, plannedRounds } from '~/shuttlekaos/engine';
 import { ScoreMode, type Pair, type Settings } from '~/shuttlekaos/model';
 
-const MINUTES_PER_RALLY = 0.4;
-const LOSER_SHARE = 0.7;
+const MINUTES_PER_RALLY = 0.25;
+const LOSER_SHARE = 0.65;
 const GAMES_IN_BEST_OF_THREE = 2.4;
 const CHANGEOVER_MINUTES = 2;
 

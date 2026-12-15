@@ -42,7 +42,7 @@ import { SessionChat } from './SessionChat';
 import { SessionMenu } from './SessionMenu';
 import { SessionTop } from './SessionTop';
 import { PlayerLimitField, SettingsForm, VisibilityPicker } from './SettingsForm';
-import { PlayerCount, SettingsSummary } from './SettingsSummary';
+import { PlayerCount, SessionEstimate, SettingsSummary } from './SettingsSummary';
 import { useKaosTitle } from './useKaosTitle';
 import { useReached } from './useReached';
 import { busyNamesOf, useSessionSave } from './useSessionSave';
@@ -165,6 +165,7 @@ const OrganizerLobby: FC<{ view: SessionData }> = ({ view }) => {
                   </Button>
                 </Group>
               )}
+              <SessionEstimate settings={session.settings} playerCount={session.players.length} pairs={session.pairs} />
             </Section>
             {fixed && session.players.length > 1 && (
               <Section title={<Trans>Pairs</Trans>} icon={SECTION_ICONS.pairs} color={SectionColor.enum.teal}>
@@ -191,6 +192,7 @@ const OrganizerLobby: FC<{ view: SessionData }> = ({ view }) => {
           <Text>
             <Trans>Nobody can join after this. Round 1 gets drawn right away.</Trans>
           </Text>
+          <SessionEstimate settings={session.settings} playerCount={session.players.length} pairs={session.pairs} />
           <Group justify="flex-end">
             <Button variant="default" onClick={confirm.close} data-autofocus>
               <Trans>Not yet</Trans>
@@ -274,6 +276,7 @@ const Lobby: FC<{ view: SessionData }> = ({ view }) => {
             aside={<PlayerCount {...playerLimitOf(session)} />}
           >
             <PlayerList players={session.players} highlight={view.myPlayerId} />
+            <SessionEstimate settings={session.settings} playerCount={session.players.length} pairs={session.pairs} />
           </Section>
         </div>
       </Container>
