@@ -1,5 +1,11 @@
-.schedule [data-gap] {
-  border-top: 2px dashed var(--mantine-color-default-border);
+.schedule {
+  & [data-gap] {
+    border-top: 2px dashed var(--mantine-color-default-border);
+  }
+
+  & [data-weekend] {
+    color: inherit;
+  }
 }
 
 .headerControl {
