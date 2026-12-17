@@ -35,7 +35,7 @@ import { Route as TreningIndexRouteImport } from './routes/trening.index'
 import { Route as TreningSesongRouteImport } from './routes/trening.$sesong'
 import { Route as ShuttlekaosCodeSkjermRouteImport } from './routes/shuttlekaos.$code_.skjerm'
 import { Route as ShuttlekaosHomeIndexRouteImport } from './routes/shuttlekaos._home.index'
-import { Route as ShuttlekaosHomeLobbyRouteImport } from './routes/shuttlekaos._home.lobby'
+import { Route as ShuttlekaosHomeOmRouteImport } from './routes/shuttlekaos._home.om'
 import { Route as ShuttlekaosHomeRangeringRouteImport } from './routes/shuttlekaos._home.rangering'
 import { Route as ShuttlekaosHomeStatistikkRouteImport } from './routes/shuttlekaos._home.statistikk'
 import { Route as ShuttlekaosSpillerProfileIdRouteImport } from './routes/shuttlekaos.spiller.$profileId'
@@ -169,9 +169,9 @@ const ShuttlekaosHomeIndexRoute = ShuttlekaosHomeIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ShuttlekaosHomeRoute,
 } as any)
-const ShuttlekaosHomeLobbyRoute = ShuttlekaosHomeLobbyRouteImport.update({
-  id: '/lobby',
-  path: '/lobby',
+const ShuttlekaosHomeOmRoute = ShuttlekaosHomeOmRouteImport.update({
+  id: '/om',
+  path: '/om',
   getParentRoute: () => ShuttlekaosHomeRoute,
 } as any)
 const ShuttlekaosHomeRangeringRoute =
@@ -218,7 +218,7 @@ export interface FileRoutesByFullPath {
   '/styret/': typeof StyretIndexRoute
   '/trening/': typeof TreningIndexRoute
   '/shuttlekaos/$code/skjerm': typeof ShuttlekaosCodeSkjermRoute
-  '/shuttlekaos/lobby': typeof ShuttlekaosHomeLobbyRoute
+  '/shuttlekaos/om': typeof ShuttlekaosHomeOmRoute
   '/shuttlekaos/rangering': typeof ShuttlekaosHomeRangeringRoute
   '/shuttlekaos/statistikk': typeof ShuttlekaosHomeStatistikkRoute
   '/shuttlekaos/spiller/$profileId': typeof ShuttlekaosSpillerProfileIdRoute
@@ -248,7 +248,7 @@ export interface FileRoutesByTo {
   '/styret': typeof StyretIndexRoute
   '/trening': typeof TreningIndexRoute
   '/shuttlekaos/$code/skjerm': typeof ShuttlekaosCodeSkjermRoute
-  '/shuttlekaos/lobby': typeof ShuttlekaosHomeLobbyRoute
+  '/shuttlekaos/om': typeof ShuttlekaosHomeOmRoute
   '/shuttlekaos/rangering': typeof ShuttlekaosHomeRangeringRoute
   '/shuttlekaos/statistikk': typeof ShuttlekaosHomeStatistikkRoute
   '/shuttlekaos/spiller/$profileId': typeof ShuttlekaosSpillerProfileIdRoute
@@ -280,7 +280,7 @@ export interface FileRoutesById {
   '/styret/': typeof StyretIndexRoute
   '/trening/': typeof TreningIndexRoute
   '/shuttlekaos/$code_/skjerm': typeof ShuttlekaosCodeSkjermRoute
-  '/shuttlekaos/_home/lobby': typeof ShuttlekaosHomeLobbyRoute
+  '/shuttlekaos/_home/om': typeof ShuttlekaosHomeOmRoute
   '/shuttlekaos/_home/rangering': typeof ShuttlekaosHomeRangeringRoute
   '/shuttlekaos/_home/statistikk': typeof ShuttlekaosHomeStatistikkRoute
   '/shuttlekaos/spiller/$profileId': typeof ShuttlekaosSpillerProfileIdRoute
@@ -313,7 +313,7 @@ export interface FileRouteTypes {
     | '/styret/'
     | '/trening/'
     | '/shuttlekaos/$code/skjerm'
-    | '/shuttlekaos/lobby'
+    | '/shuttlekaos/om'
     | '/shuttlekaos/rangering'
     | '/shuttlekaos/statistikk'
     | '/shuttlekaos/spiller/$profileId'
@@ -343,7 +343,7 @@ export interface FileRouteTypes {
     | '/styret'
     | '/trening'
     | '/shuttlekaos/$code/skjerm'
-    | '/shuttlekaos/lobby'
+    | '/shuttlekaos/om'
     | '/shuttlekaos/rangering'
     | '/shuttlekaos/statistikk'
     | '/shuttlekaos/spiller/$profileId'
@@ -374,7 +374,7 @@ export interface FileRouteTypes {
     | '/styret/'
     | '/trening/'
     | '/shuttlekaos/$code_/skjerm'
-    | '/shuttlekaos/_home/lobby'
+    | '/shuttlekaos/_home/om'
     | '/shuttlekaos/_home/rangering'
     | '/shuttlekaos/_home/statistikk'
     | '/shuttlekaos/spiller/$profileId'
@@ -584,11 +584,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShuttlekaosHomeIndexRouteImport
       parentRoute: typeof ShuttlekaosHomeRoute
     }
-    '/shuttlekaos/_home/lobby': {
-      id: '/shuttlekaos/_home/lobby'
-      path: '/lobby'
-      fullPath: '/shuttlekaos/lobby'
-      preLoaderRoute: typeof ShuttlekaosHomeLobbyRouteImport
+    '/shuttlekaos/_home/om': {
+      id: '/shuttlekaos/_home/om'
+      path: '/om'
+      fullPath: '/shuttlekaos/om'
+      preLoaderRoute: typeof ShuttlekaosHomeOmRouteImport
       parentRoute: typeof ShuttlekaosHomeRoute
     }
     '/shuttlekaos/_home/rangering': {
@@ -616,14 +616,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface ShuttlekaosHomeRouteChildren {
-  ShuttlekaosHomeLobbyRoute: typeof ShuttlekaosHomeLobbyRoute
+  ShuttlekaosHomeOmRoute: typeof ShuttlekaosHomeOmRoute
   ShuttlekaosHomeRangeringRoute: typeof ShuttlekaosHomeRangeringRoute
   ShuttlekaosHomeStatistikkRoute: typeof ShuttlekaosHomeStatistikkRoute
   ShuttlekaosHomeIndexRoute: typeof ShuttlekaosHomeIndexRoute
 }
 
 const ShuttlekaosHomeRouteChildren: ShuttlekaosHomeRouteChildren = {
-  ShuttlekaosHomeLobbyRoute: ShuttlekaosHomeLobbyRoute,
+  ShuttlekaosHomeOmRoute: ShuttlekaosHomeOmRoute,
   ShuttlekaosHomeRangeringRoute: ShuttlekaosHomeRangeringRoute,
   ShuttlekaosHomeStatistikkRoute: ShuttlekaosHomeStatistikkRoute,
   ShuttlekaosHomeIndexRoute: ShuttlekaosHomeIndexRoute,

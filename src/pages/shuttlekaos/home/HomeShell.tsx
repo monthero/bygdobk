@@ -7,28 +7,28 @@ import type { FC, ReactNode } from 'react';
 import { z } from 'zod';
 import ChartBar from '~icons/ph/chart-bar';
 import ChartBarFill from '~icons/ph/chart-bar-fill';
+import Info from '~icons/ph/info';
+import InfoFill from '~icons/ph/info-fill';
 import PlayCircle from '~icons/ph/play-circle';
 import PlayCircleFill from '~icons/ph/play-circle-fill';
 import Ranking from '~icons/ph/ranking';
 import RankingFill from '~icons/ph/ranking-fill';
-import UsersThree from '~icons/ph/users-three';
-import UsersThreeFill from '~icons/ph/users-three-fill';
 
 import { InstallLook } from '~/components/layout/install';
 import { InstallApp } from '~/components/layout/InstallApp';
 import { SessionStatus, type SessionSummary } from '~/shuttlekaos/model';
 import { useMyActiveSessions } from '~/shuttlekaos/queries';
 
-import { NewSessionButton } from '../NewSessionButton';
+import { LastSetupButton, NewSessionButton } from '../NewSessionButton';
 import { useFreshPlayer } from './useFreshPlayer';
 
 import classes from './HomeShell.module.css';
 
-const HomeTab = z.enum(['play', 'lobby', 'rankings', 'stats']);
+const HomeTab = z.enum(['play', 'rankings', 'stats', 'about']);
 type HomeTab = z.infer<typeof HomeTab>;
 
 type TabInfo = {
-  to: '/shuttlekaos' | '/shuttlekaos/lobby' | '/shuttlekaos/rangering' | '/shuttlekaos/statistikk';
+  to: '/shuttlekaos' | '/shuttlekaos/rangering' | '/shuttlekaos/statistikk' | '/shuttlekaos/om';
   label: MessageDescriptor;
   icon: ReactNode;
   activeIcon: ReactNode;
@@ -45,12 +45,6 @@ const TABS: Record<HomeTab, TabInfo> = {
     icon: <PlayCircle />,
     activeIcon: <PlayCircleFill />,
   },
-  [HomeTab.enum.lobby]: {
-    to: '/shuttlekaos/lobby',
-    label: msg({ message: 'Lobby', comment: 'ShuttleKaos tab: public sessions anyone can join or watch' }),
-    icon: <UsersThree />,
-    activeIcon: <UsersThreeFill />,
-  },
   [HomeTab.enum.rankings]: {
     to: '/shuttlekaos/rangering',
     label: msg({ message: 'Rankings', comment: 'ShuttleKaos tab: player rankings by rating' }),
@@ -62,6 +56,12 @@ const TABS: Record<HomeTab, TabInfo> = {
     label: msg({ message: 'Stats', comment: 'ShuttleKaos tab: your results and history. Keep it to one short word' }),
     icon: <ChartBar />,
     activeIcon: <ChartBarFill />,
+  },
+  [HomeTab.enum.about]: {
+    to: '/shuttlekaos/om',
+    label: msg({ message: 'About', comment: 'ShuttleKaos tab: the page explaining what ShuttleKaos is' }),
+    icon: <Info />,
+    activeIcon: <InfoFill />,
   },
 };
 
@@ -97,19 +97,23 @@ export const HomeShell: FC = () => {
     <>
       <Container className={classes.shell}>
         <aside className={classes.side}>
-          <NewSessionButton size="md" radius="xl" fullWidth className={classes.sideButton} />
+          <div className={classes.start}>
+            <NewSessionButton size="md" radius="xl" fullWidth className={classes.sideButton} />
+            <LastSetupButton variant="subtle" size="compact-sm" radius="xl" />
+          </div>
           <nav className={classes.nav} aria-label="ShuttleKaos">
             <TabLinks live={live} className={classes.navItem} iconClassName={classes.navIcon} />
           </nav>
         </aside>
         <main className={classes.main}>
           <Outlet />
-          <div className={classes.install}>
-            <InstallApp look={InstallLook.enum.link} />
+          <div className={classes.foot}>
+            <InstallApp look={InstallLook.enum.chip} />
           </div>
         </main>
         <div className={classes.dock}>
           <NewSessionButton size="lg" radius="xl" iconOnly={!fresh} className={classes.fab} />
+          {!fresh && <LastSetupButton variant="default" size="sm" radius="xl" className={classes.fabSide} />}
           <nav className={classes.tabbar} aria-label="ShuttleKaos">
             <TabLinks live={live} className={classes.tab} iconClassName={classes.tabPill} />
           </nav>

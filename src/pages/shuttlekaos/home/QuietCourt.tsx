@@ -4,10 +4,12 @@ import type { FC } from 'react';
 
 import { Shuttle } from '~/components/ui';
 
+import { NewSessionButton } from '../NewSessionButton';
+
 import classes from './QuietCourt.module.css';
 
-export const QuietCourt: FC<{ compact?: boolean }> = ({ compact }) => (
-  <Paper withBorder radius="lg" className={classes.empty} data-compact={compact || undefined}>
+export const QuietCourt: FC = () => (
+  <Paper withBorder radius="lg" className={classes.empty}>
     <div className={classes.court} aria-hidden>
       <svg viewBox="-2 -2 138 65" className={classes.lines}>
         <rect x="0" y="0" width="134" height="61" rx="1" />
@@ -25,6 +27,7 @@ export const QuietCourt: FC<{ compact?: boolean }> = ({ compact }) => (
       <Text size="sm" c="dimmed" className={classes.lede}>
         <Trans>Public sessions show up here the moment someone opens one.</Trans>
       </Text>
+      <NewSessionButton variant="light" size="sm" radius="xl" className={classes.start} />
     </div>
   </Paper>
 );

@@ -21,8 +21,22 @@ import { useSessionUserId } from '~/components/auth/hooks';
 import { CaretDown, Check, Crosshair, Eye, MapPin, UserPlus, Users, X } from '~/components/ui';
 import { notifyFailed } from '~/pages/board/format';
 import { LoadError } from '~/pages/board/LoadError';
-import { Format, Level, PlayStyle, SessionStatus, type PublicSession, type SessionLocation } from '~/shuttlekaos/model';
-import { PAGE_SIZE, shuttleKaosErrorMessage, useJoinSession, usePublicSessions } from '~/shuttlekaos/queries';
+import {
+  Format,
+  Level,
+  PlayStyle,
+  SessionStatus,
+  type PublicSession,
+  type SessionLocation,
+  type SessionSummary,
+} from '~/shuttlekaos/model';
+import {
+  PAGE_SIZE,
+  shuttleKaosErrorMessage,
+  useJoinSession,
+  useMyActiveSessions,
+  usePublicSessions,
+} from '~/shuttlekaos/queries';
 import { useUi } from '~/stores/ui';
 
 import { LiveBadge } from './Fallbacks';
@@ -76,6 +90,7 @@ const NO_FILTERS: Filters = {
 const EMPTY: PublicSession[] = [];
 const SKELETONS = [0, 1];
 
+const selectIds = (sessions: SessionSummary[]) => new Set(sessions.map((s) => s.id));
 const selectOpenLogin = (s: ReturnType<typeof useUi.getState>) => s.openLogin;
 
 const activeCount = (f: Filters) =>
@@ -307,7 +322,7 @@ export const Place: FC<{ location: SessionLocation | null; km?: number }> = ({ l
     </Text>
   );
 
-export const NearestButton: FC<{ sort: NearestFirst; size?: MantineSize; h?: number }> = ({ sort, size, h }) =>
+const NearestButton: FC<{ sort: NearestFirst; size?: MantineSize; h?: number }> = ({ sort, size, h }) =>
   sort.canLocate && (
     <Button
       size={size}
@@ -325,7 +340,7 @@ export const NearestButton: FC<{ sort: NearestFirst; size?: MantineSize; h?: num
     </Button>
   );
 
-export const PublicCard = memo<{ session: PublicSession; km?: number }>(({ session, km }) => {
+const PublicCard = memo<{ session: PublicSession; km?: number }>(({ session, km }) => {
   const organizer = session.organizerName;
   const when = sessionTimeText(session);
 
@@ -370,9 +385,6 @@ const OpenTable: FC<{ sessions: PublicSession[]; distances: ReadonlyMap<string, 
         <Table.Th className={tables.num}>
           <Trans comment="Table heading">Players</Trans>
         </Table.Th>
-        <Table.Th>
-          <Trans comment="Table heading">Organizer</Trans>
-        </Table.Th>
         <Table.Th className={tables.num}>
           <VisuallyHidden>
             <Trans comment="Table heading for the Join or Watch buttons">Action</Trans>
@@ -383,6 +395,7 @@ const OpenTable: FC<{ sessions: PublicSession[]; distances: ReadonlyMap<string, 
   >
     {sessions.map((session) => {
       const km = distances.get(session.id);
+      const organizer = session.organizerName;
       return (
         <SessionRow key={session.id} code={session.shareCode}>
           <Table.Td>
@@ -395,6 +408,9 @@ const OpenTable: FC<{ sessions: PublicSession[]; distances: ReadonlyMap<string, 
           </Table.Td>
           <Table.Td className={tables.main}>
             <SessionLink code={session.shareCode} title={session.title} />
+            <Text size="xs" c="dimmed" truncate>
+              <Trans comment="Who organizes a session">By {organizer}</Trans>
+            </Text>
           </Table.Td>
           <Table.Td>
             <div className={tables.stacked}>
@@ -410,7 +426,6 @@ const OpenTable: FC<{ sessions: PublicSession[]; distances: ReadonlyMap<string, 
             <FormatCell format={session.format} style={session.style} levels={session.levels} />
           </Table.Td>
           <Table.Td className={tables.num}>{playerCountText(session)}</Table.Td>
-          <Table.Td>{session.organizerName}</Table.Td>
           <Table.Td className={tables.num} onClick={stop}>
             <SessionAction session={session} />
           </Table.Td>
@@ -426,7 +441,8 @@ export const PublicSessions: FC = () => {
   const [page, setPage] = useState(1);
   const wide = useMediaQuery(TABLE_QUERY);
   const list = usePublicSessions(filters.levels);
-  const all = list.data ?? EMPTY;
+  const mine = useMyActiveSessions({ select: selectIds }).data;
+  const all = useMemo(() => (list.data ?? EMPTY).filter((s) => !mine?.has(s.id)), [list.data, mine]);
   const organizers = useMemo(
     () => Array.from(new Map(all.map((s) => [s.organizerId, s.organizerName])), ([value, label]) => ({ value, label })),
     [all],

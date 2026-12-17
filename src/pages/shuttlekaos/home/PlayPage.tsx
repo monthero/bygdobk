@@ -1,45 +1,32 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Anchor, Button, Group, Skeleton } from '@mantine/core';
-import { Link } from '@tanstack/react-router';
-import { useMemo, type FC } from 'react';
+import type { FC } from 'react';
 
 import { useAuthReady, useProfile, useSessionUserId } from '~/components/auth/hooks';
-import { ArrowCounterClockwise, ArrowRight } from '~/components/ui';
 import { LoadError } from '~/pages/board/LoadError';
-import { SessionStatus, type Level, type PublicSession, type SessionSummary } from '~/shuttlekaos/model';
-import { useMyActiveSessions, usePublicSessions } from '~/shuttlekaos/queries';
+import { SessionStatus, type SessionSummary } from '~/shuttlekaos/model';
+import { useMyActiveSessions } from '~/shuttlekaos/queries';
 import type { User } from '~/stores/auth';
 
 import { firstName } from '../labels';
 import { LoginPrompt } from '../LoginPrompt';
-import { NearestButton, PublicCard } from '../PublicSessions';
-import { useSetupPrefs, type PrefsState } from '../setupPrefs';
+import { PublicSessions } from '../PublicSessions';
 import { useKaosTitle } from '../useKaosTitle';
 import { HowItWorks } from './HowItWorks';
 import { JoinCode } from './JoinCode';
 import { PageHead } from './PageHead';
-import { QuietCourt } from './QuietCourt';
 import { HomeSection, SessionGrid } from './SessionCards';
 import { useFreshPlayer } from './useFreshPlayer';
-import { useNearestFirst } from './useNearestFirst';
 
 import classes from './PlayPage.module.css';
 
-const NO_LEVELS: Level[] = [];
-const EMPTY_PUBLIC: PublicSession[] = [];
 const EMPTY_SUMMARIES: SessionSummary[] = [];
-const ROW_LIMIT = 6;
-const ROW_SKELETONS = [0, 1, 2];
 
 const selectFirstName = (user: User) => user.firstName ?? firstName(user.name);
-const selectHasLineup = (s: PrefsState) => s.lineup !== null;
-const selectIds = (sessions: SessionSummary[]) => new Set(sessions.map((s) => s.id));
 const byStatus = (sessions: SessionSummary[]) => Map.groupBy(sessions, (s) => s.status);
 
 const Greeting: FC = () => {
   const userId = useSessionUserId();
   const name = useProfile({ select: selectFirstName }).data;
-  const hasLastSetup = useSetupPrefs(selectHasLineup);
   return (
     <PageHead
       eyebrow={
@@ -50,18 +37,7 @@ const Greeting: FC = () => {
         )
       }
       title={<Trans>Ready for chaos?</Trans>}
-    >
-      {userId && hasLastSetup && (
-        <Button
-          variant="default"
-          radius="xl"
-          leftSection={<ArrowCounterClockwise />}
-          renderRoot={(props) => <Link {...props} to="/shuttlekaos/ny" search={{ siste: true }} />}
-        >
-          <Trans>Use last setup</Trans>
-        </Button>
-      )}
-    </PageHead>
+    />
   );
 };
 
@@ -98,72 +74,6 @@ const MySessions: FC = () => {
   );
 };
 
-const OpenSessions: FC = () => {
-  const { t } = useLingui();
-  const list = usePublicSessions(NO_LEVELS);
-  const mine = useMyActiveSessions({ select: selectIds }).data;
-  const others = useMemo(
-    () => (list.data ?? EMPTY_PUBLIC).filter((session) => !mine?.has(session.id)),
-    [list.data, mine],
-  );
-  const sort = useNearestFirst(others);
-  const shown = sort.sessions.slice(0, ROW_LIMIT);
-
-  let body;
-  if (list.isPending) {
-    body = (
-      <div className={classes.row} aria-busy>
-        {ROW_SKELETONS.map((i) => (
-          <Skeleton key={i} height={210} radius="lg" />
-        ))}
-      </div>
-    );
-  } else if (list.isError) {
-    body = (
-      <LoadError
-        title={t`Couldn't load open sessions`}
-        error={list.error}
-        retrying={list.isRefetching}
-        onRetry={() => void list.refetch()}
-      />
-    );
-  } else if (shown.length === 0) {
-    body = <QuietCourt compact />;
-  } else {
-    body = (
-      <div className={classes.row}>
-        {shown.map((session) => (
-          <PublicCard key={session.id} session={session} km={sort.distances.get(session.id)} />
-        ))}
-      </div>
-    );
-  }
-
-  return (
-    <HomeSection
-      title={<Trans comment="Heading for sessions anyone can join">Public sessions</Trans>}
-      action={
-        shown.length > 0 && (
-          <Group gap={12}>
-            <NearestButton sort={sort} size="xs" />
-            <Anchor
-              renderRoot={(props) => <Link {...props} to="/shuttlekaos/lobby" />}
-              size="sm"
-              fw={700}
-              className={classes.more}
-            >
-              <Trans comment="Link from a few open sessions to the full list">See all</Trans>
-              <ArrowRight aria-hidden />
-            </Anchor>
-          </Group>
-        )
-      }
-    >
-      {body}
-    </HomeSection>
-  );
-};
-
 export const PlayPage: FC = () => {
   const { t } = useLingui();
   useKaosTitle(
@@ -178,8 +88,10 @@ export const PlayPage: FC = () => {
       <Greeting />
       {userId && <MySessions />}
       <JoinCode />
-      {fresh && <HowItWorks />}
-      <OpenSessions />
+      {fresh && <HowItWorks withAbout />}
+      <HomeSection title={<Trans comment="Heading for sessions anyone can join">Public sessions</Trans>}>
+        <PublicSessions />
+      </HomeSection>
       {ready && !userId && (
         <LoginPrompt>
           <Trans>Log in to start or join sessions and keep your history. Watching works without it.</Trans>

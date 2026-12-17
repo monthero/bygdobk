@@ -2,8 +2,8 @@ import { Outlet } from '@tanstack/react-router';
 import type { CSSProperties, FC } from 'react';
 
 import shuttleMark from '~/assets/icons/shuttle.svg?url';
-import shuttlesCourtWide from '~/assets/photos/shuttles-court-wide.webp?responsive';
-import shuttlesCourt from '~/assets/photos/shuttles-court.webp?responsive';
+import smashWide from '~/assets/photos/kaos-smash-wide.webp?responsive';
+import smash from '~/assets/photos/kaos-smash.webp?responsive';
 
 import classes from './ShuttleKaosLayout.module.css';
 
@@ -13,14 +13,10 @@ export const ShuttleKaosLayout: FC = () => (
   <>
     <div className={classes.backdrop} aria-hidden>
       <picture>
-        <source
-          media="(min-aspect-ratio: 1/1)"
-          srcSet={shuttlesCourtWide.srcset ?? shuttlesCourtWide.src}
-          sizes="100vw"
-        />
+        <source media="(min-aspect-ratio: 1/1)" srcSet={smashWide.srcset ?? smashWide.src} sizes="100vw" />
         <img
-          src={shuttlesCourt.src}
-          srcSet={shuttlesCourt.srcset}
+          src={smash.src}
+          srcSet={smash.srcset}
           sizes="100vw"
           alt=""
           className={classes.image}

@@ -29,6 +29,12 @@
   }
 }
 
+.start {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .sideButton {
   composes: watermark from '../watermark.module.css';
 
@@ -211,12 +217,17 @@
   }
 }
 
-.install {
-  display: flex;
-  justify-content: center;
-  color: var(--bk-accent-strong);
+.fabSide {
+  position: absolute;
+  right: calc(var(--mantine-spacing-md) + 68px);
+  bottom: calc(100% + 25px);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+}
 
-  &:empty {
-    display: none;
-  }
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }

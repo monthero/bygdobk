@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 import { AppKind } from '~/utils/apps';
 
-export const InstallLook = z.enum(['link', 'button']);
+export const InstallLook = z.enum(['link', 'button', 'chip']);
 export type InstallLook = z.infer<typeof InstallLook>;
 
 export const INSTALL_TITLES: Record<AppKind, MessageDescriptor> = {

@@ -1,5 +1,6 @@
 import { Trans } from '@lingui/react/macro';
-import { Paper, Text, Title } from '@mantine/core';
+import { Anchor, Paper, Text, Title } from '@mantine/core';
+import { Link } from '@tanstack/react-router';
 import type { FC } from 'react';
 import TrendUp from '~icons/ph/trend-up-bold';
 
@@ -10,7 +11,7 @@ import classes from './HowItWorks.module.css';
 const SAMPLE_CODE = 'k7m2p 9xq4r';
 const BARS = [{ width: '92%' }, { width: '70%' }, { width: '48%' }];
 
-export const HowItWorks: FC = () => (
+export const HowItWorks: FC<{ withAbout?: boolean }> = ({ withAbout }) => (
   <Paper component="section" withBorder radius="lg" className={classes.card}>
     <div className={classes.head}>
       <Title order={2} className={classes.title}>
@@ -18,6 +19,16 @@ export const HowItWorks: FC = () => (
       </Title>
       <Text size="sm" c="dimmed">
         <Trans>Americano and Mexicano, without the paper and pens.</Trans>
+        {withAbout && (
+          <>
+            {' '}
+            <Anchor component={Link} to="/shuttlekaos/om" inherit fw={700}>
+              <Trans comment="Link from the How it works card to the page that explains what ShuttleKaos is">
+                What is this?
+              </Trans>
+            </Anchor>
+          </>
+        )}
       </Text>
     </div>
     <ol className={classes.steps}>
@@ -29,10 +40,10 @@ export const HowItWorks: FC = () => (
         </span>
         <div className={classes.text}>
           <Text fw={700}>
-            <Trans comment="How it works, step 1">Start</Trans>
+            <Trans comment="How it works, step 1">Set up your session</Trans>
           </Text>
           <Text size="sm" c="dimmed">
-            <Trans>Pick Americano or Mexicano and how many courts. That's it.</Trans>
+            <Trans>Pick how you want to play and how many courts. That's it.</Trans>
           </Text>
         </div>
       </li>

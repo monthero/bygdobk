@@ -68,17 +68,27 @@ export const InstallApp = memo<Props>(({ look }) => {
   const label = i18n._(LABELS[app]);
 
   const onClick = mode === InstallMode.enum.prompt ? install : undefined;
-  const trigger =
-    look === InstallLook.enum.link ? (
+  let trigger;
+  if (look === InstallLook.enum.link) {
+    trigger = (
       <Anchor component="button" type="button" size="sm" c="inherit" className={classes.link} onClick={onClick}>
         <DownloadSimple aria-hidden />
         {label}
       </Anchor>
-    ) : (
+    );
+  } else if (look === InstallLook.enum.chip) {
+    trigger = (
+      <Button size="xs" radius="xl" variant="default" leftSection={<DownloadSimple />} onClick={onClick}>
+        {label}
+      </Button>
+    );
+  } else {
+    trigger = (
       <Button size="md" variant="subtle" leftSection={<DownloadSimple />} onClick={onClick}>
         {label}
       </Button>
     );
+  }
 
   if (mode === InstallMode.enum.prompt) return trigger;
 

@@ -2,32 +2,18 @@
   composes: glass from '../glass.module.css';
   composes: watermark from '../watermark.module.css';
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  padding: 32px 20px 28px;
+  gap: 18px;
+  padding: 16px 18px;
   border-style: dashed;
-  text-align: center;
 
-  &[data-compact] {
-    flex-direction: row;
-    gap: 18px;
-    padding: 16px 18px;
-    text-align: start;
-
-    --watermark-size: 72px;
-  }
+  --watermark-size: 72px;
 
   @media (min-width: $mantine-breakpoint-md) {
-    &,
-    &[data-compact] {
-      flex-direction: row;
-      gap: 32px;
-      padding: 32px 40px;
-      text-align: start;
+    gap: 32px;
+    padding: 32px 40px;
 
-      --watermark-size: 120px;
-    }
+    --watermark-size: 120px;
   }
 }
 
@@ -55,21 +41,19 @@
   }
 }
 
+.start {
+  align-self: flex-start;
+  margin-top: 12px;
+}
+
 .court {
   position: relative;
   flex: none;
-  width: 176px;
+  width: 104px;
   color: color-mix(in srgb, var(--mantine-color-text) 35%, transparent);
 
-  .empty[data-compact] & {
-    width: 104px;
-  }
-
   @media (min-width: $mantine-breakpoint-md) {
-    .empty &,
-    .empty[data-compact] & {
-      width: 240px;
-    }
+    width: 240px;
   }
 }
 
@@ -98,27 +82,18 @@
   left: 50%;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: var(--bk-accent-soft);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--bk-surface) 70%, transparent);
   color: var(--bk-accent-strong);
-  font-size: 24px;
+  font-size: 17px;
   transform: translate(-50%, -50%) rotate(160deg);
 
-  .empty[data-compact] & {
-    width: 28px;
-    height: 28px;
-    font-size: 17px;
-  }
-
   @media (min-width: $mantine-breakpoint-md) {
-    .empty &,
-    .empty[data-compact] & {
-      width: 52px;
-      height: 52px;
-      font-size: 30px;
-    }
+    width: 52px;
+    height: 52px;
+    font-size: 30px;
   }
 }
