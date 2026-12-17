@@ -20,24 +20,26 @@ import {
   formatDateRange,
   ISO_DAY,
   LONG_DATE,
-  minutesOf,
   SHORT_DATE,
   today,
   weekdayName,
   type Dayjs,
 } from '~/utils/dates';
-import { plannedSessions, seasonTraining, weeklySessions } from '~/utils/training';
+import { plannedSessions, seasonTraining, weeklySessions, type PlannedSession } from '~/utils/training';
 
 import classes from './TrainingSchedule.module.css';
 
 const PHONE_QUERY = '(max-width: 47.99em)';
 const SYNC_QUERY = { getInitialValueInEffect: false };
 const VIEW_CLASS_NAMES = { headerControl: classes.headerControl };
-const VIEW_HOURS = { startTime: '17:30:00', endTime: '22:30:00', intervalMinutes: 30, slotLabelInterval: 60 };
+const VIEW_SLOTS = { intervalMinutes: 60, slotLabelInterval: 60 };
+const DEFAULT_HOURS = { start: 17, end: 22 };
+const LAST_TIME = '23:59:59';
 
 type WeekViewProps = NonNullable<ScheduleProps['weekViewProps']>;
 type RenderEvent = NonNullable<WeekViewProps['renderEvent']>;
 type Payload = { off?: string; faded?: boolean };
+type Hours = typeof DEFAULT_HOURS;
 
 const renderWeekLabel: WeekViewProps['renderWeekLabel'] = ({ weekStart, weekEnd }) =>
   formatDateRange(date(weekStart), date(weekEnd), SHORT_DATE);
@@ -56,12 +58,7 @@ const renderEvent: RenderEvent = (event, props) => {
   );
 };
 
-const DAY_VIEW_PROPS: ScheduleProps['dayViewProps'] = {
-  ...VIEW_HOURS,
-  headerFormat: (day) => formatDate(date(day), LONG_DATE),
-  classNames: VIEW_CLASS_NAMES,
-  renderEvent,
-};
+const dayHeader: NonNullable<ScheduleProps['dayViewProps']>['headerFormat'] = (day) => formatDate(date(day), LONG_DATE);
 
 const scheduleTime = (d: Dayjs) => d.format('YYYY-MM-DD HH:mm:ss');
 
@@ -73,26 +70,40 @@ const timeOf = ({ event, start, end }: Occurrence) => {
   return formatDateRange(start, end, start.isSame(end, 'day') ? CLOCK : WEEKDAY_CLOCK);
 };
 
-const VIEW_START = minutesOf(VIEW_HOURS.startTime);
-const VIEW_END = minutesOf(VIEW_HOURS.endTime);
-
 const minuteOfDay = (d: Dayjs) => d.hour() * 60 + d.minute();
 
-const placement = ({ start, end }: Occurrence) => {
-  if (start.isSame(end, 'day') && minuteOfDay(end) > VIEW_START && minuteOfDay(start) < VIEW_END) {
+const hourAfter = (d: Dayjs) => d.hour() + (d.minute() > 0 ? 1 : 0);
+
+const viewHours = (sessions: readonly PlannedSession[]): Hours => {
+  let start = Infinity;
+  let end = -Infinity;
+  for (const s of sessions) {
+    if (!s.start.isSame(s.end, 'day')) continue;
+    start = Math.min(start, s.start.hour());
+    end = Math.max(end, hourAfter(s.end));
+  }
+  return start < end ? { start, end } : DEFAULT_HOURS;
+};
+
+const clockTime = (hour: number) => (hour < 24 ? `${String(hour).padStart(2, '0')}:00:00` : LAST_TIME);
+
+const viewTimes = ({ start, end }: Hours) => ({ ...VIEW_SLOTS, startTime: clockTime(start), endTime: clockTime(end) });
+
+const placement = ({ start, end }: Occurrence, hours: Hours) => {
+  if (start.isSame(end, 'day') && minuteOfDay(end) > hours.start * 60 && minuteOfDay(start) < hours.end * 60) {
     return { start, end };
   }
   return { start: start.startOf('day'), end: end.subtract(1, 'second').endOf('day') };
 };
 
-const otherEvents = (events: readonly CalendarEvent[], season: Season, group: Group | undefined) =>
+const otherEvents = (events: readonly CalendarEvent[], season: Season, group: Group | undefined, hours: Hours) =>
   events
     .values()
     .filter((e) => !isTraining(e) && (!group || affects(e, group)))
     .flatMap((e) => occurrences(e, season.start, season.end))
     .map((occurrence): ScheduleEventData<Payload> => {
       const { event, day } = occurrence;
-      const { start, end } = placement(occurrence);
+      const { start, end } = placement(occurrence, hours);
       const time = timeOf(occurrence);
       return {
         id: `${event.id}-${day.format(ISO_DAY)}`,
@@ -169,9 +180,12 @@ const WeekSchedule = memo<Props>(({ season, group, height = 460 }) => {
   const { events } = useSiteContent();
   const groups = useGroups();
 
+  const sessions = useMemo(() => plannedSessions(events, season.start, season.end, group), [events, season, group]);
+  const hours = useMemo(() => viewHours(sessions), [sessions]);
+
   const scheduleEvents = useMemo<ScheduleEventData<Payload>[]>(
     () => [
-      ...plannedSessions(events, season.start, season.end, group).map((s): ScheduleEventData<Payload> => ({
+      ...sessions.map((s): ScheduleEventData<Payload> => ({
         id: `${s.event.id}-${s.day.format(ISO_DAY)}`,
         title: [groups[s.group].name, s.event.venue?.name].filter(Boolean).join(' · '),
         start: scheduleTime(s.start),
@@ -180,9 +194,9 @@ const WeekSchedule = memo<Props>(({ season, group, height = 460 }) => {
         variant: 'light',
         payload: { off: s.off?.title },
       })),
-      ...otherEvents(events, season, group),
+      ...otherEvents(events, season, group, hours),
     ],
-    [groups, events, season, group],
+    [sessions, groups, events, season, group, hours],
   );
 
   const renderEventBody = useCallback(
@@ -227,16 +241,21 @@ const WeekSchedule = memo<Props>(({ season, group, height = 460 }) => {
 
   const weekViewProps = useMemo<ScheduleProps['weekViewProps']>(
     () => ({
-      ...VIEW_HOURS,
+      ...viewTimes(hours),
       renderWeekLabel,
       renderEvent,
       highlightToday: true,
       withWeekNumber: true,
-      slotHeight: 64,
+      slotHeight: 48,
       scrollAreaProps: { mah: height },
       classNames: VIEW_CLASS_NAMES,
     }),
-    [height],
+    [height, hours],
+  );
+
+  const dayViewProps = useMemo<ScheduleProps['dayViewProps']>(
+    () => ({ ...viewTimes(hours), headerFormat: dayHeader, classNames: VIEW_CLASS_NAMES, renderEvent }),
+    [hours],
   );
 
   const now = today();
@@ -254,7 +273,7 @@ const WeekSchedule = memo<Props>(({ season, group, height = 460 }) => {
       locale={dayjs.locale()}
       renderEventBody={renderEventBody}
       weekViewProps={weekViewProps}
-      dayViewProps={DAY_VIEW_PROPS}
+      dayViewProps={dayViewProps}
     />
   );
 });
