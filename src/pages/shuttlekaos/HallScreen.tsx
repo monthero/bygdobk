@@ -27,6 +27,7 @@ import {
   type PlayerMap,
 } from './labels';
 import { PlayerAvatar } from './People';
+import { WithoutPlayerLinks } from './PlayerLink';
 import { Podium } from './Podium';
 import { QrImage } from './QrImage';
 import { ProgressLine, RestingPlayers, RoundCount } from './RoundBrowser';
@@ -210,6 +211,7 @@ const STATUS_TEXT: Record<SessionStatus, ReactNode> = {
   [SessionStatus.enum.open]: <Trans comment="Session status: people can still join">Open to join</Trans>,
   [SessionStatus.enum.running]: <Trans comment="Session status: being played right now">Playing now</Trans>,
   [SessionStatus.enum.finished]: <Trans comment="Session status: the session is over">Finished</Trans>,
+  [SessionStatus.enum.canceled]: <Trans comment="Session status: the session was called off">Canceled</Trans>,
 };
 
 const Board: FC<{ session: Session; shareCode: string }> = ({ session, shareCode }) => {
@@ -256,7 +258,7 @@ const Board: FC<{ session: Session; shareCode: string }> = ({ session, shareCode
         )}
         {!lobby && <Scan url={url} status={session.status} />}
       </header>
-      {body}
+      <WithoutPlayerLinks>{body}</WithoutPlayerLinks>
     </>
   );
 };

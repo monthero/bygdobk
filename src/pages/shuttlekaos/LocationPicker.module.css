@@ -73,6 +73,37 @@
   color: var(--mantine-primary-color-filled);
 }
 
+.badge {
+  flex: none;
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.back {
+  align-self: flex-start;
+}
+
+.place {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--bk-border);
+  border-radius: var(--mantine-radius-md);
+}
+
+.placeText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.placeArea {
+  font-size: var(--mantine-font-size-sm);
+  color: var(--mantine-color-dimmed);
+}
+
 .link {
   display: inline-flex;
   align-items: center;

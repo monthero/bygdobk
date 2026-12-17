@@ -42,6 +42,11 @@
       line-height: 1.15;
     }
   }
+
+  &[data-status='canceled'] .title {
+    color: var(--mantine-color-dimmed);
+    text-decoration: line-through;
+  }
 }
 
 .cardHead {

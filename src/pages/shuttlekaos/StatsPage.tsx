@@ -7,9 +7,9 @@ import { useMyStats, type MyStats } from '~/shuttlekaos/queries';
 import { formatDate, wallTime } from '~/utils/dates';
 
 import { PageHead } from './home/PageHead';
-import { HomeSection, SessionHistory } from './home/SessionCards';
+import { SessionHistory } from './home/SessionCards';
 import { LoginPrompt } from './LoginPrompt';
-import { EmptyStats, PartnerList, StatsOverview, StatsSkeleton, StatTiles } from './MyStats';
+import { EmptyStats, StatsSkeleton, StatsView } from './MyStats';
 import { useKaosTitle } from './useKaosTitle';
 
 const SINCE: Intl.DateTimeFormatOptions = { month: 'long', year: 'numeric' };
@@ -26,21 +26,6 @@ const StatsSub: FC<{ stats: MyStats }> = ({ stats }) => {
     );
   }
   return <Plural value={sessions} one="# session played" other="# sessions played" />;
-};
-
-const StatsBody: FC<{ stats: MyStats }> = ({ stats }) => {
-  if (stats.totals.sessions === 0) return <EmptyStats />;
-  return (
-    <>
-      <StatsOverview stats={stats} />
-      <HomeSection title={<Trans comment="Heading for your stats tiles">Totals</Trans>}>
-        <StatTiles totals={stats.totals} />
-      </HomeSection>
-      <HomeSection title={<Trans>Favorite partners</Trans>}>
-        <PartnerList partners={stats.partners} />
-      </HomeSection>
-    </>
-  );
 };
 
 export const StatsPage: FC = () => {
@@ -67,7 +52,7 @@ export const StatsPage: FC = () => {
       />
     );
   } else if (stats.data) {
-    body = <StatsBody stats={stats.data} />;
+    body = stats.data.totals.sessions === 0 ? <EmptyStats /> : <StatsView stats={stats.data} />;
   } else {
     body = <StatsSkeleton />;
   }

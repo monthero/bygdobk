@@ -10,16 +10,19 @@ import { VisitDevice } from './model';
 
 const ENABLED = !import.meta.env.DEV && !navigator.webdriver;
 const SKIPPED = [ADMIN_PATH, '/styret', '/studie'];
+const PLAYER_PATH = '/shuttlekaos/spiller';
 const MAX_PATH = 200;
 const PHONE_MAX_SIDE = 600;
 const RPC_URL = `${ENV.VITE_SUPABASE_URL}/rest/v1/rpc/record_page_view`;
+
+const withoutPlayerId = (path: string) => (path.startsWith(`${PLAYER_PATH}/`) ? PLAYER_PATH : path);
 
 const isSkipped = (path: string) => SKIPPED.some((p) => path === p || path.startsWith(`${p}/`));
 
 const selectPath = (s: RouterState) => {
   if (s.status !== 'idle' || !s.resolvedLocation) return undefined;
   if (s.matches.some(({ _notFound, status }) => _notFound || status === 'notFound')) return undefined;
-  return s.resolvedLocation.pathname;
+  return withoutPlayerId(s.resolvedLocation.pathname);
 };
 
 const deviceOf = () => {

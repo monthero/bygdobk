@@ -1,0 +1,58 @@
+.bell {
+  overflow: visible;
+}
+
+.badge {
+  display: flex;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: min(60dvh, 480px);
+  margin: 0 -8px;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+
+  &[data-variant='sheet'] {
+    max-height: 64dvh;
+  }
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-block: 6px;
+}
+
+.skeletonRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skeletonText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 24px 16px 28px;
+  text-align: center;
+}
+
+.emptyIcon {
+  margin-bottom: 8px;
+  color: var(--bk-accent-strong);
+  font-size: 36px;
+}

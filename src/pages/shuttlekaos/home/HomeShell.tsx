@@ -9,6 +9,8 @@ import ChartBar from '~icons/ph/chart-bar';
 import ChartBarFill from '~icons/ph/chart-bar-fill';
 import PlayCircle from '~icons/ph/play-circle';
 import PlayCircleFill from '~icons/ph/play-circle-fill';
+import Ranking from '~icons/ph/ranking';
+import RankingFill from '~icons/ph/ranking-fill';
 import UsersThree from '~icons/ph/users-three';
 import UsersThreeFill from '~icons/ph/users-three-fill';
 
@@ -22,11 +24,11 @@ import { useFreshPlayer } from './useFreshPlayer';
 
 import classes from './HomeShell.module.css';
 
-const HomeTab = z.enum(['play', 'lobby', 'stats']);
+const HomeTab = z.enum(['play', 'lobby', 'rankings', 'stats']);
 type HomeTab = z.infer<typeof HomeTab>;
 
 type TabInfo = {
-  to: '/shuttlekaos' | '/shuttlekaos/lobby' | '/shuttlekaos/statistikk';
+  to: '/shuttlekaos' | '/shuttlekaos/lobby' | '/shuttlekaos/rangering' | '/shuttlekaos/statistikk';
   label: MessageDescriptor;
   icon: ReactNode;
   activeIcon: ReactNode;
@@ -49,9 +51,15 @@ const TABS: Record<HomeTab, TabInfo> = {
     icon: <UsersThree />,
     activeIcon: <UsersThreeFill />,
   },
+  [HomeTab.enum.rankings]: {
+    to: '/shuttlekaos/rangering',
+    label: msg({ message: 'Rankings', comment: 'ShuttleKaos tab: player rankings by rating' }),
+    icon: <Ranking />,
+    activeIcon: <RankingFill />,
+  },
   [HomeTab.enum.stats]: {
     to: '/shuttlekaos/statistikk',
-    label: msg({ message: 'Your stats', comment: 'ShuttleKaos tab: your results and history' }),
+    label: msg({ message: 'Stats', comment: 'ShuttleKaos tab: your results and history. Keep it to one short word' }),
     icon: <ChartBar />,
     activeIcon: <ChartBarFill />,
   },
@@ -73,7 +81,7 @@ const TabLinks: FC<NavProps> = ({ live, className, iconClassName }) => {
               {isActive ? activeIcon : icon}
               {live && tab === HomeTab.enum.play && <span className={classes.liveDot} aria-hidden />}
             </span>
-            {i18n._(label)}
+            <span className={classes.tabLabel}>{i18n._(label)}</span>
           </>
         )}
       </Link>

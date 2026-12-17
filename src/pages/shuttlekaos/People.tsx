@@ -2,8 +2,10 @@ import { Avatar, type MantineSize } from '@mantine/core';
 import { memo, type FC } from 'react';
 
 import { AVATAR_IMAGE_PROPS } from '~/components/auth';
+import { listFormat } from '~/i18n/current';
 
 import { isMe, namesOf, type ShownPlayer } from './labels';
+import { PlayerLink } from './PlayerLink';
 
 import classes from './People.module.css';
 
@@ -20,9 +22,32 @@ export const PlayerAvatar: FC<AvatarProps> = ({ player, size = 'md' }) => (
   />
 );
 
-type Props = { players: ShownPlayer[]; size?: MantineSize | number; stacked?: boolean; end?: boolean };
+type Named = Pick<ShownPlayer, 'name' | 'realName' | 'profileId'>;
 
-export const PlayerNames = memo<Props>(({ players, size = 'sm', stacked, end }) => {
+export const LinkedNames: FC<{ players: Named[] }> = ({ players }) => {
+  const sorted = players.toSorted((a, b) => Number(isMe(b)) - Number(isMe(a)));
+  const queue = sorted.values();
+  return listFormat()
+    .formatToParts(sorted.map((p) => p.name))
+    .map((part, index) => {
+      if (part.type !== 'element') return part.value;
+      return (
+        <PlayerLink key={index} profileId={queue.next().value?.profileId}>
+          {part.value}
+        </PlayerLink>
+      );
+    });
+};
+
+type Props = {
+  players: ShownPlayer[];
+  size?: MantineSize | number;
+  stacked?: boolean;
+  end?: boolean;
+  linked?: boolean;
+};
+
+export const PlayerNames = memo<Props>(({ players, size = 'sm', stacked, end, linked }) => {
   if (stacked) {
     return (
       <span className={classes.lines} data-end={end || undefined}>
@@ -30,7 +55,7 @@ export const PlayerNames = memo<Props>(({ players, size = 'sm', stacked, end }) 
           <span key={p.id} className={classes.entrant}>
             <PlayerAvatar player={p} size={size} />
             <span className={classes.name} data-me={isMe(p) || undefined}>
-              {p.name}
+              {linked ? <PlayerLink profileId={p.profileId}>{p.name}</PlayerLink> : p.name}
             </span>
           </span>
         ))}
@@ -45,7 +70,7 @@ export const PlayerNames = memo<Props>(({ players, size = 'sm', stacked, end }) 
         ))}
       </Avatar.Group>
       <span className={classes.name} data-me={players.some(isMe) || undefined}>
-        {namesOf(players)}
+        {linked ? <LinkedNames players={players} /> : namesOf(players)}
       </span>
     </span>
   );

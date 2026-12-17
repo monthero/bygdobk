@@ -1,0 +1,133 @@
+import { Trans, useLingui } from '@lingui/react/macro';
+import { Container, Skeleton } from '@mantine/core';
+import { getRouteApi } from '@tanstack/react-router';
+import type { FC, ReactNode } from 'react';
+import { z } from 'zod';
+
+import { useAuthReady, useSessionUserId } from '~/components/auth/hooks';
+import { Globe, LockSimple, Shuttle } from '~/components/ui';
+import { LoadError } from '~/pages/board/LoadError';
+import { ShuttleKaosError } from '~/shuttlekaos/queries';
+import { usePlayerProfile, type PlayerProfile } from '~/shuttlekaos/social';
+import { ShuttleKaosProblem } from '~/shuttlekaos/store';
+
+import { BrandHeader } from '../BrandHeader';
+import { LoginPrompt } from '../LoginPrompt';
+import { EmptyPanel, StatsSkeleton, StatsView } from '../MyStats';
+import { PlayerAvatar } from '../People';
+import { useKaosTitle } from '../useKaosTitle';
+import { FriendControl } from './FriendControl';
+import { RatingTile } from './RatingTile';
+
+import classes from './PlayerPage.module.css';
+
+const route = getRouteApi('/shuttlekaos/spiller/$profileId');
+
+const ProfileId = z.uuid();
+const RETRIES = 2;
+const AVATAR_SIZE = 96;
+
+const isNotFound = (error: unknown) =>
+  error instanceof ShuttleKaosError && error.problem === ShuttleKaosProblem.enum.notFound;
+
+const retryUnlessNotFound = (failures: number, error: Error) => !isNotFound(error) && failures < RETRIES;
+
+const PlayerStats: FC<{ profile: PlayerProfile }> = ({ profile }) => {
+  if (!profile.statsVisible) {
+    const shortName = profile.firstName ?? profile.name;
+    return (
+      <p className={classes.private}>
+        <LockSimple aria-hidden />
+        <Trans>{shortName} keeps their stats private.</Trans>
+      </p>
+    );
+  }
+  if (!profile.stats || profile.stats.totals.sessions === 0) {
+    return <EmptyPanel title={<Trans>No public sessions yet</Trans>} />;
+  }
+  return (
+    <>
+      <p className={classes.note}>
+        <Globe aria-hidden />
+        <Trans comment="Note above a player's stats: they only count sessions that are public">
+          Public sessions only
+        </Trans>
+      </p>
+      <StatsView stats={profile.stats} />
+    </>
+  );
+};
+
+const Profile: FC<{ profile: PlayerProfile }> = ({ profile }) => (
+  <>
+    <div className={classes.top}>
+      <section className={classes.hero}>
+        <PlayerAvatar player={profile} size={AVATAR_SIZE} />
+        <div className={classes.who}>
+          <h2 className={classes.name}>{profile.name}</h2>
+          <FriendControl profile={profile} />
+        </div>
+      </section>
+      {profile.statsVisible && <RatingTile profileId={profile.profileId} />}
+    </div>
+    <PlayerStats profile={profile} />
+  </>
+);
+
+const ProfileSkeleton: FC = () => (
+  <>
+    <Skeleton height={136} radius={20} aria-busy />
+    <StatsSkeleton />
+  </>
+);
+
+const SHUTTLE = <Shuttle />;
+
+const NotFound: FC = () => (
+  <EmptyPanel icon={SHUTTLE} title={<Trans>We can't find this player</Trans>}>
+    <Trans>The link may be wrong, or the account is gone.</Trans>
+  </EmptyPanel>
+);
+
+export const PlayerPage: FC = () => {
+  const { t } = useLingui();
+  const { profileId } = route.useParams();
+  const ready = useAuthReady();
+  const userId = useSessionUserId();
+  const valid = ProfileId.safeParse(profileId).success;
+  const profile = usePlayerProfile(profileId, { enabled: valid, retry: retryUnlessNotFound });
+  useKaosTitle(profile.data?.name ?? t({ message: 'Player', comment: 'Browser tab title for a player profile' }));
+
+  let body: ReactNode;
+  if (ready && !userId) {
+    body = (
+      <LoginPrompt>
+        <Trans>Log in to see players.</Trans>
+      </LoginPrompt>
+    );
+  } else if (profile.data) {
+    body = <Profile profile={profile.data} />;
+  } else if (!valid || isNotFound(profile.error)) {
+    body = <NotFound />;
+  } else if (profile.isError) {
+    body = (
+      <LoadError
+        title={t`Couldn't load this player`}
+        error={profile.error}
+        retrying={profile.isRefetching}
+        onRetry={() => void profile.refetch()}
+      />
+    );
+  } else {
+    body = <ProfileSkeleton />;
+  }
+
+  return (
+    <>
+      <BrandHeader back="previous" title={<Trans comment="Page title of a player profile">Player</Trans>} />
+      <Container size="md" py="lg" className={classes.page}>
+        {body}
+      </Container>
+    </>
+  );
+};

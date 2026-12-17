@@ -55,7 +55,14 @@ export const HomeSection: FC<{ title: ReactNode; action?: ReactNode; children: R
   </Stack>
 );
 
+const CanceledBadge: FC = () => (
+  <Badge color="red" variant="light">
+    <Trans comment="Session status: the session was called off">Canceled</Trans>
+  </Badge>
+);
+
 const StatusBadge: FC<{ status: SessionStatus }> = ({ status }) => {
+  if (status === SessionStatus.enum.canceled) return <CanceledBadge />;
   if (status === SessionStatus.enum.open) {
     return (
       <Badge color="teal" variant="light">
@@ -87,6 +94,7 @@ export const SessionCard = memo<CardProps>(({ summary, onAction }) => {
   const rank = summary.myResult?.rank;
   const points = summary.myResult?.pointsFor;
   const finished = summary.status === SessionStatus.enum.finished;
+  const canceled = summary.status === SessionStatus.enum.canceled;
   const running = summary.status === SessionStatus.enum.running;
   const go = () => void navigate({ to: '/shuttlekaos/$code', params: { code: summary.shareCode } });
 
@@ -97,7 +105,7 @@ export const SessionCard = memo<CardProps>(({ summary, onAction }) => {
           <StatusBadge status={summary.status} />
           {!summary.isPublic && <VisibilityBadge isPublic={false} />}
         </Group>
-        {finished && onAction && <PastMenu summary={summary} onAction={onAction} />}
+        {(finished || canceled) && onAction && <PastMenu summary={summary} onAction={onAction} />}
       </div>
       <Link to="/shuttlekaos/$code" params={{ code: summary.shareCode }} className={classes.cardLink}>
         <Text fw={700} size="lg" className={classes.title}>
@@ -165,11 +173,12 @@ const PastMenu: FC<Required<CardProps>> = ({ summary, onAction }) => {
         >
           <Trans>Set up again</Trans>
         </Menu.Item>
-        {summary.isOwner ? (
+        {summary.isOwner && (
           <Menu.Item color="red" leftSection={<Trash />} onClick={() => onAction(Action.enum.delete, summary)}>
             <Trans>Delete session</Trans>
           </Menu.Item>
-        ) : (
+        )}
+        {!summary.isOwner && (
           <Menu.Item leftSection={<SignOut />} onClick={() => onAction(Action.enum.leave, summary)}>
             <Trans>Remove me</Trans>
           </Menu.Item>
@@ -201,7 +210,8 @@ export const PastTable: FC<{ summaries: SessionSummary[]; onAction: Required<Car
     }
   >
     {summaries.map((summary) => {
-      const minutes = sessionMinutes(summary);
+      const canceled = summary.status === SessionStatus.enum.canceled;
+      const minutes = canceled ? null : sessionMinutes(summary);
       return (
         <SessionRow key={summary.id} code={summary.shareCode}>
           <Table.Td>
@@ -218,6 +228,7 @@ export const PastTable: FC<{ summaries: SessionSummary[]; onAction: Required<Car
             <Group gap={8} wrap="nowrap">
               <SessionLink code={summary.shareCode} title={summary.title} />
               <VisibilityIcon isPublic={summary.isPublic} />
+              {canceled && <CanceledBadge />}
             </Group>
           </Table.Td>
           <Table.Td>{summary.location?.name ?? '–'}</Table.Td>

@@ -4,6 +4,7 @@ import { Fragment, type FC, type ReactNode } from 'react';
 import type { SessionLocation } from '~/shuttlekaos/model';
 
 import { BackButton } from './BrandHeader';
+import { ReportHall } from './halls/ReportHall';
 import { BRAND } from './labels';
 import { LocationLink } from './LocationPicker';
 
@@ -19,6 +20,7 @@ type Props = {
   actions?: ReactNode;
   compact?: boolean;
   location?: SessionLocation | null;
+  reportable?: boolean;
   below?: ReactNode;
 };
 
@@ -30,6 +32,7 @@ export const SessionTop: FC<Props> = ({
   actions,
   compact,
   location,
+  reportable = true,
   below,
 }) => (
   <div className={classes.top} data-compact={compact || undefined}>
@@ -56,6 +59,7 @@ export const SessionTop: FC<Props> = ({
               ·
             </span>
             <LocationLink location={location} />
+            {reportable && <ReportHall location={location} />}
           </>
         )}
       </Text>

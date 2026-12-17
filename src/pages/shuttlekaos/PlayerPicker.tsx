@@ -180,6 +180,13 @@ export const PlayerPicker: FC<Props> = ({ players, signedIn, onChange }) => {
                     </Text>
                   )}
                 </span>
+                {account.isFriend && (
+                  <Badge variant="light" color="teal" size="sm" className={classes.linked}>
+                    <Trans comment="Tag on a search result: this player is one of your ShuttleKaos friends">
+                      Friend
+                    </Trans>
+                  </Badge>
+                )}
                 {!account.busy && <LinkSimple className={classes.accountIcon} aria-hidden />}
               </Combobox.Option>
             ))}

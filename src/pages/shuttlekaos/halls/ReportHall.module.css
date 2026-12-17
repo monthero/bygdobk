@@ -1,0 +1,5 @@
+.trigger {
+  margin-inline-start: 4px;
+  vertical-align: middle;
+  color: var(--mantine-color-dimmed);
+}

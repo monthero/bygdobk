@@ -1,13 +1,14 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import { FunctionsFetchError, FunctionsHttpError, type REALTIME_SUBSCRIBE_STATES } from '@supabase/supabase-js';
+import { FunctionsFetchError, FunctionsHttpError } from '@supabase/supabase-js';
 import { skipToken, useMutation, useQuery, type UseMutationOptions, type UseQueryOptions } from '@tanstack/react-query';
-import { useCallback, useSyncExternalStore } from 'react';
 import { z } from 'zod';
 
 import { queryClient } from '~/cms/queryClient';
 import { useSessionUserId } from '~/components/auth/hooks';
+import { onUserNudge } from '~/notifications/queries';
 import { getSupabase } from '~/supabase/client';
+import { createTopicWatcher, useTopicWatch } from '~/supabase/realtime';
 
 import {
   Format,
@@ -35,18 +36,16 @@ import {
   type ShuttleKaosRequest,
 } from './store';
 
-const SESSION_KEY = 'shuttlekaos-session';
+export const SESSION_KEY = 'shuttlekaos-session';
 const PUBLIC_KEY = 'shuttlekaos-public';
-const MY_SESSIONS_KEY = 'shuttlekaos-mine';
+export const MY_SESSIONS_KEY = 'shuttlekaos-mine';
 export const PAGE_SIZE = 10;
 const ACCOUNTS_KEY = 'shuttlekaos-accounts';
-const FINDABLE_KEY = 'shuttlekaos-findable';
 const CHAT_KEY = 'shuttlekaos-chat';
 const FUNCTION_NAME = 'shuttlekaos';
 const MIN_SEARCH_LENGTH = 2;
 const POLL_MS = 30_000;
 const UNSUBSCRIBED_POLL_MS = 5000;
-const CLOSE_DELAY_MS = 1000;
 const LIVE = new Set<SessionStatus>([SessionStatus.enum.open, SessionStatus.enum.running]);
 
 const MESSAGES: Record<ShuttleKaosProblem, MessageDescriptor> = {
@@ -175,13 +174,12 @@ const AccountList = z.array(
     firstName: z.string().nullable(),
     lastName: z.string().nullable(),
     avatarUrl: z.string().nullable(),
+    isFriend: z.boolean(),
     busy: z.boolean(),
   }),
 ) satisfies z.ZodType<AccountMatch[]>;
 
-const Findable = z.boolean();
-
-const Count = z.number().int();
+export const Count = z.number().int();
 
 const ChatMessage = z.object({
   id: z.uuid(),
@@ -200,7 +198,7 @@ const ChatMessages = z.array(ChatMessage);
 export const MatchResult = z.enum(['won', 'lost', 'drawn']);
 export type MatchResult = z.infer<typeof MatchResult>;
 
-const MyStats = z.object({
+export const MyStats = z.object({
   totals: z.object({
     sessions: Count,
     played: Count,
@@ -258,17 +256,16 @@ type AccountsKey = readonly [typeof ACCOUNTS_KEY, string | undefined, string];
 type ChatKey = readonly [typeof CHAT_KEY, string];
 type SendVariables = { code: string; body: string };
 type DeleteMessageVariables = { code: string; id: string };
-type FindableKey = readonly [typeof FINDABLE_KEY, string | undefined];
-type QueryOptions<TData, T, TKey extends readonly unknown[]> = Omit<
+export type QueryOptions<TData, T, TKey extends readonly unknown[]> = Omit<
   UseQueryOptions<TData, Error, T, TKey>,
   'queryKey' | 'queryFn'
 >;
-type MutationOptions<TData, TVariables> = Omit<UseMutationOptions<TData, Error, TVariables>, 'mutationFn'>;
+export type MutationOptions<TData, TVariables> = Omit<UseMutationOptions<TData, Error, TVariables>, 'mutationFn'>;
 type StartVariables = { code: string; revision: number };
 type LinkVariables = { code: string; playerId: string; profileId: string | null };
 type CreateVariables = { session: Session; series?: SeriesPlan | null };
 
-const callRpc = async (name: string, args?: Record<string, unknown>): Promise<unknown> => {
+export const callRpc = async (name: string, args?: Record<string, unknown>): Promise<unknown> => {
   const supabase = await getSupabase();
   const { data, error } = await supabase.rpc(name, args);
   if (error) throw rpcError(error);
@@ -325,12 +322,6 @@ const fetchMyStats = async () => MyStats.parse(await callRpc('my_shuttlekaos_sta
 
 const searchAccounts = async (query: string) =>
   AccountList.parse(await callRpc('search_shuttlekaos_accounts', { p_query: query }));
-
-const fetchFindable = async () => Findable.parse(await callRpc('my_shuttlekaos_findable'));
-
-const setFindable = async (findable: boolean) => {
-  await callRpc('set_shuttlekaos_findable', { p_findable: findable });
-};
 
 const createSession = ({ session, series }: CreateVariables) =>
   callFunction({ action: ShuttleKaosAction.enum.create, session, series });
@@ -411,57 +402,11 @@ const onNudge = (shareCode: string, payload: unknown) => {
   }
 };
 
-type Watch = {
-  subscribed: boolean;
-  listeners: Set<() => void>;
-  stop: () => void;
-  closing?: ReturnType<typeof setTimeout>;
-};
+const sessionWatcher = createTopicWatcher(sessionTopic, NUDGE_EVENT, onNudge);
 
-const watches = new Map<string, Watch>();
+onUserNudge(() => void queryClient.invalidateQueries({ queryKey: [MY_SESSIONS_KEY] }));
 
-// Not the enum value: importing it puts all of realtime-js in the entry bundle.
-const isJoined = (status: `${REALTIME_SUBSCRIBE_STATES}`) => status === 'SUBSCRIBED';
-
-const openWatch = (shareCode: string) => {
-  let stopped = false;
-  const watch: Watch = { subscribed: false, listeners: new Set(), stop: () => (stopped = true) };
-  void getSupabase().then((supabase) => {
-    if (stopped) return;
-    const channel = supabase
-      .channel(sessionTopic(shareCode))
-      .on('broadcast', { event: NUDGE_EVENT }, ({ payload }) => onNudge(shareCode, payload))
-      .subscribe((status) => {
-        watch.subscribed = isJoined(status);
-        for (const listener of watch.listeners) listener();
-      });
-    watch.stop = () => void supabase.removeChannel(channel);
-  });
-  return watch;
-};
-
-// Closing a little later lets a quick remount, such as React's strict mode, reuse the channel.
-const watchSession = (shareCode: string, listener: () => void) => {
-  if (!shareCode) return () => undefined;
-  const watch = watches.get(shareCode) ?? openWatch(shareCode);
-  watches.set(shareCode, watch);
-  clearTimeout(watch.closing);
-  watch.listeners.add(listener);
-  return () => {
-    watch.listeners.delete(listener);
-    if (watch.listeners.size > 0) return;
-    watch.closing = setTimeout(() => {
-      watch.stop();
-      watches.delete(shareCode);
-    }, CLOSE_DELAY_MS);
-  };
-};
-
-const useSessionNudges = (shareCode: string) => {
-  const subscribe = useCallback((listener: () => void) => watchSession(shareCode, listener), [shareCode]);
-  const isSubscribed = useCallback(() => watches.get(shareCode)?.subscribed ?? false, [shareCode]);
-  return useSyncExternalStore(subscribe, isSubscribed);
-};
+const useSessionNudges = (shareCode: string) => useTopicWatch(sessionWatcher, shareCode);
 
 const canonicalLevels = (levels: readonly Level[]) => Level.options.filter((level) => levels.includes(level));
 
@@ -534,22 +479,6 @@ export const useAccountSearch = <T = AccountMatch[]>(
     ...options,
   });
 };
-
-export const useFindable = <T = boolean>(options?: QueryOptions<boolean, T, FindableKey>) => {
-  const userId = useSessionUserId();
-  return useQuery({
-    queryKey: [FINDABLE_KEY, userId] as const,
-    queryFn: userId ? fetchFindable : skipToken,
-    ...options,
-  });
-};
-
-export const useSetFindable = (options?: MutationOptions<void, boolean>) =>
-  useMutation({
-    mutationFn: setFindable,
-    onSettled: () => queryClient.invalidateQueries({ queryKey: [FINDABLE_KEY] }),
-    ...options,
-  });
 
 export const useCreateSession = (options?: MutationOptions<ShuttleKaosReply, CreateVariables>) =>
   useMutation({ mutationFn: createSession, onSettled: refreshLists, ...options });

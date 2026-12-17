@@ -37,6 +37,12 @@ const unitListFormats = cachedFormat<null, Intl.ListFormat>(
 
 export const unitListFormat = () => unitListFormats(null);
 
+const relativeTimeFormats = cachedFormat<null, Intl.RelativeTimeFormat>(
+  (tag) => new Intl.RelativeTimeFormat(tag, { numeric: 'auto' }),
+);
+
+export const relativeTimeFormat = () => relativeTimeFormats(null);
+
 const orListFormats = cachedFormat<null, Intl.ListFormat>((tag) => new Intl.ListFormat(tag, { type: 'disjunction' }));
 
 export const orListFormat = () => orListFormats(null);

@@ -122,20 +122,39 @@
   opacity: 0.4;
 }
 
-.expand {
+.expandable {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  width: 100%;
   min-height: 44px;
+
+  & a {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.expand {
+  display: flex;
+  flex: none;
   color: inherit;
-  text-align: start;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--mantine-radius-sm);
+  }
 
   &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
     outline: 2px solid var(--bk-accent-strong);
     outline-offset: 2px;
-    border-radius: var(--mantine-radius-sm);
   }
 }
 

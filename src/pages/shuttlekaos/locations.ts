@@ -3,7 +3,10 @@ import Fuse, { type IFuseOptions } from 'fuse.js';
 import { z } from 'zod';
 
 import { queryClient } from '~/cms/queryClient';
+import { currentLocale } from '~/i18n/current';
+import { intlLocale } from '~/i18n/locales';
 import type { SessionLocation } from '~/shuttlekaos/model';
+import { LocationStatus } from '~/shuttlekaos/places';
 import { getSupabase } from '~/supabase/client';
 import { foldAe } from '~/utils/search';
 
@@ -21,10 +24,24 @@ const LocationRow = z.object({
   lat: z.number(),
   lng: z.number(),
   sort_order: z.number(),
+  status: LocationStatus,
 });
 
-const toLocation = ({ id, name, address, lat, lng }: z.infer<typeof LocationRow>): SessionLocation => ({
+export type ListedLocation = SessionLocation & { status: LocationStatus };
+
+type Searchable = Pick<SessionLocation, 'name' | 'address'>;
+
+const toLocation = ({ id, name, address, lat, lng, status }: z.infer<typeof LocationRow>): ListedLocation => ({
   locationId: id,
+  name,
+  address,
+  lat,
+  lng,
+  status,
+});
+
+export const sessionLocation = ({ locationId, name, address, lat, lng }: SessionLocation): SessionLocation => ({
+  locationId,
   name,
   address,
   lat,
@@ -35,7 +52,7 @@ const fetchLocations = async () => {
   const supabase = await getSupabase();
   const { data, error } = await supabase
     .from('shuttlekaos_locations')
-    .select('id, name, address, lat, lng, sort_order')
+    .select('id, name, address, lat, lng, sort_order, status')
     .order('sort_order');
   if (error) throw error;
   return z
@@ -47,11 +64,13 @@ const fetchLocations = async () => {
 
 type LocationsKey = readonly [typeof LOCATIONS_KEY];
 
-export const useLocations = <T = SessionLocation[]>(
-  options?: Omit<UseQueryOptions<SessionLocation[], Error, T, LocationsKey>, 'queryKey' | 'queryFn'>,
+export const useLocations = <T = ListedLocation[]>(
+  options?: Omit<UseQueryOptions<ListedLocation[], Error, T, LocationsKey>, 'queryKey' | 'queryFn'>,
 ) => useQuery({ queryKey: [LOCATIONS_KEY] as const, queryFn: fetchLocations, staleTime: STALE_MS, ...options });
 
-const FUSE_OPTIONS: IFuseOptions<SessionLocation> = {
+export const refreshLocations = () => queryClient.invalidateQueries({ queryKey: [LOCATIONS_KEY] });
+
+const FUSE_OPTIONS: IFuseOptions<Searchable> = {
   keys: [
     { name: 'name', weight: 2, getFn: (location) => foldAe(location.name) },
     { name: 'address', weight: 1, getFn: (location) => foldAe(location.address ?? '') },
@@ -63,13 +82,30 @@ const FUSE_OPTIONS: IFuseOptions<SessionLocation> = {
   tokenMatch: 'all',
 };
 
-export const filterLocations = (locations: SessionLocation[], query: string) => {
+export const filterLocations = <T extends Searchable>(locations: T[], query: string) => {
   const text = query.trim();
   if (!text) return locations;
-  return new Fuse(locations, FUSE_OPTIONS).search(foldAe(text)).map((result) => result.item);
+  return new Fuse<T>(locations, FUSE_OPTIONS).search(foldAe(text)).map((result) => result.item);
 };
 
-export const mapsUrl = (location: SessionLocation) =>
+const COUNTRY_CODE = /^[A-Z]{2}$/;
+const REGION_NAMES = new Map<string, Intl.DisplayNames>();
+
+export const countryName = (code: string) => {
+  if (!COUNTRY_CODE.test(code)) return code;
+  const tag = intlLocale(currentLocale());
+  let names = REGION_NAMES.get(tag);
+  if (!names) {
+    names = new Intl.DisplayNames(tag, { type: 'region' });
+    REGION_NAMES.set(tag, names);
+  }
+  return names.of(code) ?? code;
+};
+
+export const areaText = ({ region, countryCode }: { region: string | null; countryCode: string | null }) =>
+  [region, countryCode && countryName(countryCode)].filter(Boolean).join(', ');
+
+export const mapsUrl = (location: Pick<SessionLocation, 'lat' | 'lng'>) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${location.lat},${location.lng}`)}`;
 
 const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
@@ -88,7 +124,7 @@ const nearest = (locations: SessionLocation[], lat: number, lng: number) => {
     const km = distanceKm(lat, lng, location);
     if (!best || km < best.km) best = { location, km };
   }
-  return best && best.km <= NEAR_KM ? best.location : null;
+  return best && best.km <= NEAR_KM ? sessionLocation(best.location) : null;
 };
 
 export const currentPosition = () =>

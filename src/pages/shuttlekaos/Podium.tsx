@@ -5,8 +5,8 @@ import { memo } from 'react';
 import { CrownSimpleFill, MedalFill, TrophyFill } from '~/components/ui';
 import type { Standing } from '~/shuttlekaos/model';
 
-import { namesOf, type PlayerMap, playersOf } from './labels';
-import { PlayerAvatar } from './People';
+import { type PlayerMap, playersOf } from './labels';
+import { LinkedNames, PlayerAvatar } from './People';
 
 import classes from './Podium.module.css';
 
@@ -48,7 +48,7 @@ export const Podium = memo<Props>(({ rows, players }) => {
                 </span>
               </div>
               <Text fw={700} ta="center" lineClamp={2} className={classes.name}>
-                {namesOf(members)}
+                <LinkedNames players={members} />
               </Text>
               <div className={classes.step}>{row.rank}</div>
             </li>

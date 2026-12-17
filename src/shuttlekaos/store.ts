@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 import { z } from 'zod';
 
-import { Session, SessionStatus, SetupProblem, WeeksBetween } from './model.ts';
+import { Session, SessionStatus, SetupProblem, Weekdays, WeeksBetween } from './model.ts';
 
 export const SESSION_IDLE_MINUTES = 60;
 export const MAX_DAYS_AHEAD = 60;
@@ -13,8 +13,10 @@ export const idleSince = ({ status, updatedAt, scheduledAt }: IdleClock) => {
   return dayjs(scheduledAt).isAfter(updatedAt) ? scheduledAt : updatedAt;
 };
 
+const LIVE_STATUSES: ReadonlySet<SessionStatus> = new Set([SessionStatus.enum.open, SessionStatus.enum.running]);
+
 export const isStale = (session: IdleClock) =>
-  session.status !== SessionStatus.enum.finished && dayjs().diff(idleSince(session), 'minute') >= SESSION_IDLE_MINUTES;
+  LIVE_STATUSES.has(session.status) && dayjs().diff(idleSince(session), 'minute') >= SESSION_IDLE_MINUTES;
 
 export const canSchedule = (iso: string) => {
   const at = dayjs(iso);
@@ -56,7 +58,7 @@ export type Nudge = z.infer<typeof Nudge>;
 export const ShuttleKaosAction = z.enum(['create', 'save', 'start', 'join', 'leave', 'delete', 'link']);
 export type ShuttleKaosAction = z.infer<typeof ShuttleKaosAction>;
 
-export const SeriesPlan = z.object({ every: WeeksBetween, endsOn: z.iso.date().nullable() });
+export const SeriesPlan = z.object({ every: WeeksBetween, weekdays: Weekdays, endsOn: z.iso.date().nullable() });
 export type SeriesPlan = z.infer<typeof SeriesPlan>;
 
 export const ShuttleKaosRequest = z.discriminatedUnion('action', [

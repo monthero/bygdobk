@@ -22,6 +22,7 @@ import { safeLocalStorage } from '~/stores/persistence';
 
 import { formatStart } from './labels';
 import { PlayerAvatar } from './People';
+import { PlayerLink } from './PlayerLink';
 
 import classes from './SessionChat.module.css';
 
@@ -64,7 +65,11 @@ const Message = memo<MessageProps>(({ message, first, selected, onSelect, onDele
       <div className={classes.content}>
         {first && (
           <Text size="xs" c="dimmed" className={classes.meta}>
-            {!message.mine && <span className={classes.name}>{message.name}</span>}
+            {!message.mine && (
+              <span className={classes.name}>
+                <PlayerLink profileId={message.profileId}>{message.name}</PlayerLink>
+              </span>
+            )}
             {formatStart(message.createdAt)}
           </Text>
         )}

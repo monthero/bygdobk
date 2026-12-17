@@ -1,0 +1,11 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 0 8px 10px 54px;
+}
+
+.error {
+  flex-basis: 100%;
+}

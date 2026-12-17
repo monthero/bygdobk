@@ -5,6 +5,7 @@ import { memo } from 'react';
 import { AccountButton } from '~/components/auth';
 import { LanguageSwitch } from '~/components/layout/LanguageSwitch';
 import { ThemeSwitch } from '~/components/layout/ThemeSwitch';
+import { NotificationBell } from '~/components/notifications/NotificationBell';
 import { Shuttle } from '~/components/ui';
 
 import { Wordmark } from './BrandHeader';
@@ -24,6 +25,7 @@ export const AppHeader = memo(() => (
     <div className={classes.actions}>
       <LanguageSwitch />
       <ThemeSwitch />
+      <NotificationBell />
       <AccountButton />
     </div>
   </Container>

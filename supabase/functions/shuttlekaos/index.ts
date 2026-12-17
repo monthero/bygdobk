@@ -39,6 +39,7 @@ type Admin = SupabaseContext['supabaseAdmin'];
 const MAX_BODY_BYTES = 262_144;
 const WRITE_TRIES = 3;
 const NUDGE_TIMEOUT_MS = 3000;
+const USABLE_LOCATIONS = ['approved', 'pending'];
 const ROW_COLUMNS = 'id, owner_id, share_code, revision, status, updated_at, removed_profile_ids, data';
 
 const STATUS: Record<ShuttleKaosProblem, number> = {
@@ -183,8 +184,11 @@ const callWrite = async (admin: Admin, fn: string, args: Record<string, unknown>
   return Written.parse(data);
 };
 
-const write = (admin: Admin, owner: string, session: Session, expected: number | null, removed: string[]) =>
-  callWrite(admin, 'shuttlekaos_write', {
+type Writer = { actor: string; owner: string };
+
+const write = (admin: Admin, { actor, owner }: Writer, session: Session, expected: number | null, removed: string[]) =>
+  callWrite(admin, 'shuttlekaos_write_as', {
+    p_actor: actor,
     p_owner: owner,
     p_data: session,
     p_expected: expected,
@@ -197,6 +201,7 @@ const writeSeries = (admin: Admin, owner: string, session: Session, series: Seri
     p_owner: owner,
     p_data: session,
     p_every: series.every,
+    p_weekdays: series.weekdays,
     p_ends_on: series.endsOn,
   });
 
@@ -234,6 +239,7 @@ const validated = (session: Session) => {
 };
 
 const canMoveTo = (current: Session, next: SessionStatus) => {
+  if (current.status === SessionStatus.enum.canceled || next === SessionStatus.enum.canceled) return false;
   if (next === SessionStatus.enum.finished) return true;
   if (current.status === SessionStatus.enum.finished) {
     return next === (current.startedAt === null ? SessionStatus.enum.open : SessionStatus.enum.running);
@@ -283,7 +289,7 @@ const officialLocation = async (admin: Admin, location: SessionLocation | null |
     .from('shuttlekaos_locations')
     .select('id, name, address, lat, lng')
     .eq('id', location.locationId)
-    .eq('is_active', true)
+    .in('status', USABLE_LOCATIONS)
     .maybeSingle();
   if (error) throw error;
   if (!data) throw new Rejection(ShuttleKaosProblem.enum.invalid);
@@ -311,7 +317,11 @@ const create = async (admin: Admin, userId: string, session: Session, series: Se
     scheduledAt,
     seriesId: null,
   });
-  return changed(await (series ? writeSeries(admin, userId, next, series) : write(admin, userId, next, null, [])));
+  return changed(
+    await (series
+      ? writeSeries(admin, userId, next, series)
+      : write(admin, { actor: userId, owner: userId }, next, null, [])),
+  );
 };
 
 const save = async (admin: Admin, userId: string, session: Session) => {
@@ -340,7 +350,9 @@ const save = async (admin: Admin, userId: string, session: Session) => {
     seriesId: current.seriesId ?? null,
   });
   return changed(
-    await withCurrent(admin, row.id, () => write(admin, userId, next, row.revision, row.removed_profile_ids)),
+    await withCurrent(admin, row.id, () =>
+      write(admin, { actor: userId, owner: userId }, next, row.revision, row.removed_profile_ids),
+    ),
   );
 };
 
@@ -353,7 +365,9 @@ const start = async (admin: Admin, userId: string, code: string, revision: numbe
   if (setup) throw new Rejection(ShuttleKaosProblem.enum.invalid, { setup });
   const next = validated({ ...startSession(current), updatedAt: nowIso() });
   return changed(
-    await withCurrent(admin, row.id, () => write(admin, userId, next, row.revision, row.removed_profile_ids)),
+    await withCurrent(admin, row.id, () =>
+      write(admin, { actor: userId, owner: userId }, next, row.revision, row.removed_profile_ids),
+    ),
   );
 };
 
@@ -380,7 +394,9 @@ const join = (admin: Admin, userId: string, code: string) =>
     };
     const next = { ...setPlayers(current, [...current.players, me], current.pairs), updatedAt: nowIso() };
     const removed = row.removed_profile_ids.filter((id) => id !== userId);
-    return changedHidden(await write(admin, row.owner_id, validated(next), row.revision, removed));
+    return changedHidden(
+      await write(admin, { actor: userId, owner: row.owner_id }, validated(next), row.revision, removed),
+    );
   });
 
 const leave = (admin: Admin, userId: string, code: string) =>
@@ -402,7 +418,15 @@ const leave = (admin: Admin, userId: string, code: string) =>
           )
         : { ...settled, players: unlinkRemoved(settled.players, [userId]) };
     const removed = Array.from(new Set([...row.removed_profile_ids, userId]));
-    return changedHidden(await write(admin, row.owner_id, { ...next, updatedAt: nowIso() }, row.revision, removed));
+    return changedHidden(
+      await write(
+        admin,
+        { actor: userId, owner: row.owner_id },
+        { ...next, updatedAt: nowIso() },
+        row.revision,
+        removed,
+      ),
+    );
   });
 
 const settledFinished = (row: Row): Session | null => {
@@ -452,7 +476,7 @@ const link = (admin: Admin, userId: string, code: string, playerId: string, prof
         candidate.id === playerId ? { ...candidate, profileId, avatarUrl } : candidate,
       ),
     };
-    const written = await write(admin, row.owner_id, validated(next), row.revision, removed);
+    const written = await write(admin, { actor: userId, owner: row.owner_id }, validated(next), row.revision, removed);
     return isOwner ? changed(written) : changedHidden(written);
   });
 

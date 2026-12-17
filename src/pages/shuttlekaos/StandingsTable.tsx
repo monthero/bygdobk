@@ -11,7 +11,7 @@ import { Partners, PlayStyle, ScoreMode, type Session, type Standing } from '~/s
 import { MatchResult } from '~/shuttlekaos/queries';
 import { mergeParsed, safeJSONStorage } from '~/stores/persistence';
 
-import { formOf, playersOf, RESULT_LABELS, TableVariant, type PlayerMap } from './labels';
+import { formOf, namesOf, playersOf, RESULT_LABELS, TableVariant, type PlayerMap } from './labels';
 import { PlayerNames } from './People';
 
 import classes from './StandingsTable.module.css';
@@ -292,7 +292,9 @@ export const StandingsTable = memo<Props>(
             const leader = row.rank === 1 && !nobodyPlayed;
             const open = expanded === row.entrantId;
             const me = Boolean(highlight && row.playerIds.includes(highlight));
-            const names = <PlayerNames players={playersOf(players, row.playerIds)} />;
+            const members = playersOf(players, row.playerIds);
+            const label = namesOf(members);
+            const names = <PlayerNames players={members} linked />;
             return (
               <Fragment key={row.entrantId}>
                 <Table.Tr
@@ -312,14 +314,20 @@ export const StandingsTable = memo<Props>(
                   )}
                   <Table.Td className={classes.name}>
                     {expandable ? (
-                      <UnstyledButton
-                        className={classes.expand}
-                        aria-expanded={open}
-                        onClick={() => setExpanded(open ? null : row.entrantId)}
-                      >
+                      <div className={classes.expandable}>
                         {names}
-                        <CaretDown className={classes.caret} aria-hidden />
-                      </UnstyledButton>
+                        <UnstyledButton
+                          className={classes.expand}
+                          aria-expanded={open}
+                          aria-label={t({
+                            message: `Details for ${label}`,
+                            comment: 'Button in the final standings: opens the match details of a player or pair',
+                          })}
+                          onClick={() => setExpanded(open ? null : row.entrantId)}
+                        >
+                          <CaretDown className={classes.caret} aria-hidden />
+                        </UnstyledButton>
+                      </div>
                     ) : (
                       names
                     )}

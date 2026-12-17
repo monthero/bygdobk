@@ -1,0 +1,20 @@
+.switchBody {
+  justify-content: space-between;
+  gap: var(--mantine-spacing-md);
+}
+
+.switchLabel {
+  flex: 1;
+}
+
+.caret {
+  transition: transform 150ms ease;
+
+  &[data-opened] {
+    transform: rotate(180deg);
+  }
+}
+
+.notices {
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-xs) 0;
+}

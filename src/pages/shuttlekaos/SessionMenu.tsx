@@ -50,8 +50,10 @@ export const SessionMenu: FC<Props> = ({ view, hasOpenCourts, onEnd }) => {
   const { isOwner, myPlayerId, shareCode, session, series } = view;
   const running = session.status === SessionStatus.enum.running;
   const finished = session.status === SessionStatus.enum.finished;
+  const canceled = session.status === SessionStatus.enum.canceled;
+  const past = finished || canceled;
   const canEnd = isOwner && running && onEnd;
-  const canCopy = finished && (isOwner || myPlayerId !== null);
+  const canCopy = past && (isOwner || myPlayerId !== null);
   const canLeave = !isOwner && myPlayerId !== null && !running;
   const url = sessionUrl(shareCode);
 
@@ -73,7 +75,7 @@ export const SessionMenu: FC<Props> = ({ view, hasOpenCourts, onEnd }) => {
   const quit = () =>
     leave.mutate(shareCode, {
       onSuccess: () => {
-        notifyDone(finished ? t`You're off that session.` : t`You left the session.`);
+        notifyDone(past ? t`You're off that session.` : t`You left the session.`);
         close();
       },
     });
@@ -99,13 +101,17 @@ export const SessionMenu: FC<Props> = ({ view, hasOpenCourts, onEnd }) => {
           </ActionIcon>
         </Menu.Target>
         <Menu.Dropdown>
-          <Menu.Item hiddenFrom="sm" leftSection={<ShareNetwork />} onClick={() => share(shareCode, session.title)}>
-            <Trans>Share the live scores</Trans>
-          </Menu.Item>
-          <Menu.Item leftSection={<QrCode />} onClick={() => setConfirm(Confirm.enum.qr)}>
-            <Trans>Show QR code</Trans>
-          </Menu.Item>
-          {isOwner && (
+          {!canceled && (
+            <>
+              <Menu.Item hiddenFrom="sm" leftSection={<ShareNetwork />} onClick={() => share(shareCode, session.title)}>
+                <Trans>Share the live scores</Trans>
+              </Menu.Item>
+              <Menu.Item leftSection={<QrCode />} onClick={() => setConfirm(Confirm.enum.qr)}>
+                <Trans>Show QR code</Trans>
+              </Menu.Item>
+            </>
+          )}
+          {isOwner && !canceled && (
             <Menu.Item
               leftSection={<TelevisionSimple />}
               renderRoot={(props) => (
@@ -137,7 +143,7 @@ export const SessionMenu: FC<Props> = ({ view, hasOpenCourts, onEnd }) => {
           )}
           {canLeave && (
             <Menu.Item leftSection={<SignOut />} onClick={() => setConfirm(Confirm.enum.leave)}>
-              {finished ? <Trans>Remove me</Trans> : <Trans>Leave session</Trans>}
+              {past ? <Trans>Remove me</Trans> : <Trans>Leave session</Trans>}
             </Menu.Item>
           )}
           {isOwner && series && (
@@ -232,18 +238,16 @@ export const SessionMenu: FC<Props> = ({ view, hasOpenCourts, onEnd }) => {
       <ResponsiveModal
         opened={confirm === Confirm.enum.leave}
         onClose={close}
-        title={finished ? <Trans>Remove yourself?</Trans> : <Trans>Leave this session?</Trans>}
+        title={past ? <Trans>Remove yourself?</Trans> : <Trans>Leave this session?</Trans>}
       >
         <Stack gap="md">
           <Text>
-            {finished ? (
-              <Trans>The session disappears from your history. The organizer keeps the scores.</Trans>
-            ) : (
-              <Trans>You can join again while it's still open.</Trans>
-            )}
+            {finished && <Trans>The session disappears from your history. The organizer keeps the scores.</Trans>}
+            {canceled && <Trans>The session disappears from your history.</Trans>}
+            {!past && <Trans>You can join again while it's still open.</Trans>}
           </Text>
           <ConfirmActions
-            confirmLabel={finished ? <Trans>Remove me</Trans> : <Trans>Leave</Trans>}
+            confirmLabel={past ? <Trans>Remove me</Trans> : <Trans>Leave</Trans>}
             icon={<SignOut />}
             pending={leave.isPending}
             error={errorOf(leave.error)}

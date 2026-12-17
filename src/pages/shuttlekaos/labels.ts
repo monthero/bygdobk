@@ -28,7 +28,6 @@ import {
   type Session,
   type SessionSummary,
   type Settings,
-  type WeeksBetween,
 } from '~/shuttlekaos/model';
 import { MatchResult } from '~/shuttlekaos/queries';
 import { canSchedule, isStale, MAX_DAYS_AHEAD, SESSION_IDLE_MINUTES, type SeriesPlan } from '~/shuttlekaos/store';
@@ -336,32 +335,45 @@ const START_CUE_MINUTES = 10;
 export const startCueAt = (scheduledAt: string) =>
   dayjs(scheduledAt).subtract(START_CUE_MINUTES, 'minute').toISOString();
 
-export const REPEAT_WEEKS: Record<Repeat, WeeksBetween | null> = {
-  [Repeat.enum.none]: null,
-  [Repeat.enum.weekly]: 1,
-  [Repeat.enum.biweekly]: 2,
+const REPEATS_WEEKLY = {
+  open: msg({ message: 'Repeats every {weekdays}', comment: 'weekdays lists day names, e.g. Tuesday and Thursday' }),
+  until: msg({
+    message: 'Repeats every {weekdays} until {date}',
+    comment: 'weekdays lists day names, e.g. Tuesday and Thursday. date is the last date',
+  }),
 };
 
-const REPEATS: Record<WeeksBetween, { open: MessageDescriptor; until: MessageDescriptor }> = {
-  1: {
-    open: msg({ message: 'Repeats every {weekday}', comment: 'weekday is a day name, e.g. Thursday' }),
-    until: msg({
-      message: 'Repeats every {weekday} until {date}',
-      comment: 'weekday is a day name, e.g. Thursday. date is the last date',
-    }),
-  },
-  2: {
-    open: msg({ message: 'Repeats every other {weekday}', comment: 'weekday is a day name, e.g. Thursday' }),
-    until: msg({
-      message: 'Repeats every other {weekday} until {date}',
-      comment: 'weekday is a day name, e.g. Thursday. date is the last date',
-    }),
-  },
+const REPEATS_BIWEEKLY = {
+  open: msg({
+    message: 'Repeats every other {weekdays}',
+    comment: 'Every second week. weekdays lists day names, e.g. Tuesday and Thursday',
+  }),
+  until: msg({
+    message: 'Repeats every other {weekdays} until {date}',
+    comment: 'Every second week. weekdays lists day names, e.g. Tuesday and Thursday. date is the last date',
+  }),
 };
 
-export const repeatsLabel = ({ weekday, every, endsOn }: Pick<SeriesInfo, 'weekday' | 'every' | 'endsOn'>) => {
-  const messages = REPEATS[every];
-  const values = { weekday: weekdayName(weekday) };
+const REPEATS_SPACED = {
+  open: msg({
+    message: 'Repeats every {weeks} weeks on {weekdays}',
+    comment: 'weeks is 3 to 8. weekdays lists day names, e.g. Tuesday and Thursday',
+  }),
+  until: msg({
+    message: 'Repeats every {weeks} weeks on {weekdays} until {date}',
+    comment: 'weeks is 3 to 8. weekdays lists day names, e.g. Tuesday and Thursday. date is the last date',
+  }),
+};
+
+const repeatMessages = (every: number) => {
+  if (every === 1) return REPEATS_WEEKLY;
+  if (every === 2) return REPEATS_BIWEEKLY;
+  return REPEATS_SPACED;
+};
+
+export const repeatsLabel = ({ weekdays, every, endsOn }: Pick<SeriesInfo, 'weekdays' | 'every' | 'endsOn'>) => {
+  const messages = repeatMessages(every);
+  const values = { weekdays: listFormat().format(weekdays.map((day) => weekdayName(day))), weeks: every };
   if (!endsOn) return { ...messages.open, values };
   return { ...messages.until, values: { ...values, date: formatDate(date(endsOn), SHORT_DATE) } };
 };
@@ -375,23 +387,41 @@ export const WHEN_LABELS: Record<When, MessageDescriptor> = {
 };
 
 export const REPEAT_LABELS: Record<Repeat, MessageDescriptor> = {
-  [Repeat.enum.none]: msg({ message: 'Once', comment: 'Session repeat option: no repeat' }),
-  [Repeat.enum.weekly]: msg({ message: 'Weekly', comment: 'Session repeat option' }),
-  [Repeat.enum.biweekly]: msg({ message: 'Every 2 weeks', comment: 'Session repeat option' }),
+  [Repeat.enum.once]: msg({ message: 'Once', comment: 'Session repeat option: no repeat' }),
+  [Repeat.enum.repeats]: msg({ message: 'Repeats', comment: 'Session repeat option: happens again on set weekdays' }),
 };
 
-export type Schedule = { when: When; day: string | null; time: string; repeat: Repeat; endsOn: string | null };
+export type Schedule = {
+  when: When;
+  day: string | null;
+  time: string;
+  repeat: Repeat;
+  every: number;
+  weekdays: number[];
+  endsOn: string | null;
+};
 
-export const NOW: Schedule = { when: When.enum.now, day: null, time: '18:00', repeat: Repeat.enum.none, endsOn: null };
+export const NOW: Schedule = {
+  when: When.enum.now,
+  day: null,
+  time: '18:00',
+  repeat: Repeat.enum.once,
+  every: 1,
+  weekdays: [],
+  endsOn: null,
+};
 
 export const lastScheduleDay = () => today().add(MAX_DAYS_AHEAD, 'day').format(ISO_DAY);
 
 export const scheduledAtOf = ({ when, day, time }: Schedule) =>
   when === When.enum.later && day && time ? fromWall(day, time) : null;
 
-export const seriesPlanOf = (schedule: Schedule): SeriesPlan | null => {
-  const every = REPEAT_WEEKS[schedule.repeat];
-  return schedule.when === When.enum.later && every ? { every, endsOn: schedule.endsOn } : null;
+export const repeatWeekdays = (day: string, picked: readonly number[]) =>
+  [...new Set([...picked, date(day).isoWeekday()])].sort((a, b) => a - b);
+
+export const seriesPlanOf = ({ when, day, repeat, every, weekdays, endsOn }: Schedule): SeriesPlan | null => {
+  if (when !== When.enum.later || repeat !== Repeat.enum.repeats || !day) return null;
+  return { every, weekdays: repeatWeekdays(day, weekdays), endsOn };
 };
 
 export const ScheduleProblem = z.enum(['missing', 'past', 'tooFar']);
@@ -442,5 +472,9 @@ export const SCAN_LABELS: Record<SessionStatus, MessageDescriptor> = {
   [SessionStatus.enum.finished]: msg({
     message: 'Scan for the results',
     comment: 'Next to a QR code that opens the final standings',
+  }),
+  [SessionStatus.enum.canceled]: msg({
+    message: 'Scan for the details',
+    comment: 'Next to a QR code that opens a canceled session',
   }),
 };

@@ -4,7 +4,7 @@ import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 
 import { CLUB_TIME_ZONE } from '~/cms/schedule';
-import { dateFormat } from '~/i18n/current';
+import { dateFormat, relativeTimeFormat } from '~/i18n/current';
 
 dayjs.extend(utc);
 dayjs.extend(isoWeek);
@@ -41,6 +41,17 @@ export const formatDate = (d: Dayjs, options: Intl.DateTimeFormatOptions) => dat
 
 export const formatDateRange = (start: Dayjs, end: Dayjs, options: Intl.DateTimeFormatOptions) =>
   dateFormat(options).formatRange(wallDate(start), wallDate(end));
+
+const AGO_UNITS = ['day', 'hour', 'minute'] as const;
+
+export const timeAgo = (iso: string) => {
+  const now = dayjs();
+  for (const unit of AGO_UNITS) {
+    const count = now.diff(iso, unit);
+    if (count >= 1) return relativeTimeFormat().format(-count, unit);
+  }
+  return relativeTimeFormat().format(0, 'second');
+};
 
 export const weekdayName = (isoWeekday: number, style: 'long' | 'short' = 'long') =>
   formatDate(today().isoWeekday(isoWeekday), { weekday: style });

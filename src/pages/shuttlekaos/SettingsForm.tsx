@@ -34,15 +34,17 @@ import {
   MAX_COURTS,
   MAX_PLAYERS,
   MAX_ROUNDS,
+  MAX_WEEKS_BETWEEN,
   MIN_PLAYER_LIMIT,
   Partners,
   PlayStyle,
   Repeat,
   ScoreMode,
+  Weekday,
   type Pair,
   type Settings,
 } from '~/shuttlekaos/model';
-import { date, fromWall, ISO_DAY, today, todayIso } from '~/utils/dates';
+import { date, fromWall, ISO_DAY, today, todayIso, weekdayName } from '~/utils/dates';
 
 import { Field, Section } from './FormParts';
 import {
@@ -53,8 +55,8 @@ import {
   PARTNER_LABELS,
   REPEAT_LABELS,
   formatScheduled,
-  REPEAT_WEEKS,
   repeatsLabel,
+  repeatWeekdays,
   RoundsChoice,
   roundsChoice,
   SCORE_MODE_LABELS,
@@ -84,6 +86,13 @@ const POINT_PRESETS: Record<ScoreMode, number[]> = {
 const OTHER_POINTS = 'other';
 const SetsChoice = z.enum(['1', '3']);
 const LEVEL_CHIP_CLASS_NAMES = { root: classes.levelChipRoot, label: classes.levelChip };
+const ISO_WEEKDAYS = [1, 2, 3, 4, 5, 6, 7];
+const PICKED_WEEKDAYS = z.array(z.coerce.number().pipe(Weekday)).catch([]);
+const WEEKDAY_CHIP_CLASS_NAMES = {
+  root: classes.levelChipRoot,
+  label: classes.weekdayChip,
+  iconWrapper: classes.weekdayChipIcon,
+};
 const SEGMENT_CLASS_NAMES = { root: classes.segmented, label: classes.segmentLabel };
 
 const VISIBILITY_ICONS: Record<Visibility, ReactNode> = {
@@ -160,9 +169,11 @@ const formatPicked = (value: string) =>
 
 const ScheduleFields: FC<{ schedule: Schedule; onChange: (schedule: Schedule) => void }> = ({ schedule, onChange }) => {
   const { t, i18n } = useLingui();
-  const { day, repeat } = schedule;
+  const { day, repeat, every } = schedule;
   const problem = scheduleProblem(schedule);
-  const every = REPEAT_WEEKS[repeat];
+  const repeats = repeat === Repeat.enum.repeats;
+  const firstWeekday = day ? date(day).isoWeekday() : null;
+  const weekdays = day ? repeatWeekdays(day, schedule.weekdays) : schedule.weekdays;
   const patch = (next: Partial<Schedule>) => onChange({ ...schedule, ...next });
 
   const pickMoment = (next: string | null) => {
@@ -170,9 +181,13 @@ const ScheduleFields: FC<{ schedule: Schedule; onChange: (schedule: Schedule) =>
     patch({
       day: nextDay,
       time: next?.slice(DAY_LENGTH + 1, DAY_LENGTH + 1 + TIME_LENGTH) ?? schedule.time,
+      weekdays: nextDay === day ? schedule.weekdays : schedule.weekdays.filter((d) => d !== firstWeekday),
       endsOn: nextDay && schedule.endsOn && schedule.endsOn < nextDay ? null : schedule.endsOn,
     });
   };
+
+  const pickWeekdays = (value: string[]) =>
+    patch({ weekdays: PICKED_WEEKDAYS.parse(value).filter((d) => d !== firstWeekday) });
 
   return (
     <BoardDatesProvider>
@@ -201,8 +216,43 @@ const ScheduleFields: FC<{ schedule: Schedule; onChange: (schedule: Schedule) =>
             data={Repeat.options.map((value) => ({ value, label: i18n._(REPEAT_LABELS[value]) }))}
           />
         </Field>
-        {every && day && (
+        {repeats && day && (
           <>
+            <Field label={<Trans comment="Label above a number of weeks between repeats">Every</Trans>}>
+              <Group gap="sm">
+                <Stepper
+                  label={t`Weeks between dates`}
+                  value={every}
+                  min={1}
+                  max={MAX_WEEKS_BETWEEN}
+                  onChange={(value) => patch({ every: value ?? 1 })}
+                />
+                <Text>
+                  <Plural value={every} one="week" other="weeks" />
+                </Text>
+              </Group>
+            </Field>
+            <Field label={<Trans comment="Label above the weekdays a session repeats on">On</Trans>}>
+              <Chip.Group multiple value={weekdays.map(String)} onChange={pickWeekdays}>
+                <SimpleGrid cols={7} spacing={6} aria-label={t`Weekdays`}>
+                  {ISO_WEEKDAYS.map((weekday) => (
+                    <Chip
+                      key={weekday}
+                      value={String(weekday)}
+                      size="md"
+                      radius="xl"
+                      color="brand"
+                      autoContrast
+                      disabled={weekday === firstWeekday}
+                      classNames={WEEKDAY_CHIP_CLASS_NAMES}
+                      aria-label={weekdayName(weekday)}
+                    >
+                      {weekdayName(weekday, 'short')}
+                    </Chip>
+                  ))}
+                </SimpleGrid>
+              </Chip.Group>
+            </Field>
             <DatePickerInput
               size="md"
               label={t`Last date`}
@@ -215,7 +265,7 @@ const ScheduleFields: FC<{ schedule: Schedule; onChange: (schedule: Schedule) =>
               onChange={(endsOn) => patch({ endsOn })}
             />
             <Text size="sm" c="dimmed">
-              {i18n._(repeatsLabel({ weekday: date(day).isoWeekday(), every, endsOn: schedule.endsOn }))}.{' '}
+              {i18n._(repeatsLabel({ weekdays, every, endsOn: schedule.endsOn }))}.{' '}
               <Trans>The next 2 dates are always open for sign-up.</Trans>
             </Text>
           </>

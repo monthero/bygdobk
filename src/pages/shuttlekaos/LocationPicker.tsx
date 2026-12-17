@@ -3,6 +3,7 @@ import {
   ActionIcon,
   Alert,
   Anchor,
+  Badge,
   Button,
   Loader,
   Paper,
@@ -13,18 +14,34 @@ import {
   UnstyledButton,
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import { Link } from '@tanstack/react-router';
 import { useState, type FC } from 'react';
 
 import { Check, Crosshair, Info, MagnifyingGlass, MapPin, ResponsiveModal, X } from '~/components/ui';
-import { contactLink, ContactTopic } from '~/data/contact';
 import type { SessionLocation } from '~/shuttlekaos/model';
+import { LocationStatus } from '~/shuttlekaos/places';
 
-import { filterLocations, isLocationDenied, mapsUrl, useLocations, useNearestLocation } from './locations';
+import { PlaceSearch } from './halls/PlaceSearch';
+import {
+  filterLocations,
+  isLocationDenied,
+  mapsUrl,
+  sessionLocation,
+  useLocations,
+  useNearestLocation,
+  type ListedLocation,
+} from './locations';
 
 import classes from './LocationPicker.module.css';
 
-const EMPTY: SessionLocation[] = [];
+const EMPTY: ListedLocation[] = [];
+
+const PendingBadge: FC = () => (
+  <Badge size="sm" variant="light" color="yellow" className={classes.badge}>
+    <Trans comment="Badge on a sports hall that a player added and the club has not approved yet">
+      Waiting for approval
+    </Trans>
+  </Badge>
+);
 
 const RulesNote: FC = () => (
   <Trans>
@@ -51,12 +68,31 @@ type ModalProps = {
 const LocationModal: FC<ModalProps> = ({ opened, value, notice, onClose, onPick }) => {
   const { t } = useLingui();
   const [query, setQuery] = useState('');
+  const [searching, setSearching] = useState(false);
   const locations = useLocations();
   const shown = filterLocations(locations.data ?? EMPTY, query);
   const trimmed = query.trim();
 
+  const close = () => {
+    setSearching(false);
+    onClose();
+  };
+
+  const pick = (location: SessionLocation) => {
+    setSearching(false);
+    onPick(location);
+  };
+
+  if (searching) {
+    return (
+      <ResponsiveModal opened={opened} onClose={close} title={<Trans>Add a hall</Trans>}>
+        <PlaceSearch onBack={() => setSearching(false)} onAdded={pick} />
+      </ResponsiveModal>
+    );
+  }
+
   return (
-    <ResponsiveModal opened={opened} onClose={onClose} title={<Trans>Set location</Trans>}>
+    <ResponsiveModal opened={opened} onClose={close} title={<Trans>Set location</Trans>}>
       <Stack gap="sm">
         {notice && <Text size="sm">{notice}</Text>}
         <Alert variant="light" color="yellow" icon={<Info />}>
@@ -88,12 +124,13 @@ const LocationModal: FC<ModalProps> = ({ opened, value, notice, onClose, onPick 
                     className={classes.row}
                     data-selected={selected || undefined}
                     aria-pressed={selected}
-                    onClick={() => onPick(location)}
+                    onClick={() => pick(sessionLocation(location))}
                   >
                     <MapPin className={classes.rowIcon} aria-hidden />
                     <span className={classes.rowText}>
                       <span className={classes.rowName}>{location.name}</span>
                       {location.address && <span className={classes.rowAddress}>{location.address}</span>}
+                      {location.status === LocationStatus.enum.pending && <PendingBadge />}
                     </span>
                     {selected && <Check className={classes.rowCheck} aria-hidden />}
                   </UnstyledButton>
@@ -108,16 +145,9 @@ const LocationModal: FC<ModalProps> = ({ opened, value, notice, onClose, onPick 
           </Text>
         )}
         <Text size="sm" c="dimmed">
-          <Trans>Missing a hall?</Trans>{' '}
-          <Anchor
-            renderRoot={(props) => (
-              <Link
-                {...props}
-                {...contactLink(ContactTopic.enum.other, t`Hi! Please add this hall to ShuttleKaos: `)}
-              />
-            )}
-          >
-            <Trans>Ask the board to add it</Trans>
+          <Trans>Can't find it?</Trans>{' '}
+          <Anchor component="button" type="button" onClick={() => setSearching(true)}>
+            <Trans>Search the map</Trans>
           </Anchor>
         </Text>
       </Stack>
@@ -131,6 +161,10 @@ export const LocationPicker: FC<Props> = ({ value, onChange }) => {
   const { t } = useLingui();
   const [opened, controls] = useDisclosure(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const locations = useLocations();
+  const waiting =
+    value !== null &&
+    locations.data?.some((l) => l.locationId === value.locationId && l.status === LocationStatus.enum.pending) === true;
   const nearest = useNearestLocation({
     onSuccess: (location) => {
       if (location) {
@@ -167,6 +201,7 @@ export const LocationPicker: FC<Props> = ({ value, onChange }) => {
           <span className={classes.rowText}>
             <span className={classes.rowName}>{value.name}</span>
             {value.address && <span className={classes.rowAddress}>{value.address}</span>}
+            {waiting && <PendingBadge />}
           </span>
           <ActionIcon
             variant="subtle"

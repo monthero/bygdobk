@@ -12,13 +12,25 @@ export type Partners = z.infer<typeof Partners>;
 export const ScoreMode = z.enum(['total', 'race']);
 export type ScoreMode = z.infer<typeof ScoreMode>;
 
-export const SessionStatus = z.enum(['open', 'running', 'finished']);
+export const SessionStatus = z.enum(['open', 'running', 'finished', 'canceled']);
 export type SessionStatus = z.infer<typeof SessionStatus>;
+
+export const CancelReason = z.enum(['unsafe', 'closed', 'other']);
+export type CancelReason = z.infer<typeof CancelReason>;
+
+export const ReportReason = z.enum(['unsafe', 'closed', 'wrong_place', 'duplicate']);
+export type ReportReason = z.infer<typeof ReportReason>;
+
+export const ReportOutcome = z.enum(['disabled', 'hidden', 'dismissed']);
+export type ReportOutcome = z.infer<typeof ReportOutcome>;
+
+export const StatsVisibility = z.enum(['all', 'friends', 'nobody']);
+export type StatsVisibility = z.infer<typeof StatsVisibility>;
 
 export const Level = z.enum(['E', 'A', 'B', 'C', 'D']);
 export type Level = z.infer<typeof Level>;
 
-export const Repeat = z.enum(['none', 'weekly', 'biweekly']);
+export const Repeat = z.enum(['once', 'repeats']);
 export type Repeat = z.infer<typeof Repeat>;
 
 export const EVERYONE_ONCE = 'everyone';
@@ -103,15 +115,21 @@ export const Session = z.object({
   scheduledAt: z.iso.datetime({ offset: true }).nullable().optional(),
   maxPlayers: PlayerLimit.nullable().optional(),
   seriesId: z.uuid().nullable().optional(),
+  canceledReason: CancelReason.nullable().optional(),
 });
 export type Session = z.infer<typeof Session>;
 
-export const WeeksBetween = z.union([z.literal(1), z.literal(2)]);
-export type WeeksBetween = z.infer<typeof WeeksBetween>;
+export const MAX_WEEKS_BETWEEN = 8;
+
+export const WeeksBetween = z.number().int().min(1).max(MAX_WEEKS_BETWEEN);
+
+export const Weekday = z.number().int().min(1).max(7);
+
+export const Weekdays = z.array(Weekday).min(1).max(7);
 
 export const SeriesInfo = z.object({
   id: z.uuid(),
-  weekday: z.number().int().min(1).max(7),
+  weekdays: Weekdays,
   every: WeeksBetween,
   endsOn: z.iso.date().nullable(),
 });
@@ -160,7 +178,12 @@ export type PublicSession = Omit<SessionSummary, 'isOwner' | 'isActive' | 'myRes
 
 export type AccountNames = { name: string; firstName: string | null; lastName: string | null };
 
-export type AccountMatch = AccountNames & { profileId: string; avatarUrl: string | null; busy: boolean };
+export type AccountMatch = AccountNames & {
+  profileId: string;
+  avatarUrl: string | null;
+  isFriend: boolean;
+  busy: boolean;
+};
 
 export const SetupProblem = z.enum([
   'tooFewPlayers',

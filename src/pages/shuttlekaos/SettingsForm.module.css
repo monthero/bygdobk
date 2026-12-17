@@ -59,3 +59,21 @@
   padding-inline: 4px;
   font-weight: 600;
 }
+
+.weekdayChip {
+  width: 100%;
+  min-height: 44px;
+  justify-content: center;
+  padding-inline: 2px;
+  font-weight: 600;
+
+  &[data-checked][data-disabled] {
+    background: var(--mantine-primary-color-filled);
+    color: var(--mantine-primary-color-contrast);
+    opacity: 0.6;
+  }
+}
+
+.weekdayChipIcon {
+  display: none;
+}

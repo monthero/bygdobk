@@ -109,8 +109,9 @@
 .tabbar {
   composes: glass from '../glass.module.css';
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  padding: 6px 2px calc(8px + env(safe-area-inset-bottom));
   border-width: 1px 0 0;
   border-style: solid;
   border-radius: 0;
@@ -121,11 +122,12 @@
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  margin-inline: 6px;
+  min-width: 0;
+  margin-inline: 2px;
   padding-block: 6px;
   border-radius: 16px;
   color: var(--mantine-color-dimmed);
-  font-size: 12px;
+  font-size: clamp(11px, 3.1vw, 12px);
   font-weight: 600;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
@@ -159,6 +161,13 @@
   place-items: center;
   height: 28px;
   font-size: 22px;
+}
+
+.tabLabel {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .liveDot {

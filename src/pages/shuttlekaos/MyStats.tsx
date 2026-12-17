@@ -12,9 +12,11 @@ import { CalendarCheck, CrownSimple, MedalFill, Trophy } from '~/components/ui';
 import { numberFormat } from '~/i18n/current';
 import type { MyStats } from '~/shuttlekaos/queries';
 
+import { HomeSection } from './home/SessionCards';
 import { BRAND, formatStart, RESULT_LABELS } from './labels';
 import { PlayerAvatar } from './People';
 import { Place, PlaceChip } from './PlaceChip';
+import { PlayerLink } from './PlayerLink';
 
 import classes from './MyStats.module.css';
 
@@ -32,19 +34,19 @@ type StatTile = z.infer<typeof StatTile>;
 const TILE_INFO: Record<StatTile, { icon: ReactNode; label: MessageDescriptor }> = {
   [StatTile.enum.sessions]: {
     icon: <CalendarCheck />,
-    label: msg({ message: 'Sessions', comment: 'Stats tile: finished sessions you played' }),
+    label: msg({ message: 'Sessions', comment: 'Stats tile: finished sessions the player played' }),
   },
   [StatTile.enum.wins]: {
     icon: <CrownSimple />,
-    label: msg({ message: 'Wins', comment: 'Stats tile: sessions you finished first' }),
+    label: msg({ message: 'Wins', comment: 'Stats tile: sessions the player finished first' }),
   },
   [StatTile.enum.podiums]: {
     icon: <MedalFill />,
-    label: msg({ message: 'Podiums', comment: 'Stats tile: sessions where you finished in the top 3' }),
+    label: msg({ message: 'Podiums', comment: 'Stats tile: sessions where the player finished in the top 3' }),
   },
   [StatTile.enum.matches]: {
     icon: <Trophy />,
-    label: msg({ message: 'Matches won', comment: 'Stats tile: share of matches you won' }),
+    label: msg({ message: 'Matches won', comment: 'Stats tile: share of matches the player won' }),
   },
   [StatTile.enum.points]: {
     icon: <PlusMinus />,
@@ -78,7 +80,7 @@ const Tile: FC<TileProps> = ({ tile, value, detail, ghost }) => {
   );
 };
 
-export const StatTiles: FC<{ totals: Totals }> = ({ totals }) => {
+const StatTiles: FC<{ totals: Totals }> = ({ totals }) => {
   const { sessions, played, won, wins, podiums } = totals;
   const pointsFor = count(totals.pointsFor);
   const pointsAgainst = count(totals.pointsAgainst);
@@ -92,7 +94,7 @@ export const StatTiles: FC<{ totals: Totals }> = ({ totals }) => {
     [StatTile.enum.wins]: {
       value: count(wins),
       detail: (
-        <Trans comment="Stats tile detail: share of sessions you won, e.g. 22% of sessions">
+        <Trans comment="Stats tile detail: share of sessions the player won, e.g. 22% of sessions">
           {winShare} of sessions
         </Trans>
       ),
@@ -100,7 +102,7 @@ export const StatTiles: FC<{ totals: Totals }> = ({ totals }) => {
     [StatTile.enum.podiums]: {
       value: count(podiums),
       detail: (
-        <Trans comment="Stats tile detail: share of sessions you finished top 3, e.g. Top 3 in 48%">
+        <Trans comment="Stats tile detail: share of sessions the player finished top 3, e.g. Top 3 in 48%">
           Top 3 in {podiumShare}
         </Trans>
       ),
@@ -140,19 +142,25 @@ export const StatTiles: FC<{ totals: Totals }> = ({ totals }) => {
   );
 };
 
+type EmptyProps = { title: ReactNode; icon?: ReactNode; children?: ReactNode };
+
+const CHART = <ChartBar />;
+
+export const EmptyPanel: FC<EmptyProps> = ({ title, icon = CHART, children }) => (
+  <div className={classes.empty}>
+    <span className={classes.empty__art} aria-hidden>
+      {icon}
+    </span>
+    <h2 className={classes.empty__title}>{title}</h2>
+    {children && <p className={classes.empty__text}>{children}</p>}
+  </div>
+);
+
 export const EmptyStats: FC = () => (
   <>
-    <div className={classes.empty}>
-      <span className={classes.empty__art} aria-hidden>
-        <ChartBar />
-      </span>
-      <h2 className={classes.empty__title}>
-        <Trans comment="Title when you have no stats yet">Your stats start here</Trans>
-      </h2>
-      <p className={classes.empty__text}>
-        <Trans>Finish one session and we'll keep score of your wins, podiums and form.</Trans>
-      </p>
-    </div>
+    <EmptyPanel title={<Trans comment="Title when you have no stats yet">Your stats start here</Trans>}>
+      <Trans>Finish one session and we'll keep score of your wins, podiums and form.</Trans>
+    </EmptyPanel>
     <div className={classes.tiles}>
       {StatTile.options.map((tile) => (
         <Tile key={tile} tile={tile} value="–" ghost />
@@ -175,12 +183,12 @@ const StatsSummary: FC<{ totals: Totals; form: FormItem[] }> = ({ totals, form }
     <div className={classes.summary}>
       <div className={classes.stack}>
         <span className={classes.label}>
-          <Trans comment="Your average place in sessions">Average place</Trans>
+          <Trans comment="A player's average place in sessions">Average place</Trans>
         </span>
         <span className={classes.big}>{averagePlace === null ? '–' : decimal(averagePlace)}</span>
         {bestPlace !== null && (
           <span className={classes.sub}>
-            <Trans comment="Your best place, e.g. Best: 1st">
+            <Trans comment="A player's best place, e.g. Best: 1st">
               Best: <Place rank={bestPlace} />
             </Trans>
           </span>
@@ -188,7 +196,7 @@ const StatsSummary: FC<{ totals: Totals; form: FormItem[] }> = ({ totals, form }
       </div>
       <div className={classes.stack}>
         <span className={classes.label}>
-          <Trans comment="Heading for your places in your latest sessions">Form</Trans>
+          <Trans comment="Heading for a player's places in their latest sessions">Form</Trans>
         </span>
         <ol className={classes.chips}>
           {form.slice(-FORM_SHOWN).map((item) => (
@@ -198,7 +206,7 @@ const StatsSummary: FC<{ totals: Totals; form: FormItem[] }> = ({ totals, form }
           ))}
         </ol>
         <span className={classes.sub}>
-          <Trans comment="Under your places in your latest sessions">Last 5, newest on the right</Trans>
+          <Trans comment="Under a player's places in their latest sessions">Last 5, newest on the right</Trans>
         </span>
       </div>
     </div>
@@ -223,7 +231,7 @@ const RecentMatches: FC<{ matches: MatchItem[] }> = ({ matches }) => {
           value={matches.length}
           one="Last match"
           other="Last # matches"
-          comment="Heading for your latest match results"
+          comment="Heading for a player's latest match results"
         />
       </span>
       <ol className={classes.matches}>
@@ -252,14 +260,14 @@ const RecentMatches: FC<{ matches: MatchItem[] }> = ({ matches }) => {
   );
 };
 
-export const StatsOverview: FC<{ stats: MyStats }> = ({ stats }) => (
+const StatsOverview: FC<{ stats: MyStats }> = ({ stats }) => (
   <div className={classes.top}>
     <StatsSummary totals={stats.totals} form={stats.form} />
     <RecentMatches matches={stats.recentMatches} />
   </div>
 );
 
-export const PartnerList: FC<{ partners: Partner[] }> = ({ partners }) => {
+const PartnerList: FC<{ partners: Partner[] }> = ({ partners }) => {
   if (partners.length === 0) {
     return (
       <Text c="dimmed">
@@ -276,14 +284,14 @@ export const PartnerList: FC<{ partners: Partner[] }> = ({ partners }) => {
             <PlayerAvatar player={partner} size={44} />
             <div className={classes.stack}>
               <Text fw={700} className={classes.ellipsis}>
-                {partner.name}
+                <PlayerLink profileId={partner.profileId}>{partner.name}</PlayerLink>
               </Text>
               <span className={classes.sub}>
                 <Plural
                   value={played}
                   one="# match together"
                   other="# matches together"
-                  comment="Matches you played on the same side as this partner"
+                  comment="Matches the player played on the same side as this partner"
                 />
               </span>
             </div>
@@ -301,6 +309,18 @@ export const PartnerList: FC<{ partners: Partner[] }> = ({ partners }) => {
     </ol>
   );
 };
+
+export const StatsView: FC<{ stats: MyStats }> = ({ stats }) => (
+  <>
+    <StatsOverview stats={stats} />
+    <HomeSection title={<Trans comment="Heading for a player's stats tiles">Totals</Trans>}>
+      <StatTiles totals={stats.totals} />
+    </HomeSection>
+    <HomeSection title={<Trans>Favorite partners</Trans>}>
+      <PartnerList partners={stats.partners} />
+    </HomeSection>
+  </>
+);
 
 export const StatsSkeleton: FC = () => (
   <>
