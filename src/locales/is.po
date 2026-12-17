@@ -47,8 +47,11 @@ msgid "{0, plural, one {# upcoming session} other {# upcoming sessions}}"
 msgstr "{0, plural, one {# spilatími fram undan} other {# spilatímar fram undan}}"
 
 #. Heading for a player's latest match results
+#. Heading for a player's latest match results
+#. placeholder {0}: form.length
 #. placeholder {0}: matches.length
 #: src/pages/shuttlekaos/MyStats.tsx
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
 msgid "{0, plural, one {Last match} other {Last # matches}}"
 msgstr "{0, plural, one {Síðasti leikur} other {Síðustu # leikir}}"
 
@@ -103,6 +106,21 @@ msgstr "{actor} sendi ábendingu: {hallName}"
 msgid "{actor} wants to be friends"
 msgstr "{actor} sendi þér vinabeiðni"
 
+#. ShuttleKaos About page. The app is free, but sports halls can charge or have rules of their own
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "{BRAND} costs nothing. Halls have their own prices and rules."
+msgstr "{BRAND} kostar ekkert. Hallirnar hafa sín eigin verð og reglur."
+
+#. ShuttleKaos About page: one line that says what the app does for a badminton session
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "{BRAND} mixes the teams, picks the matches and keeps the score. You just play."
+msgstr "{BRAND} blandar liðin, raðar leikjunum og heldur utan um stigin. Þú spilar bara."
+
+#. Under a visitor number: how much it changed, e.g. +18% compared with the period before
+#: src/pages/board/visitors/VisitorsPage.tsx
+msgid "{change} compared with the period before"
+msgstr "{change} miðað við tímabilið á undan"
+
 #: src/pages/board/halls/HallCountBadge.tsx
 msgid "{count, plural, one {# hall to review} other {# halls to review}}"
 msgstr "{count, plural, one {# salur til yfirferðar} other {# salir til yfirferðar}}"
@@ -154,6 +172,7 @@ msgid "{incoming, plural, one {# friend request} other {# friend requests}}"
 msgstr "{incoming, plural, one {# vinabeiðni} other {# vinabeiðnir}}"
 
 #: src/pages/shuttlekaos/PlaySession.tsx
+#: src/pages/shuttlekaos/RoundReview.tsx
 msgid "{left, plural, one {# court still needs a score.} other {# courts still need a score.}}"
 msgstr "{left, plural, one {Enn vantar úrslit fyrir # völl.} other {Enn vantar úrslit fyrir # velli.}}"
 
@@ -295,11 +314,6 @@ msgstr "{rounds, plural, one {# umferð} other {# umferðir}}"
 #: src/pages/shuttlekaos/StatsPage.tsx
 msgid "{sessions, plural, one {# session played} other {# sessions played}}"
 msgstr "{sessions, plural, one {# lota spiluð} other {# lotur spilaðar}}"
-
-#. Below the number of views that came from links on other websites, e.g. 12% of all views
-#: src/pages/board/visitors/VisitorsPage.tsx
-msgid "{share} of all views"
-msgstr "{share} af öllum flettingum"
 
 #: src/pages/shuttlekaos/profile/PlayerPage.tsx
 msgid "{shortName} keeps their stats private."
@@ -499,6 +513,11 @@ msgstr "Tengdur leikmaður er þegar að spila í öðrum spilatíma."
 msgid "A person on a bench reading a newspaper that hides their face"
 msgstr "Manneskja á bekk að lesa dagblað sem hylur andlitið"
 
+#. Why a sports hall was reported: one of its photos shows something else or should not be there
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "A photo is wrong"
+msgstr "Mynd er röng"
+
 #: src/shuttlekaos/queries.ts
 msgid "A player is already in another session."
 msgstr "Leikmaður er þegar í öðrum spilatíma."
@@ -569,6 +588,18 @@ msgstr "Vatnsbrúsi"
 msgid "A woman looking at her phone, her face covered by a digital grid"
 msgstr "Kona horfir á símann sinn, andlitið hulið stafrænu neti"
 
+#. Browser tab title for the page that explains what ShuttleKaos is
+#. ShuttleKaos tab: the page explaining what ShuttleKaos is
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+#: src/pages/shuttlekaos/home/HomeShell.tsx
+msgid "About"
+msgstr "Um"
+
+#. Small label above the title of the About page
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "About {BRAND}"
+msgstr "Um {BRAND}"
+
 #: src/pages/shuttlekaos/MatchGrid.tsx
 msgid "About {minutes} minutes"
 msgstr "Um {minutes} mínútur"
@@ -637,6 +668,11 @@ msgstr "Bæta við sal"
 msgid "Add a name"
 msgstr "Bæta við nafni"
 
+#. placeholder {0}: hall.name
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "Add a photo of {0}"
+msgstr "Bæta við mynd af {0}"
+
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Add a volunteer"
 msgstr "Bæta við sjálfboðaliða"
@@ -674,6 +710,17 @@ msgstr "Bættu fólki við núna, eða leyfðu því að vera með í gegnum ten
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "Add person"
 msgstr "Bæta við manneskju"
+
+#. Button: upload a photo of a sports hall
+#. Button: upload a photo of a sports hall
+#: src/pages/board/halls/HallList.tsx
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "Add photo"
+msgstr "Bæta við mynd"
+
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "Add photos you took yourself. Show the hall, not the people in it."
+msgstr "Bættu við myndum sem þú tókst sjálf(ur). Sýndu höllina, ekki fólkið í henni."
 
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Add players now, or invite them after creating."
@@ -810,6 +857,10 @@ msgstr "Allar fréttir"
 msgid "All players"
 msgstr "Allir leikmenn"
 
+#: src/pages/shuttlekaos/PlaySession.tsx
+msgid "All scores are in. Check them before you move on."
+msgstr "Öll úrslit eru komin. Farðu yfir þau áður en þú heldur áfram."
+
 #. Year picker while searching, since search covers every year
 #: src/pages/news/NewsPage.tsx
 msgid "All years"
@@ -875,6 +926,11 @@ msgstr "Biðja um kóðann"
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Average place"
 msgstr "Meðalsæti"
+
+#. Column heading: page views on an average Monday, Tuesday and so on
+#: src/pages/board/visitors/VisitorsPage.tsx
+msgid "Average views"
+msgstr "Flettingar að meðaltali"
 
 #. Button: go back to the search results
 #: src/pages/shuttlekaos/BrandHeader.tsx
@@ -978,10 +1034,15 @@ msgstr "Hlé á þessu tímabili"
 msgid "Bring indoor shoes."
 msgstr "Taktu með innanhússkó."
 
+#: src/pages/board/visitors/VisitorsPage.tsx
+msgid "Busiest weekdays"
+msgstr "Annasömustu vikudagarnir"
+
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "BWF standard: 15 (21 before 2027)"
 msgstr "BWF-staðall: 15 (21 fyrir 2027)"
 
+#. Who organizes a session
 #. Who organizes a session
 #. Who organizes a session
 #: src/pages/shuttlekaos/home/SessionCards.tsx
@@ -1061,12 +1122,15 @@ msgstr "Næst ekki samband við netþjóninn. Athugaðu tenginguna."
 msgid "Cancel"
 msgstr "Hætta við"
 
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "Cancel friend request"
+msgstr "Hætta við vinabeiðni"
+
 #: src/components/comments/Comments.tsx
 msgid "Cancel reply"
 msgstr "Hætta við svar"
 
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
-#: src/pages/shuttlekaos/profile/FriendControl.tsx
 msgid "Cancel request"
 msgstr "Draga umsókn til baka"
 
@@ -1110,6 +1174,19 @@ msgstr "Breyting frá síðustu umferð"
 #: src/components/auth/ProfileCard.tsx
 msgid "Change your photo"
 msgstr "Skipta um prófílmynd"
+
+#. Under a match whose score was just edited, e.g. Changed from 21–15
+#: src/pages/shuttlekaos/RoundReview.tsx
+msgid "Changed from {was}"
+msgstr "Breytt úr {was}"
+
+#: src/pages/shuttlekaos/RoundReview.tsx
+msgid "Check round {number}"
+msgstr "Yfirfara umferð {number}"
+
+#: src/pages/shuttlekaos/PlaySession.tsx
+msgid "Check round scores"
+msgstr "Yfirfara úrslit umferðar"
 
 #: src/components/auth/LoginModal.tsx
 msgid "Check your email"
@@ -1269,6 +1346,10 @@ msgstr "Þétt"
 msgid "Computer"
 msgstr "Tölva"
 
+#: src/pages/shuttlekaos/RoundReview.tsx
+msgid "Confirm round scores"
+msgstr "Staðfesta úrslit umferðar"
+
 #: src/pages/contact/ContactSection.tsx
 msgid "Contact form message from {name}"
 msgstr "Skilaboð frá {name} í gegnum samskiptaformið"
@@ -1342,7 +1423,6 @@ msgstr "Fann ekki hvar þú ert. Veldu salinn af listanum."
 msgid "Couldn't find where you are. Try again."
 msgstr "Fann ekki hvar þú ert. Reyndu aftur."
 
-#: src/pages/shuttlekaos/home/PlayPage.tsx
 #: src/pages/shuttlekaos/PublicSessions.tsx
 msgid "Couldn't load open sessions"
 msgstr "Ekki tókst að sækja opna spilatíma"
@@ -2012,6 +2092,11 @@ msgstr "Fyrirkomulag"
 msgid "Frame shot!"
 msgstr "Beint í rammann!"
 
+#. ShuttleKaos About page: the app costs nothing
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "Free to use"
+msgstr "Ókeypis í notkun"
+
 #. Small tag next to a player in the rankings who is your friend
 #. Tag on a search result: this player is one of your ShuttleKaos friends
 #: src/pages/shuttlekaos/PlayerPicker.tsx
@@ -2024,7 +2109,6 @@ msgstr "Vinur"
 msgid "Friend requests"
 msgstr "Vinabeiðnir"
 
-#. Badge on a player profile: you and this player are friends
 #. Heading: the list of your ShuttleKaos friends
 #. Rankings level: you and your friends
 #. Row in the account menu that opens the list of your ShuttleKaos friends
@@ -2032,14 +2116,13 @@ msgstr "Vinabeiðnir"
 #. Who sees my ShuttleKaos ranking and stats: only my friends
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
 #: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
-#: src/pages/shuttlekaos/profile/FriendControl.tsx
 #: src/pages/shuttlekaos/rankings/levels.ts
 msgid "Friends"
 msgstr "Vinir"
 
-#: src/pages/board/visitors/VisitorsPage.tsx
-msgid "From other sites"
-msgstr "Frá öðrum vefsíðum"
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "From one club to all of them"
+msgstr "Frá einu félagi til allra"
 
 #: src/components/styles/classic/ClassicHero.tsx
 #: src/components/styles/court/CourtHero.tsx
@@ -2254,8 +2337,8 @@ msgid "How it works"
 msgstr "Svona virkar þetta"
 
 #: src/pages/board/visitors/VisitorsPage.tsx
-msgid "How many pages people open on the website. Counted without cookies or personal data."
-msgstr "Hversu margar síður fólk opnar á vefsíðunni. Talið án vafrakaka eða persónuupplýsinga."
+msgid "How many people visit the website and which pages they open. Counted without cookies."
+msgstr "Hve margir heimsækja vefinn og hvaða síður þeir opna. Talið án vafrakaka."
 
 #: src/components/styles/flight/HowToJoin.tsx
 #: src/pages/membership/MembershipPage.tsx
@@ -2277,6 +2360,15 @@ msgstr "Ég er foreldrið"
 #: src/pages/membership/MembershipPage.tsx
 msgid "Included"
 msgstr "Innifalið"
+
+#. A place to play badminton that is inside a building
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "Indoor"
+msgstr "Inni"
+
+#: src/pages/board/halls/HallList.tsx
+msgid "Indoor or outdoor"
+msgstr "Inni eða úti"
 
 #: src/data/club.ts
 msgid "Indoor shoes"
@@ -2560,14 +2652,6 @@ msgstr "Í beinni"
 msgid "Live now"
 msgstr "Í gangi núna"
 
-#. Browser tab title for the list of public ShuttleKaos sessions
-#. Page title: public sessions anyone can join or watch
-#. ShuttleKaos tab: public sessions anyone can join or watch
-#: src/pages/shuttlekaos/home/HomeShell.tsx
-#: src/pages/shuttlekaos/home/LobbyPage.tsx
-msgid "Lobby"
-msgstr "Anddyri"
-
 #. Table heading: where the session is played
 #: src/pages/shuttlekaos/OpenSession.tsx
 #: src/pages/shuttlekaos/PublicSessions.tsx
@@ -2647,6 +2731,11 @@ msgstr "Hætt var við innskráningu."
 #: src/pages/shuttlekaos/labels.ts
 msgid "Lost"
 msgstr "Tapaðir"
+
+#. ShuttleKaos About page. Says who made it and that anyone, anywhere can use it
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "Made at {SITE_NAME} in Oslo. Use it in your hall, your school gym or your garden. Any club, no club, any country."
+msgstr "Búið til hjá {SITE_NAME} í Ósló. Notaðu það í höllinni þinni, í íþróttasal skólans eða í garðinum. Hvaða félag sem er, ekkert félag, hvaða land sem er."
 
 #: src/components/layout/MobileMenu.tsx
 #: src/components/layout/SiteHeader.tsx
@@ -2747,6 +2836,11 @@ msgstr "Meira"
 #: src/pages/news/NewsPostPage.tsx
 msgid "More news"
 msgstr "Fleiri fréttir"
+
+#. Title of the ShuttleKaos About page. Playful, short
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "More people on court"
+msgstr "Fleiri á völlinn"
 
 #: src/pages/shuttlekaos/StandingsTable.tsx
 msgid "More stats"
@@ -2961,6 +3055,14 @@ msgstr "Enginn"
 msgid "No password needed."
 msgstr "Ekkert lykilorð þarf."
 
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "No photos yet."
+msgstr "Engar myndir ennþá."
+
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "No photos yet. Add one so people know what to expect."
+msgstr "Engar myndir ennþá. Bættu einni við svo fólk viti á hverju það á von."
+
 #: src/pages/shuttlekaos/halls/PlaceSearch.tsx
 msgid "No places found. Try the street address."
 msgstr "Engir staðir fundust. Prófaðu heimilisfangið."
@@ -3045,10 +3147,6 @@ msgstr "Engir spilatímar fram undan hér."
 msgid "No visits counted yet"
 msgstr "Engar heimsóknir taldar enn"
 
-#: src/pages/board/visitors/VisitorsPage.tsx
-msgid "No visits from other sites in this period."
-msgstr "Engar heimsóknir frá öðrum vefsíðum á þessu tímabili."
-
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Nobody can join after this."
 msgstr "Enginn getur bæst við eftir þetta."
@@ -3074,9 +3172,11 @@ msgstr "Ekkert"
 msgid "North America"
 msgstr "Norður-Ameríka"
 
+#. Closes the score check without confirming
 #. Hides the banner that suggests adding ShuttleKaos to the Home screen
 #: src/components/auth/NameModal.tsx
 #: src/pages/shuttlekaos/AddToHome.tsx
+#: src/pages/shuttlekaos/RoundReview.tsx
 msgid "Not now"
 msgstr "Ekki núna"
 
@@ -3124,6 +3224,11 @@ msgstr "Ekkert nýtt"
 #: src/pages/home/HomePage.tsx
 msgid "Nothing planned yet. New events show up here."
 msgstr "Ekkert á dagskrá enn. Nýir viðburðir birtast hér."
+
+#. Under a visitor number, when the period before has no numbers to compare with
+#: src/pages/board/visitors/VisitorsPage.tsx
+msgid "Nothing to compare with yet"
+msgstr "Ekkert til að bera saman við enn"
 
 #: src/pages/board/halls/HallsPage.tsx
 msgid "Nothing to review. All caught up!"
@@ -3350,7 +3455,6 @@ msgid "Org. no. {0}"
 msgstr "Skráningarnr. {0}"
 
 #. Table heading
-#. Table heading
 #: src/pages/shuttlekaos/home/SessionCards.tsx
 #: src/pages/shuttlekaos/PublicSessions.tsx
 msgid "Organizer"
@@ -3370,11 +3474,6 @@ msgctxt "Why a sports hall was disabled"
 msgid "Other"
 msgstr "Annað"
 
-#. Heading: websites that linked visitors to us
-#: src/pages/board/visitors/VisitorsPage.tsx
-msgid "Other sites"
-msgstr "Aðrar vefsíður"
-
 #: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 msgid "Others can add me"
 msgstr "Aðrir geta bætt mér við"
@@ -3390,6 +3489,11 @@ msgstr "Úti"
 #: src/pages/study/notfound/ideas/index.ts
 msgid "Out!"
 msgstr "Úti!"
+
+#. A place to play badminton that is outside
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "Outdoor"
+msgstr "Úti"
 
 #. Footer decoration: club logo drawn as thin lines
 #: src/components/layout/VariantPanel.tsx
@@ -3478,6 +3582,30 @@ msgstr "Gildistími"
 msgid "Phone"
 msgstr "Sími"
 
+#: src/pages/board/halls/HallList.tsx
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "Photo added. Thanks!"
+msgstr "Mynd bætt við. Takk!"
+
+#. placeholder {0}: hall.name
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "Photo of {0}"
+msgstr "Mynd af {0}"
+
+#: src/pages/board/halls/HallList.tsx
+msgid "Photo of {hallName}"
+msgstr "Mynd af {hallName}"
+
+#. Credit line under a photo. The name of the photographer and the license follow
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "Photo:"
+msgstr "Mynd:"
+
+#. placeholder {0}: hall.name
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "Photos of {0}"
+msgstr "Myndir af {0}"
+
 #. Firefox on Android: second step. Use the exact name of this menu option in Firefox in your language
 #: src/components/layout/InstallApp.tsx
 msgid "Pick “Add app to Home screen”."
@@ -3517,13 +3645,13 @@ msgstr "Veldu ástæðu"
 msgid "Pick a shift"
 msgstr "Veldu vakt"
 
-#: src/pages/shuttlekaos/home/HowItWorks.tsx
-msgid "Pick Americano or Mexicano and how many courts. That's it."
-msgstr "Veldu Americano eða Mexicano og hve marga velli. Það er allt."
-
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Pick how many rounds to play."
 msgstr "Veldu hve margar umferðir á að spila."
+
+#: src/pages/shuttlekaos/home/HowItWorks.tsx
+msgid "Pick how you want to play and how many courts. That's it."
+msgstr "Veldu hvernig þið viljið spila og hve marga velli. Það er allt."
 
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Pick none for all levels."
@@ -3578,7 +3706,6 @@ msgid "Played"
 msgstr "Leikir"
 
 #. Browser tab title for a player profile
-#. Page title of a player profile
 #: src/pages/shuttlekaos/MatchGrid.tsx
 #: src/pages/shuttlekaos/profile/PlayerPage.tsx
 #: src/pages/shuttlekaos/StandingsTable.tsx
@@ -3588,6 +3715,11 @@ msgstr "Leikmaður"
 #: src/pages/shuttlekaos/PlayerPicker.tsx
 msgid "Player name"
 msgstr "Nafn leikmanns"
+
+#. Page title of a page showing one player and their stats
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
+msgid "Player profile"
+msgstr "Leikmannssíða"
 
 #. Table heading
 #. Table heading
@@ -3733,10 +3865,6 @@ msgstr "Opið"
 msgid "Public sessions"
 msgstr "Opnar lotur"
 
-#: src/pages/shuttlekaos/home/LobbyPage.tsx
-msgid "Public sessions anyone can join. Jump in or watch the scores live."
-msgstr "Opnar lotur sem allir geta tekið þátt í. Vertu með eða fylgstu með stöðunni í beinni."
-
 #. Note above a player's stats: they only count sessions that are public
 #: src/pages/shuttlekaos/profile/PlayerPage.tsx
 msgid "Public sessions only"
@@ -3856,12 +3984,15 @@ msgstr "Hafna"
 msgid "Related event"
 msgstr "Tengdur viðburður"
 
+#. Button under a hall photo on the board screen: delete the photo
+#. Button under a hall photo on the board screen: delete the photo
 #. Button: remove this player from your friends
 #. Button: take away someone's admin access
 #. Button: take away someone's admin access
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
 #: src/pages/board/access/AccessPage.tsx
 #: src/pages/board/access/RemoveAdminModal.tsx
+#: src/pages/board/halls/HallList.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Remove"
 msgstr "Fjarlægja"
@@ -3909,9 +4040,15 @@ msgstr "Fjarlægja stað"
 msgid "Remove me"
 msgstr "Fjarlægja mig"
 
+#. Button: delete the hall photo that is shown
 #: src/components/auth/ProfileCard.tsx
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
 msgid "Remove photo"
 msgstr "Fjarlægja mynd"
+
+#: src/pages/board/halls/HallList.tsx
+msgid "Remove this photo?"
+msgstr "Fjarlægja þessa mynd?"
 
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Remove volunteer?"
@@ -4013,9 +4150,7 @@ msgid "Reports on {name} dismissed"
 msgstr "Ábendingum vísað frá: {name}"
 
 #. Shown next to a player you already sent a friend request to
-#. State on a player profile: you asked this player to be friends and they have not answered
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
-#: src/pages/shuttlekaos/profile/FriendControl.tsx
 msgid "Request sent"
 msgstr "Beiðni send"
 
@@ -4220,11 +4355,6 @@ msgstr "Tímabil"
 msgid "Season {0}"
 msgstr "Tímabil {0}"
 
-#. Link from a few open sessions to the full list
-#: src/pages/shuttlekaos/home/PlayPage.tsx
-msgid "See all"
-msgstr "Sjá allt"
-
 #: src/components/styles/flight/HowToJoin.tsx
 msgid "See groups and times"
 msgstr "Sjá hópa og tíma"
@@ -4348,6 +4478,11 @@ msgstr "Ákveðinn fjöldi"
 msgid "Set up again"
 msgstr "Setja upp aftur"
 
+#. How it works, step 1
+#: src/pages/shuttlekaos/home/HowItWorks.tsx
+msgid "Set up your session"
+msgstr "Settu upp spilatímann"
+
 #: src/components/events/ShiftBoard.tsx
 #: src/pages/board/volunteers/PrintShiftPlan.tsx
 #: src/pages/board/volunteers/VolunteersPage.tsx
@@ -4406,6 +4541,11 @@ msgstr "Sýna alla viðburði"
 #: src/pages/news/NewsPage.tsx
 msgid "Show all news"
 msgstr "Sýna allar fréttir"
+
+#. placeholder {0}: index + 1
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "Show photo {0}"
+msgstr "Sýna mynd {0}"
 
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Show QR code"
@@ -4496,11 +4636,6 @@ msgstr "Síðan {month}"
 msgid "Singles"
 msgstr "Einliðaleikur"
 
-#. Column heading: another website
-#: src/pages/board/visitors/VisitorsPage.tsx
-msgid "Site"
-msgstr "Vefsíða"
-
 #: src/components/layout/VariantPanel.tsx
 msgid "Size"
 msgstr "Stærð"
@@ -4549,6 +4684,11 @@ msgstr "Einhver er upptekinn annars staðar"
 msgid "Something in this session doesn't add up."
 msgstr "Eitthvað í þessum spilatíma gengur ekki upp."
 
+#. ShuttleKaos About page: heading above the contact links
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "Something missing?"
+msgstr "Vantar eitthvað?"
+
 #: src/components/auth/UserMenu.tsx
 msgid "something new in ShuttleKaos"
 msgstr "eitthvað nýtt í ShuttleKaos"
@@ -4570,16 +4710,15 @@ msgstr "Aðskilja {names}"
 msgid "Sponsor the club"
 msgstr "Styrktu klúbbinn"
 
+#: src/pages/shuttlekaos/RoundReview.tsx
+msgid "Spot a mistake? Fix it here, then confirm."
+msgstr "Sérðu villu? Lagaðu hana hér og staðfestu svo."
+
 #: src/pages/shuttlekaos/HallScreen.tsx
 #: src/pages/shuttlekaos/RoundBrowser.tsx
 #: src/pages/shuttlekaos/SessionView.tsx
 msgid "Standings"
 msgstr "Staðan"
-
-#. How it works, step 1
-#: src/pages/shuttlekaos/home/HowItWorks.tsx
-msgid "Start"
-msgstr "Upphaf"
 
 #: src/pages/shuttlekaos/OpenSession.tsx
 msgctxt "ShuttleKaos: button that starts the session"
@@ -4717,6 +4856,10 @@ msgstr "Ýttu til að gefa upp aftur"
 msgid "Tap two players to pair them."
 msgstr "Ýttu á tvo leikmenn til að para þá saman."
 
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "Tell us what would make your sessions better, or what broke."
+msgstr "Segðu okkur hvað myndi gera spilatímana þína betri, eða hvað bilaði."
+
 #. Notification to a player who reported a sports hall. hallName is the name of the hall
 #: src/pages/shuttlekaos/notifications/kinds.ts
 msgid "Thanks for the report. {hallName} is now disabled."
@@ -4800,6 +4943,10 @@ msgid "That's a lot of new halls for one day. Try again tomorrow."
 msgstr "Þetta eru margir nýir salir á einum degi. Reyndu aftur á morgun."
 
 #: src/pages/shuttlekaos/halls/labels.ts
+msgid "That's a lot of photos for one day. Try again tomorrow."
+msgstr "Þetta eru margar myndir á einum degi. Reyndu aftur á morgun."
+
+#: src/pages/shuttlekaos/halls/labels.ts
 msgid "That's a lot of reports for one day. Try again tomorrow."
 msgstr "Þetta eru margar ábendingar á einum degi. Reyndu aftur á morgun."
 
@@ -4880,6 +5027,10 @@ msgstr "Salurinn var gerður óvirkur því hann er ekki öruggur."
 msgid "The halls players can pick in ShuttleKaos. Approve new ones and look at reports."
 msgstr "Salirnir sem leikmenn geta valið í ShuttleKaos. Samþykktu nýja og skoðaðu ábendingar."
 
+#: src/pages/shuttlekaos/RoundReview.tsx
+msgid "The last change didn't save. Check the scores and try again."
+msgstr "Síðasta breytingin vistaðist ekki. Farðu yfir úrslitin og reyndu aftur."
+
 #: src/pages/shuttlekaos/profile/PlayerPage.tsx
 msgid "The link may be wrong, or the account is gone."
 msgstr "Tengillinn gæti verið rangur eða aðgangurinn er ekki lengur til."
@@ -4916,6 +5067,11 @@ msgstr "Skipuleggjandinn gæti hafa eytt honum. Byrjaðu þinn eigin í staðinn
 #: src/pages/shuttlekaos/labels.ts
 msgid "The points don't add up to the match total."
 msgstr "Stigin passa ekki við heildarstig leiksins."
+
+#. Explains how visitors are counted
+#: src/pages/board/visitors/VisitorsPage.tsx
+msgid "The same person counts once per day."
+msgstr "Sami einstaklingur telst einu sinni á dag."
 
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "The session disappears from your history."
@@ -4965,6 +5121,10 @@ msgstr "Þessum viðburði er lokið"
 #: src/pages/join/JoinPage.tsx
 msgid "This group has a waiting list. The board lets you know when there is a spot."
 msgstr "Þessi hópur er með biðlista. Stjórnin lætur þig vita þegar pláss losnar."
+
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "This hall already has {MAX_HALL_PHOTOS} photos."
+msgstr "Þessi höll er þegar með {MAX_HALL_PHOTOS} myndir."
 
 #: src/pages/shuttlekaos/halls/labels.ts
 msgid "This hall is no longer listed."
@@ -5264,7 +5424,7 @@ msgstr "Nota annað netfang"
 msgid "Use current location"
 msgstr "Nota núverandi staðsetningu"
 
-#: src/pages/shuttlekaos/home/PlayPage.tsx
+#: src/pages/shuttlekaos/NewSessionButton.tsx
 msgid "Use last setup"
 msgstr "Nota síðustu uppsetningu"
 
@@ -5299,6 +5459,7 @@ msgstr "Vipps-númer {vipps}"
 
 #. Board screen with website visitor numbers
 #. Board screen with website visitor numbers
+#. Visitor numbers: how many different people visited
 #: src/pages/board/BoardNav.tsx
 #: src/pages/board/visitors/VisitorsPage.tsx
 msgid "Visitors"
@@ -5427,7 +5588,9 @@ msgstr "Vika"
 msgid "Week {0}"
 msgstr "Vika {0}"
 
+#. Column heading: Monday to Sunday
 #: src/components/training/TrainingSchedule.tsx
+#: src/pages/board/visitors/VisitorsPage.tsx
 msgid "Weekday"
 msgstr "Vikudagur"
 
@@ -5452,6 +5615,11 @@ msgstr "Velkomin/n"
 msgid "What is it about?"
 msgstr "Um hvað snýst þetta?"
 
+#. Link from the How it works card to the page that explains what ShuttleKaos is
+#: src/pages/shuttlekaos/home/HowItWorks.tsx
+msgid "What is this?"
+msgstr "Hvað er þetta?"
+
 #: src/components/training/BringList.tsx
 #: src/pages/membership/MembershipPage.tsx
 msgid "What to bring"
@@ -5473,6 +5641,10 @@ msgstr "Hvað heitir þú?"
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "When"
 msgstr "Hvenær"
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Where do you play there?"
+msgstr "Hvar er spilað þar?"
 
 #: src/pages/home/HomePage.tsx
 msgid "Where do you want to start?"
@@ -5564,6 +5736,11 @@ msgstr "Skrifaðu eitthvað fyrst, mest 1000 stafi."
 #: src/pages/privacy/PrivacyPage.tsx
 msgid "Write to the board"
 msgstr "Skrifaðu stjórninni"
+
+#. Button that opens an email to the club
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "Write to us"
+msgstr "Skrifaðu okkur"
 
 #. Why a sports hall was reported
 #: src/pages/shuttlekaos/halls/labels.ts

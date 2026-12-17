@@ -47,8 +47,11 @@ msgid "{0, plural, one {# upcoming session} other {# upcoming sessions}}"
 msgstr "{0, plural, other {#个即将开始的球局}}"
 
 #. Heading for a player's latest match results
+#. Heading for a player's latest match results
+#. placeholder {0}: form.length
 #. placeholder {0}: matches.length
 #: src/pages/shuttlekaos/MyStats.tsx
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
 msgid "{0, plural, one {Last match} other {Last # matches}}"
 msgstr "{0, plural, other {最近 # 场比赛}}"
 
@@ -103,6 +106,21 @@ msgstr "{actor}举报了{hallName}"
 msgid "{actor} wants to be friends"
 msgstr "{actor}想加你为好友"
 
+#. ShuttleKaos About page. The app is free, but sports halls can charge or have rules of their own
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "{BRAND} costs nothing. Halls have their own prices and rules."
+msgstr "{BRAND}不收费。各场馆有自己的价格和规定。"
+
+#. ShuttleKaos About page: one line that says what the app does for a badminton session
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "{BRAND} mixes the teams, picks the matches and keeps the score. You just play."
+msgstr "{BRAND}负责分组、排对阵、记比分。你只管打球。"
+
+#. Under a visitor number: how much it changed, e.g. +18% compared with the period before
+#: src/pages/board/visitors/VisitorsPage.tsx
+msgid "{change} compared with the period before"
+msgstr "较上一时段 {change}"
+
 #: src/pages/board/halls/HallCountBadge.tsx
 msgid "{count, plural, one {# hall to review} other {# halls to review}}"
 msgstr "{count, plural, other {#个场馆待处理}}"
@@ -154,6 +172,7 @@ msgid "{incoming, plural, one {# friend request} other {# friend requests}}"
 msgstr "{incoming, plural, other {#条好友请求}}"
 
 #: src/pages/shuttlekaos/PlaySession.tsx
+#: src/pages/shuttlekaos/RoundReview.tsx
 msgid "{left, plural, one {# court still needs a score.} other {# courts still need a score.}}"
 msgstr "{left, plural, other {还有#块场地没填比分。}}"
 
@@ -295,11 +314,6 @@ msgstr "{rounds, plural, other {#轮}}"
 #: src/pages/shuttlekaos/StatsPage.tsx
 msgid "{sessions, plural, one {# session played} other {# sessions played}}"
 msgstr "{sessions, plural, other {已打 # 个场次}}"
-
-#. Below the number of views that came from links on other websites, e.g. 12% of all views
-#: src/pages/board/visitors/VisitorsPage.tsx
-msgid "{share} of all views"
-msgstr "占全部浏览量的 {share}"
 
 #: src/pages/shuttlekaos/profile/PlayerPage.tsx
 msgid "{shortName} keeps their stats private."
@@ -499,6 +513,11 @@ msgstr "有一位已关联的球员正在另一个球局里。"
 msgid "A person on a bench reading a newspaper that hides their face"
 msgstr "一个人坐在长椅上看报纸，报纸挡住了脸"
 
+#. Why a sports hall was reported: one of its photos shows something else or should not be there
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "A photo is wrong"
+msgstr "照片有误"
+
 #: src/shuttlekaos/queries.ts
 msgid "A player is already in another session."
 msgstr "有球员已经在另一个球局里了。"
@@ -569,6 +588,18 @@ msgstr "一个水瓶"
 msgid "A woman looking at her phone, her face covered by a digital grid"
 msgstr "一位女士看着手机,脸上覆盖着数字网格"
 
+#. Browser tab title for the page that explains what ShuttleKaos is
+#. ShuttleKaos tab: the page explaining what ShuttleKaos is
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+#: src/pages/shuttlekaos/home/HomeShell.tsx
+msgid "About"
+msgstr "关于"
+
+#. Small label above the title of the About page
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "About {BRAND}"
+msgstr "关于 {BRAND}"
+
 #: src/pages/shuttlekaos/MatchGrid.tsx
 msgid "About {minutes} minutes"
 msgstr "约 {minutes} 分钟"
@@ -637,6 +668,11 @@ msgstr "添加场馆"
 msgid "Add a name"
 msgstr "添加名字"
 
+#. placeholder {0}: hall.name
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "Add a photo of {0}"
+msgstr "添加{0}的照片"
+
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Add a volunteer"
 msgstr "添加志愿者"
@@ -674,6 +710,17 @@ msgstr "现在就加人，或者等球局建好后让大家通过链接加入。
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "Add person"
 msgstr "添加人员"
+
+#. Button: upload a photo of a sports hall
+#. Button: upload a photo of a sports hall
+#: src/pages/board/halls/HallList.tsx
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "Add photo"
+msgstr "添加照片"
+
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "Add photos you took yourself. Show the hall, not the people in it."
+msgstr "请添加自己拍的照片。拍场馆，不拍人。"
 
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Add players now, or invite them after creating."
@@ -810,6 +857,10 @@ msgstr "全部新闻"
 msgid "All players"
 msgstr "全部球员"
 
+#: src/pages/shuttlekaos/PlaySession.tsx
+msgid "All scores are in. Check them before you move on."
+msgstr "比分都填好了。继续之前先核对一下。"
+
 #. Year picker while searching, since search covers every year
 #: src/pages/news/NewsPage.tsx
 msgid "All years"
@@ -875,6 +926,11 @@ msgstr "索取优惠码"
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Average place"
 msgstr "平均名次"
+
+#. Column heading: page views on an average Monday, Tuesday and so on
+#: src/pages/board/visitors/VisitorsPage.tsx
+msgid "Average views"
+msgstr "平均浏览量"
 
 #. Button: go back to the search results
 #: src/pages/shuttlekaos/BrandHeader.tsx
@@ -978,10 +1034,15 @@ msgstr "本赛季停训"
 msgid "Bring indoor shoes."
 msgstr "请带上室内运动鞋。"
 
+#: src/pages/board/visitors/VisitorsPage.tsx
+msgid "Busiest weekdays"
+msgstr "访问最多的日子"
+
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "BWF standard: 15 (21 before 2027)"
 msgstr "BWF标准：15分（2027年前为21分）"
 
+#. Who organizes a session
 #. Who organizes a session
 #. Who organizes a session
 #: src/pages/shuttlekaos/home/SessionCards.tsx
@@ -1061,12 +1122,15 @@ msgstr "连不上服务器，请检查网络。"
 msgid "Cancel"
 msgstr "取消"
 
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "Cancel friend request"
+msgstr "取消好友请求"
+
 #: src/components/comments/Comments.tsx
 msgid "Cancel reply"
 msgstr "取消回复"
 
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
-#: src/pages/shuttlekaos/profile/FriendControl.tsx
 msgid "Cancel request"
 msgstr "取消申请"
 
@@ -1110,6 +1174,19 @@ msgstr "与上一轮相比的变化"
 #: src/components/auth/ProfileCard.tsx
 msgid "Change your photo"
 msgstr "更换你的照片"
+
+#. Under a match whose score was just edited, e.g. Changed from 21–15
+#: src/pages/shuttlekaos/RoundReview.tsx
+msgid "Changed from {was}"
+msgstr "原比分 {was}"
+
+#: src/pages/shuttlekaos/RoundReview.tsx
+msgid "Check round {number}"
+msgstr "核对第{number}轮"
+
+#: src/pages/shuttlekaos/PlaySession.tsx
+msgid "Check round scores"
+msgstr "核对本轮比分"
 
 #: src/components/auth/LoginModal.tsx
 msgid "Check your email"
@@ -1269,6 +1346,10 @@ msgstr "紧凑"
 msgid "Computer"
 msgstr "电脑"
 
+#: src/pages/shuttlekaos/RoundReview.tsx
+msgid "Confirm round scores"
+msgstr "确认本轮比分"
+
 #: src/pages/contact/ContactSection.tsx
 msgid "Contact form message from {name}"
 msgstr "来自{name}的联系表单留言"
@@ -1342,7 +1423,6 @@ msgstr "无法确定你的位置，请从列表中选择场馆。"
 msgid "Couldn't find where you are. Try again."
 msgstr "无法确定你的位置，请重试。"
 
-#: src/pages/shuttlekaos/home/PlayPage.tsx
 #: src/pages/shuttlekaos/PublicSessions.tsx
 msgid "Couldn't load open sessions"
 msgstr "无法加载开放的球局"
@@ -2012,6 +2092,11 @@ msgstr "赛制"
 msgid "Frame shot!"
 msgstr "拍框球！"
 
+#. ShuttleKaos About page: the app costs nothing
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "Free to use"
+msgstr "免费使用"
+
 #. Small tag next to a player in the rankings who is your friend
 #. Tag on a search result: this player is one of your ShuttleKaos friends
 #: src/pages/shuttlekaos/PlayerPicker.tsx
@@ -2024,7 +2109,6 @@ msgstr "好友"
 msgid "Friend requests"
 msgstr "好友请求"
 
-#. Badge on a player profile: you and this player are friends
 #. Heading: the list of your ShuttleKaos friends
 #. Rankings level: you and your friends
 #. Row in the account menu that opens the list of your ShuttleKaos friends
@@ -2032,14 +2116,13 @@ msgstr "好友请求"
 #. Who sees my ShuttleKaos ranking and stats: only my friends
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
 #: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
-#: src/pages/shuttlekaos/profile/FriendControl.tsx
 #: src/pages/shuttlekaos/rankings/levels.ts
 msgid "Friends"
 msgstr "好友"
 
-#: src/pages/board/visitors/VisitorsPage.tsx
-msgid "From other sites"
-msgstr "来自其他网站"
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "From one club to all of them"
+msgstr "从一家俱乐部，到所有球友"
 
 #: src/components/styles/classic/ClassicHero.tsx
 #: src/components/styles/court/CourtHero.tsx
@@ -2254,8 +2337,8 @@ msgid "How it works"
 msgstr "怎么用"
 
 #: src/pages/board/visitors/VisitorsPage.tsx
-msgid "How many pages people open on the website. Counted without cookies or personal data."
-msgstr "人们在网站上打开了多少个页面。统计时不使用 Cookie，也不收集个人信息。"
+msgid "How many people visit the website and which pages they open. Counted without cookies."
+msgstr "有多少人访问网站，打开了哪些页面。统计不使用 Cookie。"
 
 #: src/components/styles/flight/HowToJoin.tsx
 #: src/pages/membership/MembershipPage.tsx
@@ -2277,6 +2360,15 @@ msgstr "我是家长"
 #: src/pages/membership/MembershipPage.tsx
 msgid "Included"
 msgstr "已包含"
+
+#. A place to play badminton that is inside a building
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "Indoor"
+msgstr "室内"
+
+#: src/pages/board/halls/HallList.tsx
+msgid "Indoor or outdoor"
+msgstr "室内或室外"
 
 #: src/data/club.ts
 msgid "Indoor shoes"
@@ -2560,14 +2652,6 @@ msgstr "进行中"
 msgid "Live now"
 msgstr "正在进行"
 
-#. Browser tab title for the list of public ShuttleKaos sessions
-#. Page title: public sessions anyone can join or watch
-#. ShuttleKaos tab: public sessions anyone can join or watch
-#: src/pages/shuttlekaos/home/HomeShell.tsx
-#: src/pages/shuttlekaos/home/LobbyPage.tsx
-msgid "Lobby"
-msgstr "大厅"
-
 #. Table heading: where the session is played
 #: src/pages/shuttlekaos/OpenSession.tsx
 #: src/pages/shuttlekaos/PublicSessions.tsx
@@ -2647,6 +2731,11 @@ msgstr "登录已取消。"
 #: src/pages/shuttlekaos/labels.ts
 msgid "Lost"
 msgstr "负场"
+
+#. ShuttleKaos About page. Says who made it and that anyone, anywhere can use it
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "Made at {SITE_NAME} in Oslo. Use it in your hall, your school gym or your garden. Any club, no club, any country."
+msgstr "出自奥斯陆的 {SITE_NAME}。球馆、学校体育馆、自家院子，哪里都能用。哪家俱乐部都行，没有俱乐部也行，哪个国家都行。"
 
 #: src/components/layout/MobileMenu.tsx
 #: src/components/layout/SiteHeader.tsx
@@ -2747,6 +2836,11 @@ msgstr "更多"
 #: src/pages/news/NewsPostPage.tsx
 msgid "More news"
 msgstr "更多新闻"
+
+#. Title of the ShuttleKaos About page. Playful, short
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "More people on court"
+msgstr "让更多人上场"
 
 #: src/pages/shuttlekaos/StandingsTable.tsx
 msgid "More stats"
@@ -2961,6 +3055,14 @@ msgstr "仅自己"
 msgid "No password needed."
 msgstr "不需要密码。"
 
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "No photos yet."
+msgstr "还没有照片。"
+
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "No photos yet. Add one so people know what to expect."
+msgstr "还没有照片。添加一张，让大家知道场地什么样。"
+
 #: src/pages/shuttlekaos/halls/PlaceSearch.tsx
 msgid "No places found. Try the street address."
 msgstr "没找到地点，试试街道地址。"
@@ -3045,10 +3147,6 @@ msgstr "这里没有即将开始的球局。"
 msgid "No visits counted yet"
 msgstr "还没有统计到访问"
 
-#: src/pages/board/visitors/VisitorsPage.tsx
-msgid "No visits from other sites in this period."
-msgstr "此期间没有来自其他网站的访问。"
-
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Nobody can join after this."
 msgstr "开始后就不能再加入了。"
@@ -3074,9 +3172,11 @@ msgstr "无"
 msgid "North America"
 msgstr "北美洲"
 
+#. Closes the score check without confirming
 #. Hides the banner that suggests adding ShuttleKaos to the Home screen
 #: src/components/auth/NameModal.tsx
 #: src/pages/shuttlekaos/AddToHome.tsx
+#: src/pages/shuttlekaos/RoundReview.tsx
 msgid "Not now"
 msgstr "以后再说"
 
@@ -3124,6 +3224,11 @@ msgstr "没有新通知"
 #: src/pages/home/HomePage.tsx
 msgid "Nothing planned yet. New events show up here."
 msgstr "暂时还没有安排。新活动会显示在这里。"
+
+#. Under a visitor number, when the period before has no numbers to compare with
+#: src/pages/board/visitors/VisitorsPage.tsx
+msgid "Nothing to compare with yet"
+msgstr "暂无可比较的数据"
 
 #: src/pages/board/halls/HallsPage.tsx
 msgid "Nothing to review. All caught up!"
@@ -3350,7 +3455,6 @@ msgid "Org. no. {0}"
 msgstr "组织编号{0}"
 
 #. Table heading
-#. Table heading
 #: src/pages/shuttlekaos/home/SessionCards.tsx
 #: src/pages/shuttlekaos/PublicSessions.tsx
 msgid "Organizer"
@@ -3370,11 +3474,6 @@ msgctxt "Why a sports hall was disabled"
 msgid "Other"
 msgstr "其他"
 
-#. Heading: websites that linked visitors to us
-#: src/pages/board/visitors/VisitorsPage.tsx
-msgid "Other sites"
-msgstr "其他网站"
-
 #: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 msgid "Others can add me"
 msgstr "允许别人添加我"
@@ -3390,6 +3489,11 @@ msgstr "出界"
 #: src/pages/study/notfound/ideas/index.ts
 msgid "Out!"
 msgstr "出界！"
+
+#. A place to play badminton that is outside
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "Outdoor"
+msgstr "室外"
 
 #. Footer decoration: club logo drawn as thin lines
 #: src/components/layout/VariantPanel.tsx
@@ -3478,6 +3582,30 @@ msgstr "有效期"
 msgid "Phone"
 msgstr "手机"
 
+#: src/pages/board/halls/HallList.tsx
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "Photo added. Thanks!"
+msgstr "照片已添加，谢谢！"
+
+#. placeholder {0}: hall.name
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "Photo of {0}"
+msgstr "{0}的照片"
+
+#: src/pages/board/halls/HallList.tsx
+msgid "Photo of {hallName}"
+msgstr "{hallName}的照片"
+
+#. Credit line under a photo. The name of the photographer and the license follow
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "Photo:"
+msgstr "摄影："
+
+#. placeholder {0}: hall.name
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "Photos of {0}"
+msgstr "{0}的照片"
+
 #. Firefox on Android: second step. Use the exact name of this menu option in Firefox in your language
 #: src/components/layout/InstallApp.tsx
 msgid "Pick “Add app to Home screen”."
@@ -3517,13 +3645,13 @@ msgstr "请选择原因"
 msgid "Pick a shift"
 msgstr "选一个班次"
 
-#: src/pages/shuttlekaos/home/HowItWorks.tsx
-msgid "Pick Americano or Mexicano and how many courts. That's it."
-msgstr "选 Americano 或 Mexicano 和场地数。就这样。"
-
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Pick how many rounds to play."
 msgstr "自己选要打几轮。"
+
+#: src/pages/shuttlekaos/home/HowItWorks.tsx
+msgid "Pick how you want to play and how many courts. That's it."
+msgstr "选好玩法和场地数。就这样。"
 
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Pick none for all levels."
@@ -3578,7 +3706,6 @@ msgid "Played"
 msgstr "已赛场次"
 
 #. Browser tab title for a player profile
-#. Page title of a player profile
 #: src/pages/shuttlekaos/MatchGrid.tsx
 #: src/pages/shuttlekaos/profile/PlayerPage.tsx
 #: src/pages/shuttlekaos/StandingsTable.tsx
@@ -3588,6 +3715,11 @@ msgstr "球员"
 #: src/pages/shuttlekaos/PlayerPicker.tsx
 msgid "Player name"
 msgstr "球员姓名"
+
+#. Page title of a page showing one player and their stats
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
+msgid "Player profile"
+msgstr "球员资料"
 
 #. Table heading
 #. Table heading
@@ -3733,10 +3865,6 @@ msgstr "公开"
 msgid "Public sessions"
 msgstr "公开场次"
 
-#: src/pages/shuttlekaos/home/LobbyPage.tsx
-msgid "Public sessions anyone can join. Jump in or watch the scores live."
-msgstr "任何人都能加入的公开场次。加入，或实时看比分。"
-
 #. Note above a player's stats: they only count sessions that are public
 #: src/pages/shuttlekaos/profile/PlayerPage.tsx
 msgid "Public sessions only"
@@ -3856,12 +3984,15 @@ msgstr "拒绝"
 msgid "Related event"
 msgstr "相关活动"
 
+#. Button under a hall photo on the board screen: delete the photo
+#. Button under a hall photo on the board screen: delete the photo
 #. Button: remove this player from your friends
 #. Button: take away someone's admin access
 #. Button: take away someone's admin access
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
 #: src/pages/board/access/AccessPage.tsx
 #: src/pages/board/access/RemoveAdminModal.tsx
+#: src/pages/board/halls/HallList.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Remove"
 msgstr "移除"
@@ -3909,9 +4040,15 @@ msgstr "移除地点"
 msgid "Remove me"
 msgstr "移除我"
 
+#. Button: delete the hall photo that is shown
 #: src/components/auth/ProfileCard.tsx
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
 msgid "Remove photo"
 msgstr "删除照片"
+
+#: src/pages/board/halls/HallList.tsx
+msgid "Remove this photo?"
+msgstr "删除这张照片？"
 
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Remove volunteer?"
@@ -4013,9 +4150,7 @@ msgid "Reports on {name} dismissed"
 msgstr "已驳回对{name}的举报"
 
 #. Shown next to a player you already sent a friend request to
-#. State on a player profile: you asked this player to be friends and they have not answered
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
-#: src/pages/shuttlekaos/profile/FriendControl.tsx
 msgid "Request sent"
 msgstr "已发送请求"
 
@@ -4220,11 +4355,6 @@ msgstr "赛季"
 msgid "Season {0}"
 msgstr "{0}赛季"
 
-#. Link from a few open sessions to the full list
-#: src/pages/shuttlekaos/home/PlayPage.tsx
-msgid "See all"
-msgstr "查看全部"
-
 #: src/components/styles/flight/HowToJoin.tsx
 msgid "See groups and times"
 msgstr "查看分组和时间"
@@ -4348,6 +4478,11 @@ msgstr "固定轮数"
 msgid "Set up again"
 msgstr "再开一局"
 
+#. How it works, step 1
+#: src/pages/shuttlekaos/home/HowItWorks.tsx
+msgid "Set up your session"
+msgstr "设置球局"
+
 #: src/components/events/ShiftBoard.tsx
 #: src/pages/board/volunteers/PrintShiftPlan.tsx
 #: src/pages/board/volunteers/VolunteersPage.tsx
@@ -4406,6 +4541,11 @@ msgstr "显示全部活动"
 #: src/pages/news/NewsPage.tsx
 msgid "Show all news"
 msgstr "显示全部新闻"
+
+#. placeholder {0}: index + 1
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+msgid "Show photo {0}"
+msgstr "显示第{0}张照片"
 
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Show QR code"
@@ -4496,11 +4636,6 @@ msgstr "自 {month} 起"
 msgid "Singles"
 msgstr "单打"
 
-#. Column heading: another website
-#: src/pages/board/visitors/VisitorsPage.tsx
-msgid "Site"
-msgstr "网站"
-
 #: src/components/layout/VariantPanel.tsx
 msgid "Size"
 msgstr "大小"
@@ -4549,6 +4684,11 @@ msgstr "有人在别处忙着呢"
 msgid "Something in this session doesn't add up."
 msgstr "这个球局有些地方对不上。"
 
+#. ShuttleKaos About page: heading above the contact links
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "Something missing?"
+msgstr "少了点什么？"
+
 #: src/components/auth/UserMenu.tsx
 msgid "something new in ShuttleKaos"
 msgstr "ShuttleKaos有新动态"
@@ -4570,16 +4710,15 @@ msgstr "拆开{names}"
 msgid "Sponsor the club"
 msgstr "赞助俱乐部"
 
+#: src/pages/shuttlekaos/RoundReview.tsx
+msgid "Spot a mistake? Fix it here, then confirm."
+msgstr "发现错误？在这里改好，再确认。"
+
 #: src/pages/shuttlekaos/HallScreen.tsx
 #: src/pages/shuttlekaos/RoundBrowser.tsx
 #: src/pages/shuttlekaos/SessionView.tsx
 msgid "Standings"
 msgstr "排名"
-
-#. How it works, step 1
-#: src/pages/shuttlekaos/home/HowItWorks.tsx
-msgid "Start"
-msgstr "开始"
 
 #: src/pages/shuttlekaos/OpenSession.tsx
 msgctxt "ShuttleKaos: button that starts the session"
@@ -4717,6 +4856,10 @@ msgstr "点一下再发一次"
 msgid "Tap two players to pair them."
 msgstr "点两名球员，把他们配成一对。"
 
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "Tell us what would make your sessions better, or what broke."
+msgstr "告诉我们怎样能让你的球局更顺，或者哪里出了毛病。"
+
 #. Notification to a player who reported a sports hall. hallName is the name of the hall
 #: src/pages/shuttlekaos/notifications/kinds.ts
 msgid "Thanks for the report. {hallName} is now disabled."
@@ -4800,6 +4943,10 @@ msgid "That's a lot of new halls for one day. Try again tomorrow."
 msgstr "今天新加的场馆有点多了，明天再试吧。"
 
 #: src/pages/shuttlekaos/halls/labels.ts
+msgid "That's a lot of photos for one day. Try again tomorrow."
+msgstr "今天传的照片够多了，明天再试吧。"
+
+#: src/pages/shuttlekaos/halls/labels.ts
 msgid "That's a lot of reports for one day. Try again tomorrow."
 msgstr "今天的举报有点多了，明天再试吧。"
 
@@ -4880,6 +5027,10 @@ msgstr "场馆因不安全已停用。"
 msgid "The halls players can pick in ShuttleKaos. Approve new ones and look at reports."
 msgstr "球员在ShuttleKaos里可以选的场馆。在这里批准新场馆、查看举报。"
 
+#: src/pages/shuttlekaos/RoundReview.tsx
+msgid "The last change didn't save. Check the scores and try again."
+msgstr "刚才的修改没有保存。请核对比分后再试。"
+
 #: src/pages/shuttlekaos/profile/PlayerPage.tsx
 msgid "The link may be wrong, or the account is gone."
 msgstr "链接可能有误，或者账户已不存在。"
@@ -4916,6 +5067,11 @@ msgstr "发起人可能已经删了它。不如自己发起一个！"
 #: src/pages/shuttlekaos/labels.ts
 msgid "The points don't add up to the match total."
 msgstr "分数加起来不等于本场总分。"
+
+#. Explains how visitors are counted
+#: src/pages/board/visitors/VisitorsPage.tsx
+msgid "The same person counts once per day."
+msgstr "同一个人每天只算一次。"
 
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "The session disappears from your history."
@@ -4965,6 +5121,10 @@ msgstr "此活动已结束"
 #: src/pages/join/JoinPage.tsx
 msgid "This group has a waiting list. The board lets you know when there is a spot."
 msgstr "这个组有候补名单。有空位时理事会会通知你。"
+
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "This hall already has {MAX_HALL_PHOTOS} photos."
+msgstr "这个场馆已有{MAX_HALL_PHOTOS}张照片。"
 
 #: src/pages/shuttlekaos/halls/labels.ts
 msgid "This hall is no longer listed."
@@ -5264,7 +5424,7 @@ msgstr "换个邮箱"
 msgid "Use current location"
 msgstr "使用当前位置"
 
-#: src/pages/shuttlekaos/home/PlayPage.tsx
+#: src/pages/shuttlekaos/NewSessionButton.tsx
 msgid "Use last setup"
 msgstr "沿用上次设置"
 
@@ -5299,6 +5459,7 @@ msgstr "Vipps号码{vipps}"
 
 #. Board screen with website visitor numbers
 #. Board screen with website visitor numbers
+#. Visitor numbers: how many different people visited
 #: src/pages/board/BoardNav.tsx
 #: src/pages/board/visitors/VisitorsPage.tsx
 msgid "Visitors"
@@ -5427,7 +5588,9 @@ msgstr "周"
 msgid "Week {0}"
 msgstr "第{0}周"
 
+#. Column heading: Monday to Sunday
 #: src/components/training/TrainingSchedule.tsx
+#: src/pages/board/visitors/VisitorsPage.tsx
 msgid "Weekday"
 msgstr "星期"
 
@@ -5452,6 +5615,11 @@ msgstr "欢迎"
 msgid "What is it about?"
 msgstr "关于什么事？"
 
+#. Link from the How it works card to the page that explains what ShuttleKaos is
+#: src/pages/shuttlekaos/home/HowItWorks.tsx
+msgid "What is this?"
+msgstr "这是什么？"
+
 #: src/components/training/BringList.tsx
 #: src/pages/membership/MembershipPage.tsx
 msgid "What to bring"
@@ -5473,6 +5641,10 @@ msgstr "你叫什么名字？"
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "When"
 msgstr "时间"
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Where do you play there?"
+msgstr "在那里的哪儿打球？"
 
 #: src/pages/home/HomePage.tsx
 msgid "Where do you want to start?"
@@ -5564,6 +5736,11 @@ msgstr "先写点内容，最多 1000 个字符。"
 #: src/pages/privacy/PrivacyPage.tsx
 msgid "Write to the board"
 msgstr "联系理事会"
+
+#. Button that opens an email to the club
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+msgid "Write to us"
+msgstr "给我们写信"
 
 #. Why a sports hall was reported
 #: src/pages/shuttlekaos/halls/labels.ts
