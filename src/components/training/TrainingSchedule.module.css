@@ -1,3 +1,7 @@
+.schedule [data-gap] {
+  border-top: 2px dashed var(--mantine-color-default-border);
+}
+
 .headerControl {
   text-transform: none;
 }
