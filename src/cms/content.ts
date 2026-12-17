@@ -18,6 +18,7 @@ import { SocialPlatform } from '~/data/socials';
 import { PerkIcon } from '~/data/sponsors';
 import { currentLocale } from '~/i18n/current';
 import { contentLocaleParams, LOCALES, type Locale } from '~/i18n/locales';
+import { isSameVenue } from '~/utils/venues';
 
 import { sanityQuery } from './client';
 import { CONTENT_SCOPE } from './preview/mode';
@@ -238,28 +239,35 @@ const Sponsor = z.object({
   ),
 });
 
-const RawContent = z.object({
-  notice: Notice.nullish()
-    .transform((n) => n ?? NO_NOTICE)
-    .catch(NO_NOTICE),
-  socials: listOf('social link', Social),
-  club: Club.nullish()
-    .transform((c) => c ?? NO_CLUB)
-    .catch(NO_CLUB),
-  payment: Payment.nullish()
-    .transform((p) => p ?? NO_PAYMENT)
-    .catch(NO_PAYMENT),
-  contactTopics: listOf('contact topic', ContactTopicItem),
-  photos: SitePhotos,
-  groups: listOf('training group', TrainingGroup),
-  teams: listOf('volunteer team', VolunteerTeam),
-  sponsors: listOf('sponsor', Sponsor),
-  news: listOf('news post', NewsPost),
-  events: listOf('event', Event),
-  plans: listOf('membership plan', Plan),
-  discounts: listOf('discount', Discount),
-  board: listOf('board member', BoardMember),
-});
+const RawContent = z
+  .object({
+    notice: Notice.nullish()
+      .transform((n) => n ?? NO_NOTICE)
+      .catch(NO_NOTICE),
+    socials: listOf('social link', Social),
+    club: Club.nullish()
+      .transform((c) => c ?? NO_CLUB)
+      .catch(NO_CLUB),
+    payment: Payment.nullish()
+      .transform((p) => p ?? NO_PAYMENT)
+      .catch(NO_PAYMENT),
+    contactTopics: listOf('contact topic', ContactTopicItem),
+    photos: SitePhotos,
+    groups: listOf('training group', TrainingGroup),
+    teams: listOf('volunteer team', VolunteerTeam),
+    sponsors: listOf('sponsor', Sponsor),
+    news: listOf('news post', NewsPost),
+    events: listOf('event', Event),
+    plans: listOf('membership plan', Plan),
+    discounts: listOf('discount', Discount),
+    board: listOf('board member', BoardMember),
+  })
+  .transform((content) => ({
+    ...content,
+    events: content.events.map((e) =>
+      e.kind !== EventKind.enum.trip && isSameVenue(e.venue, content.club.venue) ? { ...e, venue: undefined } : e,
+    ),
+  }));
 export type SiteContent = z.output<typeof RawContent>;
 export type NewsPost = SiteContent['news'][number];
 export type CmsImageData = z.output<typeof Image>;

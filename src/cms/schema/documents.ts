@@ -27,6 +27,7 @@ import { InternalPath, NewsKind } from '~/data/news';
 import { PERK_ICON_NAMES, PerkIcon } from '~/data/sponsors';
 import { todayIso } from '~/utils/dates';
 import { normalizeEmail } from '~/utils/email';
+import { isSameVenue } from '~/utils/venues';
 
 import { SANITY_API_VERSION } from '../sanityApi';
 import { BannerInput } from './BannerInput';
@@ -199,6 +200,16 @@ const requiredFor =
   (needs: (doc: EventDoc) => boolean, message = 'Required'): CustomValidator =>
   (value, { document }) =>
     needs((document ?? {}) as EventDoc) && (value === undefined || value === null || value === '') ? message : true;
+
+const HOME_VENUE_QUERY = '*[_id == "clubDetails"][0].venue';
+const NamedVenue = z.object({ name: z.string() });
+
+const notHomeHall: CustomValidator = async (value, { document, getClient }) => {
+  const venue = NamedVenue.safeParse(value).data;
+  if (!venue || kindOf(document) === EventKind.enum.trip) return true;
+  const home = NamedVenue.safeParse(await getClient({ apiVersion: SANITY_API_VERSION }).fetch(HOME_VENUE_QUERY)).data;
+  return isSameVenue(venue, home) ? 'This is the home hall. Remove the venue so the site uses Club details.' : true;
+};
 
 const forTraining = (doc: EventDoc) => doc.kind === EventKind.enum.training;
 const notTraining = (doc: EventDoc) => doc.kind !== EventKind.enum.training;
@@ -432,13 +443,16 @@ export const event = defineType({
     }),
     defineField({
       name: 'venue',
-      title: 'Venue',
+      title: 'Venue (only if not the home hall)',
       type: 'object',
       group: EventTab.enum.where,
-      description: 'Leave it empty if it is in the home hall from Club details. A trip always needs a venue.',
+      description:
+        'Leave this empty for the usual hall. The site then shows the home hall from Club details. Fill it in only when it happens somewhere else. A trip always needs a venue.',
       hidden: ({ document }) => kindOf(document) === EventKind.enum.break,
-      validation: (rule) =>
+      validation: (rule) => [
         rule.custom(requiredFor((doc) => doc.kind === EventKind.enum.trip, 'Say where the trip goes')),
+        rule.custom(notHomeHall).warning(),
+      ],
       fields: [
         defineField({ name: 'name', title: 'Name', type: 'string', validation: required }),
         defineField({ name: 'address', title: 'Address', type: 'string' }),

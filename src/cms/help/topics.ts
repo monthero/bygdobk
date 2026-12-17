@@ -288,7 +288,7 @@ export const HELP_TOPICS: Record<TopicId, HelpTopic> = {
         'En sesong går fra juli til juni. Treningen hører til sesongen der «First day» er. Nye sesonger dukker opp av seg selv.',
         'Ny sesong? Åpne fjorårets trening, velg «Duplicate» i menyen ved «Publish», og endre datoene.',
         'Trener samme gruppe på et annet klokkeslett, trenger det en egen oppføring.',
-        'Trener gruppen i en annen hall, fyll ut «Venue». Tomt betyr hjemmehallen.',
+        'Trener gruppen i en annen hall, fyll ut «Venue». Tomt betyr hjemmehallen. Fyller du inn hjemmehallen, får du en advarsel.',
       ],
     },
     en: {
@@ -307,7 +307,7 @@ export const HELP_TOPICS: Record<TopicId, HelpTopic> = {
         'A season runs from July to June. The training belongs to the season of its “First day”. New seasons show up on their own.',
         'New season? Open last season’s training, pick “Duplicate” in the menu next to “Publish”, then change the dates.',
         'If the same group trains at another time, that needs its own entry.',
-        'If the group trains in another hall, fill in the “Venue”. Empty means the home hall.',
+        'If the group trains in another hall, fill in the “Venue”. Empty means the home hall. If you fill in the home hall, you get a warning.',
       ],
     },
   },
