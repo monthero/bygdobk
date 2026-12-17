@@ -1,0 +1,23 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.changed {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 4px;
+  color: var(--bk-warn);
+  font-weight: 600;
+}

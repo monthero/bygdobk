@@ -51,7 +51,7 @@ export const CourtCard = memo<Props>(({ match, settings, players, onScore, onEdi
     setDraft(draftOf(match));
   }
   const sides = match.sides.map((ids) => playersOf(players, ids));
-  const draftProblem = isGame(draft) && !done ? gamesProblem(settings, [draft]) : null;
+  const draftProblem = isGame(draft) ? gamesProblem(settings, [draft]) : null;
 
   const pick = (side: 0 | 1, value: number | null) => {
     if (!onScore) return;

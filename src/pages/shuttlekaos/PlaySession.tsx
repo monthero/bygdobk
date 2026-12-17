@@ -2,9 +2,18 @@ import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { Alert, Button, CloseButton, Group, Stack, Text } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { Link } from '@tanstack/react-router';
-import { useEffect, useMemo, useRef, useState, type FC } from 'react';
+import { useEffect, useMemo, useRef, useState, type FC, type ReactNode } from 'react';
 
-import { ArrowLeft, ArrowRight, ArrowUUpLeft, FlagCheckered, Play, ResponsiveModal, Trophy } from '~/components/ui';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUUpLeft,
+  Check,
+  FlagCheckered,
+  Play,
+  ResponsiveModal,
+  Trophy,
+} from '~/components/ui';
 import { numberFormat } from '~/i18n/current';
 import {
   addRound,
@@ -17,7 +26,7 @@ import {
   setScore,
   undoRound,
 } from '~/shuttlekaos/engine';
-import { SessionStatus, type Game, type Match, type Session } from '~/shuttlekaos/model';
+import { SessionStatus, type Game, type Match, type Round, type Session } from '~/shuttlekaos/model';
 import type { SessionView as SessionData } from '~/shuttlekaos/queries';
 import { SESSION_IDLE_MINUTES } from '~/shuttlekaos/store';
 import { useUi } from '~/stores/ui';
@@ -28,6 +37,7 @@ import { StickyBar } from './FormParts';
 import { endedAutomatically, playerMap, resume, shownSession, YOU } from './labels';
 import { ClaimNotice } from './LinkPlayers';
 import { RoundDone } from './RoundDone';
+import { RoundReview } from './RoundReview';
 import { ScoreSheet } from './ScoreSheet';
 import { SessionChat } from './SessionChat';
 import { SessionMenu } from './SessionMenu';
@@ -83,7 +93,8 @@ const RoundBar: FC<{
   onNext: () => void;
   onFinish: () => void;
   onUndo: () => void;
-}> = ({ session, pending, onNext, onFinish, onUndo }) => {
+  onReview?: () => void;
+}> = ({ session, pending, onNext, onFinish, onUndo, onReview }) => {
   const [asking, ask] = useDisclosure(false);
   const left = openCourts(session);
   const lastPlanned = roundsLeft(session) === 0;
@@ -93,7 +104,41 @@ const RoundBar: FC<{
   let reason = null;
   if (left > 0) {
     reason = <Plural value={left} one="# court still needs a score." other="# courts still need a score." />;
-  } else if (lastPlanned) reason = <Trans>That was the last round. Time for the results!</Trans>;
+  } else if (onReview) reason = <Trans>All scores are in. Check them before you move on.</Trans>;
+  else if (lastPlanned) reason = <Trans>That was the last round. Time for the results!</Trans>;
+
+  let action: ReactNode = (
+    <Button
+      size="lg"
+      fullWidth
+      rightSection={<ArrowRight />}
+      disabled={!canAddRound(session)}
+      loading={pending}
+      onClick={onNext}
+    >
+      <Trans>Next round</Trans>
+    </Button>
+  );
+  if (onReview) {
+    action = (
+      <Button size="lg" fullWidth leftSection={<Check />} onClick={onReview}>
+        <Trans>Check round scores</Trans>
+      </Button>
+    );
+  } else if (lastPlanned) {
+    action = (
+      <Button
+        size="lg"
+        fullWidth
+        leftSection={<FlagCheckered />}
+        disabled={left > 0}
+        loading={pending}
+        onClick={onFinish}
+      >
+        <Trans>Finish session</Trans>
+      </Button>
+    );
+  }
 
   return (
     <>
@@ -104,29 +149,7 @@ const RoundBar: FC<{
               <Trans>Undo round</Trans>
             </Button>
           )}
-          {lastPlanned ? (
-            <Button
-              size="lg"
-              fullWidth
-              leftSection={<FlagCheckered />}
-              disabled={left > 0}
-              loading={pending}
-              onClick={onFinish}
-            >
-              <Trans>Finish session</Trans>
-            </Button>
-          ) : (
-            <Button
-              size="lg"
-              fullWidth
-              rightSection={<ArrowRight />}
-              disabled={!canAddRound(session)}
-              loading={pending}
-              onClick={onNext}
-            >
-              <Trans>Next round</Trans>
-            </Button>
-          )}
+          {action}
         </Group>
       </StickyBar>
       <ResponsiveModal opened={asking} onClose={ask.close} title={<Trans>Take back round {round}?</Trans>}>
@@ -176,6 +199,9 @@ export const PlaySession: FC<{ view: SessionData }> = ({ view }) => {
   const running = session.status === SessionStatus.enum.running;
   const [editing, setEditing] = useState<string | null>(null);
   const [doneRound, setDoneRound] = useState<number | null>(null);
+  const [reviewDue, setReviewDue] = useState(false);
+  const [reviewed, setReviewed] = useState<Round | null>(null);
+  const [confirmedRound, setConfirmedRound] = useState<number | null>(null);
   const latestDone = lastDoneRound(session);
   const [seenRound, setSeenRound] = useState(latestDone);
   const autoFinished = useRef(false);
@@ -197,16 +223,32 @@ export const PlaySession: FC<{ view: SessionData }> = ({ view }) => {
   }, [isOwner, session, stored, save]);
 
   const match = editing ? session.rounds.flatMap((r) => r.matches).find((m) => m.id === editing) : undefined;
+  const current = session.rounds.at(-1);
+  const canScore = isOwner && running;
+  const complete = current !== undefined && isRoundComplete(session, current.number);
+  const unconfirmed = canScore && complete && current.number !== confirmedRound;
+
+  // The optimistic score reaches the cache a tick after the tap.
+  if (reviewDue && complete) {
+    setReviewDue(false);
+    setReviewed(current);
+  }
 
   const saveScore = (matchId: string, games: Game[]) => {
-    const round = session.rounds.at(-1);
     const next = setScore(session, matchId, games);
     save.mutate(next);
     setEditing(null);
-    if (round && !isRoundComplete(session, round.number) && isRoundComplete(next, round.number)) {
-      setDoneRound(round.number);
-      setSeenRound(round.number);
+    if (current && !complete && isRoundComplete(next, current.number)) {
+      setConfirmedRound(null);
+      if (!reviewed) setReviewDue(true);
     }
+  };
+
+  const confirm = () => {
+    if (!current) return;
+    setConfirmedRound(current.number);
+    setReviewed(null);
+    setDoneRound(current.number);
   };
 
   const next = () => {
@@ -228,8 +270,8 @@ export const PlaySession: FC<{ view: SessionData }> = ({ view }) => {
       <SessionView
         session={session}
         highlight={myPlayerId}
-        onScore={isOwner && running ? saveScore : undefined}
-        onEdit={isOwner && running ? setEditing : undefined}
+        onScore={canScore ? saveScore : undefined}
+        onEdit={canScore ? setEditing : undefined}
         actions={
           <>
             {!isOwner && running && <LiveBadge size="lg" />}
@@ -257,13 +299,36 @@ export const PlaySession: FC<{ view: SessionData }> = ({ view }) => {
         footer={
           running ? (
             isOwner && (
-              <RoundBar session={session} pending={save.isPending} onNext={next} onFinish={finish} onUndo={undo} />
+              <RoundBar
+                session={session}
+                pending={save.isPending}
+                onNext={next}
+                onFinish={finish}
+                onUndo={undo}
+                onReview={unconfirmed ? () => setReviewed(current) : undefined}
+              />
             )
           ) : (
             <LobbyBar />
           )
         }
       />
+
+      {reviewed && canScore && current && (
+        <RoundReview
+          round={current}
+          before={reviewed}
+          settings={session.settings}
+          players={players}
+          left={openCourts(session)}
+          pending={save.isPending}
+          failed={save.isError}
+          onScore={saveScore}
+          onEdit={setEditing}
+          onConfirm={confirm}
+          onClose={() => setReviewed(null)}
+        />
+      )}
 
       {match && (
         <ScoreSheet
@@ -283,8 +348,8 @@ export const PlaySession: FC<{ view: SessionData }> = ({ view }) => {
           players={players}
           last={roundsLeft(session) === 0}
           pending={save.isPending}
-          onNext={isOwner && running ? next : undefined}
-          onFinish={isOwner && running ? finish : undefined}
+          onNext={canScore ? next : undefined}
+          onFinish={canScore ? finish : undefined}
           onClose={() => {
             setDoneRound(null);
             setSeenRound(latestDone);
