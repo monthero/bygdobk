@@ -1,8 +1,5 @@
 .surface {
-  composes: glass from './glass.module.css';
-  composes: watermark from './watermark.module.css';
-  border-width: 1px;
-  border-style: solid;
+  composes: surface from './statCard.module.css';
 }
 
 .stack {
@@ -13,16 +10,11 @@
 }
 
 .sub {
-  color: var(--mantine-color-dimmed);
-  font-size: 13px;
+  composes: sub from './statCard.module.css';
 }
 
 .label {
-  color: var(--mantine-color-dimmed);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  composes: label from './statCard.module.css';
 }
 
 .ellipsis {
@@ -42,14 +34,7 @@
 }
 
 .card {
-  composes: surface;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 16px;
-  border-radius: 20px;
-
-  --watermark-size: 110px;
+  composes: card from './statCard.module.css';
 }
 
 .summary {
@@ -65,11 +50,7 @@
 }
 
 .big {
-  font-family: var(--bk-font-display);
-  font-size: 46px;
-  font-weight: 800;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
+  composes: big from './statCard.module.css';
 }
 
 .chips {

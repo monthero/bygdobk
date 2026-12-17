@@ -1,5 +1,5 @@
 .tile {
-  composes: card from '../MyStats.module.css';
+  composes: card from '../statCard.module.css';
   justify-content: center;
   gap: 4px;
   color: inherit;
@@ -20,15 +20,15 @@
 }
 
 .label {
-  composes: label from '../MyStats.module.css';
+  composes: label from '../statCard.module.css';
 }
 
 .big {
-  composes: big from '../MyStats.module.css';
+  composes: big from '../statCard.module.css';
 }
 
 .sub {
-  composes: sub from '../MyStats.module.css';
+  composes: sub from '../statCard.module.css';
 }
 
 .title {

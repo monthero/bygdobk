@@ -15,7 +15,7 @@
 }
 
 .hero {
-  composes: card from '../MyStats.module.css';
+  composes: card from '../statCard.module.css';
   align-items: center;
   gap: 14px;
   padding: 20px;
@@ -67,7 +67,7 @@
 }
 
 .private {
-  composes: card from '../MyStats.module.css';
+  composes: card from '../statCard.module.css';
   flex-direction: row;
   align-items: center;
   margin: 0;

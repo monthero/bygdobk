@@ -1,0 +1,38 @@
+.surface {
+  composes: glass from './glass.module.css';
+  composes: watermark from './watermark.module.css';
+  border-width: 1px;
+  border-style: solid;
+}
+
+.card {
+  composes: surface;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 20px;
+
+  --watermark-size: 110px;
+}
+
+.label {
+  color: var(--mantine-color-dimmed);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.big {
+  font-family: var(--bk-font-display);
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sub {
+  color: var(--mantine-color-dimmed);
+  font-size: 13px;
+}
