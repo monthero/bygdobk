@@ -281,7 +281,7 @@ export const TranslationsTool: FC = () => {
               </Heading>
               <Text muted>
                 {REQUIRED_NAMES} must be filled in. The other languages are optional: when one is empty, visitors see
-                Norwegian instead (English for Chinese). Pick a text to fix it.
+                English instead. Pick a text to fix it.
               </Text>
             </Stack>
             <Button

@@ -34,7 +34,7 @@ export const LOCATIONS = {
   discount: fixed(MEMBERSHIP, JOIN),
   boardMember: fixed(CLUB),
   newsPost: defineLocations({
-    select: { title: 'title.nb', slug: 'slug.current' },
+    select: { title: 'title.en', slug: 'slug.current' },
     resolve: (doc) => ({
       locations: [
         ...(doc?.slug ? [{ title: doc.title || 'This post', href: `/nyheter/${doc.slug}` }] : []),
@@ -44,7 +44,7 @@ export const LOCATIONS = {
     }),
   }),
   event: defineLocations({
-    select: { title: 'title.nb', slug: 'slug.current', kind: 'kind' },
+    select: { title: 'title.en', slug: 'slug.current', kind: 'kind' },
     resolve: (doc) => {
       if (!doc || !VISITOR_KIND_SET.has(doc.kind)) return { locations: [TRAINING] };
       const page = doc.slug ? [{ title: doc.title || 'This event', href: `/arrangementer/${doc.slug}` }] : [];

@@ -14,15 +14,15 @@ export const LOCALE_META: Record<Locale, { name: string; lang: string; intl: str
   zh: { name: '简体中文', lang: 'zh-Hans', intl: 'zh-CN', dayjs: 'zh-cn', order: 6 },
 };
 
-export const REQUIRED_LOCALES: ReadonlySet<Locale> = new Set<Locale>(['nb', 'en']);
+export const REQUIRED_LOCALES: ReadonlySet<Locale> = new Set<Locale>(['en']);
 
 export const CONTENT_FALLBACK: Record<Locale, Locale> = {
-  nb: 'nb',
-  en: 'nb',
-  sv: 'nb',
-  da: 'nb',
-  fi: 'nb',
-  is: 'nb',
+  nb: 'en',
+  en: 'en',
+  sv: 'en',
+  da: 'en',
+  fi: 'en',
+  is: 'en',
   zh: 'en',
 };
 

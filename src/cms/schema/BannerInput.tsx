@@ -9,7 +9,7 @@ import classes from './BannerInput.module.css';
 
 const PREVIEW_WIDTH = 1440;
 const CARD_WIDTH = 320;
-const TITLE_PATH = ['title', 'nb'];
+const TITLE_PATH = ['title', 'en'];
 const CARD_FRAME_STYLE = { width: CARD_WIDTH, maxWidth: '100%' };
 const CARD_IMAGE_STYLE = { aspectRatio: NEWS_CARD_ASPECT };
 

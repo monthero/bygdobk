@@ -1,14 +1,14 @@
 import { getDraftId, type SanityClient } from 'sanity';
 import { z } from 'zod';
 
-import { LOCALES_BY_ORDER, REQUIRED_LOCALES, type Locale } from '~/i18n/locales';
+import { LOCALES_BY_ORDER, type Locale } from '~/i18n/locales';
 import { getSupabase } from '~/supabase/client';
 
 import { asRecord, NodeKind, type FieldNode } from './missing';
 import { planValue, type Plan } from './portableText';
 import { batchItems, ITEMS_MAX, TranslateResponse, type TranslateItem, type TranslateRequest } from './request';
 
-const SOURCES = LOCALES_BY_ORDER.filter((locale) => REQUIRED_LOCALES.has(locale));
+const SOURCES: readonly Locale[] = ['en', 'nb'];
 const CALL_CHARS_MAX = 30_000;
 const DOCUMENTS_QUERY = '*[_id in [$id, $draftId]]{ "revision": _rev, "content": @ }';
 

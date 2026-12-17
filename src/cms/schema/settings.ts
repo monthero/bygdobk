@@ -44,7 +44,7 @@ export const notice = defineType({
     }),
   ],
   preview: {
-    select: { visible: 'visible', text: 'text.nb' },
+    select: { visible: 'visible', text: 'text.en' },
     prepare: ({ visible, text }: { visible?: boolean; text?: string }) => ({
       title: 'Notice banner',
       subtitle: visible ? `Showing: ${text ?? ''}` : 'Hidden',
@@ -235,7 +235,7 @@ export const contactForm = defineType({
             }),
           ],
           preview: {
-            select: { title: 'label.nb', recipients: 'recipients' },
+            select: { title: 'label.en', recipients: 'recipients' },
             prepare: ({ title, recipients }: { title?: string; recipients?: string[] }) => ({
               title,
               subtitle: recipients?.length ? `To ${recipients.join(', ')}` : 'To the board email',

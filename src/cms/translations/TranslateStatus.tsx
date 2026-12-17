@@ -21,7 +21,7 @@ const doneNotice = ({ added, limit }: TranslateOutcome): Notice => {
   if (added === 0) {
     return {
       tone: 'default',
-      text: 'Nothing left to translate. Empty languages need Norwegian or English text first.',
+      text: 'Nothing left to translate. Empty languages need English or Norwegian text first.',
     };
   }
   return {

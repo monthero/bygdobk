@@ -6,6 +6,7 @@ import {
   getPublishedId,
   type CustomValidator,
   type ConditionalProperty,
+  type SlugSourceFn,
 } from 'sanity';
 import { z } from 'zod';
 
@@ -60,8 +61,23 @@ const time = (name: string, title: string, isRequired = true) =>
     },
   });
 
-const slug = (source: string) =>
-  defineField({ name: 'slug', title: 'URL name', type: 'slug', options: { source }, validation: required });
+const LocalizedName = z.object({ nb: z.string().optional(), en: z.string().optional() }).catch({});
+
+const nameSource =
+  (field: string): SlugSourceFn =>
+  (doc) => {
+    const { nb, en } = LocalizedName.parse(doc[field]);
+    return nb || en || '';
+  };
+
+const slug = (field: string) =>
+  defineField({
+    name: 'slug',
+    title: 'URL name',
+    type: 'slug',
+    options: { source: nameSource(field) },
+    validation: required,
+  });
 
 const hasAsset = (image: unknown) =>
   typeof image === 'object' && image !== null && 'asset' in image && Boolean(image.asset);
@@ -107,7 +123,7 @@ export const newsPost = defineType({
   icon: Newspaper,
   fields: [
     defineField({ name: 'title', title: 'Title', type: 'localeString', validation: required }),
-    slug('title.nb'),
+    slug('title'),
     defineField({ name: 'date', title: 'Date', type: 'date', validation: required }),
     defineField({
       name: 'kind',
@@ -151,13 +167,13 @@ export const newsPost = defineType({
             rule.custom((link: { page?: string; url?: string } | undefined) =>
               link && Boolean(link.page) === Boolean(link.url) ? 'Pick a page or add a link, not both' : true,
             ),
-          preview: { select: { title: 'label.nb', subtitle: 'page' } },
+          preview: { select: { title: 'label.en', subtitle: 'page' } },
         }),
       ],
     }),
   ],
   orderings: [{ title: 'Newest first', name: 'dateDesc', by: [{ field: 'date', direction: 'desc' }] }],
-  preview: { select: { title: 'title.nb', subtitle: 'date', media: 'banner' } },
+  preview: { select: { title: 'title.en', subtitle: 'date', media: 'banner' } },
 });
 
 const ISO_WEEKDAYS = Array.from({ length: 7 }, (_, i) => i + 1);
@@ -292,7 +308,7 @@ export const event = defineType({
       type: 'slug',
       group: EventTab.enum.about,
       description: 'The end of the page address. Click "Generate" to make it from the title.',
-      options: { source: 'title.nb' },
+      options: { source: nameSource('title') },
       hidden: isPlain,
       validation: (rule) =>
         rule.custom(requiredFor((doc) => doc.kind !== EventKind.enum.training && doc.kind !== EventKind.enum.break)),
@@ -519,7 +535,7 @@ export const event = defineType({
   preview: {
     select: {
       kind: 'kind',
-      title: 'title.nb',
+      title: 'title.en',
       group: 'group',
       groups: 'groups',
       start: 'startDate',
@@ -555,7 +571,7 @@ export const membershipPlan = defineType({
   icon: Coins,
   fields: [
     defineField({ name: 'name', title: 'Name', type: 'localeString', validation: required }),
-    slug('name.nb'),
+    slug('name'),
     defineField({
       name: 'kind',
       title: 'Type',
@@ -606,7 +622,7 @@ export const membershipPlan = defineType({
   ],
   orderings: [{ title: 'Order', name: 'order', by: [{ field: 'order', direction: 'asc' }] }],
   preview: {
-    select: { title: 'name.nb', kind: 'kind', membership: 'membership', training: 'training', perVisit: 'perVisit' },
+    select: { title: 'name.en', kind: 'kind', membership: 'membership', training: 'training', perVisit: 'perVisit' },
     prepare: ({ title, kind, membership, training, perVisit }: Record<string, string | number | undefined>) => ({
       title: String(title ?? ''),
       subtitle: [
@@ -631,7 +647,7 @@ export const discount = defineType({
     order,
   ],
   orderings: [{ title: 'Order', name: 'order', by: [{ field: 'order', direction: 'asc' }] }],
-  preview: { select: { title: 'title.nb', subtitle: 'body.nb' } },
+  preview: { select: { title: 'title.en', subtitle: 'body.en' } },
 });
 
 const SAME_EMAIL_QUERY = 'count(*[_type == "boardMember" && !(_id in $ids) && lower(email) == $email])';
@@ -673,7 +689,7 @@ export const boardMember = defineType({
     order,
   ],
   orderings: [{ title: 'Order', name: 'order', by: [{ field: 'order', direction: 'asc' }] }],
-  preview: { select: { title: 'name', subtitle: 'role.nb', media: 'photo' } },
+  preview: { select: { title: 'name', subtitle: 'role.en', media: 'photo' } },
 });
 
 const STATUS_TITLES: Record<GroupStatus, string> = {
@@ -721,7 +737,7 @@ export const trainingGroup = defineType({
     }),
   ],
   preview: {
-    select: { title: 'name.nb', status: 'status' },
+    select: { title: 'name.en', status: 'status' },
     prepare: ({ title, status }: Record<string, string | undefined>) => {
       const known = GroupStatus.safeParse(status);
       return { title, subtitle: known.success ? STATUS_TITLES[known.data] : undefined };
@@ -745,7 +761,7 @@ export const volunteerTeam = defineType({
       validation: required,
     }),
   ],
-  preview: { select: { title: 'name.nb', subtitle: 'what.nb' } },
+  preview: { select: { title: 'name.en', subtitle: 'what.en' } },
 });
 
 const SponsorTab = z.enum(['basics', 'strip', 'deal']);
@@ -842,7 +858,7 @@ export const sponsor = defineType({
                   validation: required,
                 }),
               ],
-              preview: { select: { title: 'value.nb', subtitle: 'label.nb' } },
+              preview: { select: { title: 'value.en', subtitle: 'label.en' } },
             }),
           ],
         }),

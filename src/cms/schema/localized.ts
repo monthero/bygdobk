@@ -3,6 +3,9 @@ import { defineArrayMember, defineField, defineType, type Rule } from 'sanity';
 import { CONTENT_FALLBACK, LOCALE_META, LOCALES_BY_ORDER, REQUIRED_LOCALES } from '~/i18n/locales';
 
 const TRANSLATIONS = 'translations';
+const FIELD_ORDER = LOCALES_BY_ORDER.toSorted(
+  (a, b) => Number(REQUIRED_LOCALES.has(b)) - Number(REQUIRED_LOCALES.has(a)),
+);
 
 const localized = (name: string, title: string, type: string, rows?: number) =>
   defineType({
@@ -10,7 +13,7 @@ const localized = (name: string, title: string, type: string, rows?: number) =>
     title,
     type: 'object',
     fieldsets: [{ name: TRANSLATIONS, title: 'Translations', options: { collapsible: true, collapsed: true } }],
-    fields: LOCALES_BY_ORDER.map((locale) =>
+    fields: FIELD_ORDER.map((locale) =>
       defineField({
         name: locale,
         title: LOCALE_META[locale].name,
