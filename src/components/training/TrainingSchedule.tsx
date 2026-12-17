@@ -230,7 +230,6 @@ const WeekSchedule = memo<Props>(({ season, group, height = 460 }) => {
       ...VIEW_HOURS,
       renderWeekLabel,
       renderEvent,
-      withWeekendDays: false,
       highlightToday: true,
       withWeekNumber: true,
       slotHeight: 64,
