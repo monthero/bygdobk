@@ -11,8 +11,8 @@ import { shiftTime, TeamBadge } from '~/components/events';
 import { ConfirmActions, FloppyDisk, UserPlus, Warning } from '~/components/ui';
 import { useIsMobile } from '~/hooks/useIsMobile';
 import type { Translate } from '~/i18n/current';
-import { findProfileByEmail } from '~/memberships/queries';
 import { notifyDone } from '~/pages/board/format';
+import { findProfileByEmail } from '~/supabase/profile';
 import { NAME_MAX, NOTE_MAX, volunteerName, type AdminShiftVolunteer } from '~/volunteers/model';
 import {
   useAddVolunteer,

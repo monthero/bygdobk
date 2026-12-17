@@ -17,9 +17,7 @@ import classes from './PageTitle.module.css';
 type Detail = (slug: string, content: SiteContent) => MessageDescriptor | string | undefined;
 
 const JOIN = msg`Join the club`;
-const MY_MEMBERSHIP = msg`My membership`;
 const PRIVACY = msg`Privacy`;
-const MEMBERSHIPS = msg({ message: 'Memberships', comment: 'Sticky title of the board page that lists memberships' });
 
 const VOLUNTEER_SHIFTS = msg({
   message: 'Volunteer shifts',
@@ -30,8 +28,6 @@ const DETAILS: Partial<Record<keyof FileRoutesById, Detail>> = {
   '/nyheter/$slug': (slug, { news }) => news.find((p) => p.slug === slug)?.title,
   '/arrangementer/$slug': (slug, { events }) => events.find((e) => e.slug === slug)?.title,
   '/medlemskap/bli-medlem': () => JOIN,
-  '/medlemskap/mine': () => MY_MEMBERSHIP,
-  '/styret/medlemmer': () => MEMBERSHIPS,
   '/styret/dugnad': () => VOLUNTEER_SHIFTS,
   '/personvern': () => PRIVACY,
 };

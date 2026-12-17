@@ -30,14 +30,13 @@ import {
 } from './avatar';
 
 const ADMIN_LABEL = msg({ message: 'Admin', comment: 'User role: can edit the site' });
-const MEMBER_LABEL = msg({ message: 'Member', comment: 'Badge: has a club membership this season' });
 
 const CAMERA_BADGE = <Camera width={14} height={14} />;
 const OVERLAY_LOADER = { size: 'sm' } as const;
 const OVERLAY_PROPS = { radius: 'xl' } as const;
-type Props = { user: User; isMember: boolean; onPickPhoto: (file: File) => void; onEditName: () => void };
+type Props = { user: User; onPickPhoto: (file: File) => void; onEditName: () => void };
 
-export const ProfileCard: FC<Props> = ({ user, isMember, onPickPhoto, onEditName }) => {
+export const ProfileCard: FC<Props> = ({ user, onPickPhoto, onEditName }) => {
   const { i18n, t } = useLingui();
   const resetRef = useRef<() => void>(null);
   const [fileError, setFileError] = useState<MessageDescriptor>();
@@ -110,18 +109,11 @@ export const ProfileCard: FC<Props> = ({ user, isMember, onPickPhoto, onEditName
                   {user.email}
                 </Text>
               </Stack>
-              {(isMember || user.isAdmin) && (
+              {user.isAdmin && (
                 <Group gap={4}>
-                  {isMember && (
-                    <Badge color="teal" variant="light">
-                      {i18n._(MEMBER_LABEL)}
-                    </Badge>
-                  )}
-                  {user.isAdmin && (
-                    <Badge color="grape" variant="light">
-                      {i18n._(ADMIN_LABEL)}
-                    </Badge>
-                  )}
+                  <Badge color="grape" variant="light">
+                    {i18n._(ADMIN_LABEL)}
+                  </Badge>
                 </Group>
               )}
             </Stack>

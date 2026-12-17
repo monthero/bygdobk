@@ -3,8 +3,18 @@ import { Container } from '@mantine/core';
 import { Link, useRouterState, type LinkProps, type RouterState } from '@tanstack/react-router';
 import { useEffect, useRef, type FC, type ReactNode, type RefObject } from 'react';
 
-import { RequestCountBadge } from '~/components/auth/RequestCountBadge';
-import { ChartLineUp, FolderSimpleLock, HandHeart, IdentificationCard, ShieldCheck } from '~/components/ui';
+import { useMemberSystem } from '~/cms/siteData';
+import {
+  ArrowUpRight,
+  ChartLineUp,
+  FolderSimpleLock,
+  HandHeart,
+  IdentificationCard,
+  MapPin,
+  ShieldCheck,
+} from '~/components/ui';
+
+import { HallCountBadge } from './halls/HallCountBadge';
 
 import classes from './BoardNav.module.css';
 
@@ -32,6 +42,7 @@ export const BoardNav: FC = () => {
   const { t } = useLingui();
   const pathname = useRouterState({ select: selectPathname });
   const innerRef = useRef<HTMLDivElement>(null);
+  const { adminUrl } = useMemberSystem();
 
   return (
     <nav aria-label={t`Board pages`} className={classes.bar}>
@@ -40,12 +51,12 @@ export const BoardNav: FC = () => {
           <FolderSimpleLock aria-hidden />
           <Trans>Board pages</Trans>
         </span>
-        <NavLink to="/styret/medlemmer" icon={<IdentificationCard aria-hidden />}>
-          <Trans>Memberships</Trans>
-          <RequestCountBadge />
-        </NavLink>
         <NavLink to="/styret/dugnad" icon={<HandHeart aria-hidden />}>
           <Trans comment="Board screen for volunteer shifts">Volunteers</Trans>
+        </NavLink>
+        <NavLink to="/styret/haller" icon={<MapPin aria-hidden />}>
+          <Trans comment="Board screen with the sports halls players can pick in ShuttleKaos">ShuttleKaos halls</Trans>
+          <HallCountBadge />
         </NavLink>
         <NavLink to="/styret/tilgang" icon={<ShieldCheck aria-hidden />}>
           <Trans>Board access</Trans>
@@ -53,6 +64,13 @@ export const BoardNav: FC = () => {
         <NavLink to="/styret/besokende" icon={<ChartLineUp aria-hidden />}>
           <Trans comment="Board screen with website visitor numbers">Visitors</Trans>
         </NavLink>
+        {adminUrl && (
+          <a href={adminUrl} target="_blank" rel="noopener" className={classes.link}>
+            <IdentificationCard aria-hidden />
+            <Trans>Member admin</Trans>
+            <ArrowUpRight aria-hidden />
+          </a>
+        )}
       </Container>
       <CenterActiveLink key={pathname} barRef={innerRef} />
     </nav>

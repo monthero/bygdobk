@@ -8,8 +8,8 @@ import { z } from 'zod';
 import { accessErrorMessage, useGrantAdmin } from '~/access/queries';
 import { UserPlus } from '~/components/ui';
 import type { Translate } from '~/i18n/current';
-import type { BoardProfile } from '~/memberships/model';
 import { notifyDone } from '~/pages/board/format';
+import type { BoardProfile } from '~/supabase/profile';
 
 import classes from './AccessPage.module.css';
 

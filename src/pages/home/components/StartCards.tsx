@@ -4,8 +4,8 @@ import { Link } from '@tanstack/react-router';
 import { Fragment, memo, useMemo, type FC, type ReactNode } from 'react';
 
 import { useSiteContent } from '~/cms/content';
-import { useGroups, useSitePhoto } from '~/cms/siteData';
-import { ArrowRight, CalendarBlank, Coins, Racket, Shuttle, UsersThree } from '~/components/ui';
+import { useGroups, useMemberSystem, useSitePhoto } from '~/cms/siteData';
+import { ArrowRight, ArrowUpRight, CalendarBlank, Coins, Racket, Shuttle, UsersThree } from '~/components/ui';
 import { PhotoSlot } from '~/data/photos';
 import { listFormat } from '~/i18n/current';
 import { Joiner, kr, useOffers } from '~/pages/join/offers';
@@ -75,6 +75,7 @@ const StartCard = memo<CardProps>(({ slot, title, facts, action }) => {
 export const StartCards: FC = () => {
   const { events, payment } = useSiteContent();
   const groups = useGroups();
+  const { accountUrl } = useMemberSystem();
   const { dropin, trial, trySearch } = useOffers();
   const next = useMemo(() => nextTrainingDay(events), [events]);
 
@@ -188,9 +189,19 @@ export const StartCards: FC = () => {
               ]),
         ]}
         action={
-          <Button component={Link} to="/medlemskap/mine" fullWidth variant="light" rightSection={<ArrowRight />}>
-            <Trans>My membership</Trans>
-          </Button>
+          accountUrl && (
+            <Button
+              component="a"
+              href={accountUrl}
+              target="_blank"
+              rel="noopener"
+              fullWidth
+              variant="light"
+              rightSection={<ArrowUpRight />}
+            >
+              <Trans>My membership</Trans>
+            </Button>
+          )
         }
       />
     </SimpleGrid>

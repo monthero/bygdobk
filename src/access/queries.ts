@@ -5,8 +5,8 @@ import { z } from 'zod';
 
 import { queryClient } from '~/cms/queryClient';
 import { useIsAdmin, useSessionUserId } from '~/components/auth/hooks';
-import { BoardProfile } from '~/memberships/model';
 import { getSupabase } from '~/supabase/client';
+import { BoardProfile } from '~/supabase/profile';
 
 const ADMINS_KEY = 'board-admins';
 

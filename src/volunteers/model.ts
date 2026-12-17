@@ -1,6 +1,5 @@
 import { z } from 'zod';
 
-import { AuthorRef } from '~/memberships/model';
 import { personName, ProfileRef } from '~/supabase/profile';
 
 export const ShiftVolunteer = z.object({
@@ -17,7 +16,7 @@ export type ShiftVolunteer = z.infer<typeof ShiftVolunteer>;
 export const AdminShiftVolunteer = ShiftVolunteer.extend({
   profile: ProfileRef,
   createdBy: z.uuid().nullable(),
-  creator: AuthorRef,
+  creator: ProfileRef,
 });
 export type AdminShiftVolunteer = z.infer<typeof AdminShiftVolunteer>;
 

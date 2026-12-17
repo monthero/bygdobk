@@ -12,10 +12,10 @@ import { PageIntro } from '~/components/styles';
 import { Trash } from '~/components/ui';
 import { PhotoSlot } from '~/data/photos';
 import { usePageTitle } from '~/hooks/usePageTitle';
-import type { BoardProfile } from '~/memberships/model';
 import { Author } from '~/pages/board/Author';
 import { formatWhen } from '~/pages/board/format';
 import { LoadError } from '~/pages/board/LoadError';
+import type { BoardProfile } from '~/supabase/profile';
 
 import { AddAdminForm } from './AddAdminForm';
 import { RemoveAdminModal } from './RemoveAdminModal';

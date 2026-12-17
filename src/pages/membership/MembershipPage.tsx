@@ -20,9 +20,9 @@ import { Link } from '@tanstack/react-router';
 import type { FC, ReactNode } from 'react';
 
 import { useSiteContent, type Plan } from '~/cms/content';
-import { hasDeal, useGroups, useSitePhoto } from '~/cms/siteData';
+import { hasDeal, useGroups, useMemberSystem, useSitePhoto } from '~/cms/siteData';
 import { PageIntro } from '~/components/styles';
-import { ArrowRight, CalendarBlank, UserPlus } from '~/components/ui';
+import { ArrowRight, ArrowUpRight, CalendarBlank, UserPlus } from '~/components/ui';
 import { DEAL_HASH, GROUP_SLUGS, GroupStatus, Group as TrainingGroup, PriceKind } from '~/data/club';
 import { contactLink, ContactTopic } from '~/data/contact';
 import { PhotoSlot } from '~/data/photos';
@@ -98,6 +98,7 @@ export const MembershipPage: FC = () => {
   const photo = useSitePhoto(PhotoSlot.enum.membership);
   const { plans, discounts, sponsors, payment } = useSiteContent();
   const groups = useGroups();
+  const { accountUrl } = useMemberSystem();
   const deals = sponsors.filter(hasDeal);
   const onlyDealName = deals.length === 1 ? deals.at(0)?.name : undefined;
   const { current } = useSeasons();
@@ -189,9 +190,19 @@ export const MembershipPage: FC = () => {
           <Button component={Link} to="/medlemskap/bli-medlem" size="md" leftSection={<UserPlus />}>
             <Trans>Join the club</Trans>
           </Button>
-          <Button component={Link} to="/medlemskap/mine" size="md" variant="default">
-            <Trans>My membership</Trans>
-          </Button>
+          {accountUrl && (
+            <Button
+              component="a"
+              href={accountUrl}
+              target="_blank"
+              rel="noopener"
+              size="md"
+              variant="default"
+              rightSection={<ArrowUpRight />}
+            >
+              <Trans>My membership</Trans>
+            </Button>
+          )}
         </Group>
         {onlyDealName && (
           <Text mt="md">

@@ -150,6 +150,37 @@ export const clubDetails = defineType({
         'The code people type in the Spond app (Groups, then Enter code) to ask to join the club group. Shown on the training page.',
       validation: (rule) => rule.regex(/^[A-Za-z0-9]{4,8}$/, { name: 'group code' }),
     }),
+    defineField({
+      name: 'memberSystem',
+      title: 'Member system',
+      description:
+        'Where people join, pay and see their membership, for example IdrettenOnline or KlubbAdmin. The site links to these pages.',
+      type: 'object',
+      options: { collapsible: false },
+      fields: [
+        defineField({
+          name: 'signupUrl',
+          title: 'Sign-up link',
+          type: 'url',
+          description: 'Where new members sign up. The "Join the club" page sends people here.',
+          validation: (rule) => rule.uri({ scheme: ['https'] }),
+        }),
+        defineField({
+          name: 'accountUrl',
+          title: 'My membership link',
+          type: 'url',
+          description: 'Where members see and pay their membership.',
+          validation: (rule) => rule.uri({ scheme: ['https'] }),
+        }),
+        defineField({
+          name: 'adminUrl',
+          title: 'Member admin link',
+          type: 'url',
+          description: 'Where the board manages members. Only admins see this link on the site.',
+          validation: (rule) => rule.uri({ scheme: ['https'] }),
+        }),
+      ],
+    }),
   ],
   preview: { prepare: () => ({ title: 'Club details' }) },
 });

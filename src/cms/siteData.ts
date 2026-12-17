@@ -66,6 +66,8 @@ export const useTeams = () => {
 
 export const useClub = () => useSiteContent().club;
 
+export const useMemberSystem = () => useSiteContent().club.memberSystem;
+
 export const useIsOnBoard = () => {
   const { board } = useSiteContent();
   const emails = useMemo(() => new Set(board.map((member) => normalizeEmail(member.email))), [board]);

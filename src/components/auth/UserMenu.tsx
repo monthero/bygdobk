@@ -1,11 +1,9 @@
-import { plural } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import {
   ActionIcon,
   Alert,
   Avatar,
   Button,
-  Checkbox,
   Divider,
   Group,
   Indicator,
@@ -15,14 +13,17 @@ import {
   VisuallyHidden,
   type FloatingPosition,
 } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
 import { useMutation } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { lazy, Suspense, useState, type FC } from 'react';
 
+import { useMemberSystem } from '~/cms/siteData';
 import {
   ArrowCounterClockwise,
   ArrowUpRight,
   FolderSimpleLock,
+  IdentificationCard,
   PencilSimple,
   ResponsivePanel,
   SignIn,
@@ -31,29 +32,26 @@ import {
   UserPlus,
   Warning,
 } from '~/components/ui';
-import { isCurrent, isOwn, type Membership } from '~/memberships/model';
-import { useMyMemberships, useOpenRequestCount } from '~/memberships/queries';
-import { MembersTab } from '~/pages/board/format';
-import { shuttleKaosErrorMessage, useFindable, useSetFindable } from '~/shuttlekaos/queries';
+import { useUnreadCount } from '~/notifications/queries';
+import { useFriends } from '~/shuttlekaos/social';
 import { useUi } from '~/stores/ui';
 import { getSupabase } from '~/supabase/client';
 
 import { AVATAR_IMAGE_PROPS, loadAvatarCropper } from './avatar';
 import { authErrorMessage } from './errors';
 import { useAuthReady, useIsAdmin, useProfile, useSessionEmail, useSessionUserId } from './hooks';
-import { MyMemberships } from './MyMemberships';
 import { loadNameModal } from './name';
 import { ProfileCard } from './ProfileCard';
-import { RequestCountBadge } from './RequestCountBadge';
+import { loadFriendsModal, selectIncomingCount } from './shuttlekaos/friends';
+import { ShuttleKaosSection } from './shuttlekaos/ShuttleKaosSection';
 
 import classes from './UserMenu.module.css';
 
 const AvatarCropper = lazy(loadAvatarCropper);
 const NameModal = lazy(loadNameModal);
+const FriendsModal = lazy(loadFriendsModal);
 
 const EDITOR_PARAMS = { _splat: '' };
-const REQUESTS_SEARCH = { fane: MembersTab.enum.foresporsler };
-const EMPTY_MEMBERSHIPS: Membership[] = [];
 const PANEL_WIDTH = 340;
 
 const signOut = async () => {
@@ -85,43 +83,20 @@ const LoggedOut: FC<{ close: () => void }> = ({ close }) => {
   );
 };
 
-const FindableCheckbox: FC = () => {
-  const { i18n } = useLingui();
-  const findable = useFindable();
-  const change = useSetFindable();
-  const checked = change.isPending ? change.variables : (findable.data ?? true);
-  return (
-    <Stack gap={4}>
-      <Checkbox
-        label={<Trans>Others can add me to ShuttleKaos</Trans>}
-        description={<Trans>Organizers can find you by name when they set up a session.</Trans>}
-        labelPosition="left"
-        classNames={{ body: classes.findableBody, labelWrapper: classes.findableLabel }}
-        checked={checked}
-        disabled={findable.isPending}
-        onChange={(e) => change.mutate(e.currentTarget.checked)}
-      />
-      {change.isError && (
-        <Text size="sm" c="red">
-          {i18n._(shuttleKaosErrorMessage(change.error))}
-        </Text>
-      )}
-    </Stack>
-  );
+type LoggedInProps = {
+  close: () => void;
+  onPickPhoto: (file: File) => void;
+  onEditName: () => void;
+  onOpenFriends: () => void;
 };
 
-type LoggedInProps = { close: () => void; onPickPhoto: (file: File) => void; onEditName: () => void };
-
-const LoggedIn: FC<LoggedInProps> = ({ close, onPickPhoto, onEditName }) => {
+const LoggedIn: FC<LoggedInProps> = ({ close, onPickPhoto, onEditName, onOpenFriends }) => {
   const { i18n } = useLingui();
   const email = useSessionEmail();
   const profile = useProfile();
   const isAdmin = useIsAdmin();
-  const userId = useSessionUserId();
-  const { data: memberships = EMPTY_MEMBERSHIPS } = useMyMemberships();
-  const isMember = memberships.some((m) => isOwn(m, userId) && isCurrent(m));
   const logout = useMutation({ mutationFn: signOut, onSuccess: close });
-  const requestCount = useOpenRequestCount().data ?? 0;
+  const { accountUrl, adminUrl } = useMemberSystem();
   const user = profile.data;
 
   return (
@@ -129,7 +104,6 @@ const LoggedIn: FC<LoggedInProps> = ({ close, onPickPhoto, onEditName }) => {
       {user && (
         <ProfileCard
           user={user}
-          isMember={isMember}
           onPickPhoto={(file) => {
             close();
             onPickPhoto(file);
@@ -140,8 +114,32 @@ const LoggedIn: FC<LoggedInProps> = ({ close, onPickPhoto, onEditName }) => {
           }}
         />
       )}
-      <MyMemberships memberships={memberships} />
-      {user && <FindableCheckbox />}
+      {accountUrl && (
+        <Button
+          component="a"
+          href={accountUrl}
+          target="_blank"
+          rel="noopener"
+          variant="default"
+          leftSection={<IdentificationCard />}
+          rightSection={<ArrowUpRight />}
+          onClick={close}
+        >
+          <Trans>My membership</Trans>
+        </Button>
+      )}
+      {user && (
+        <>
+          <Divider />
+          <ShuttleKaosSection
+            close={close}
+            onOpenFriends={() => {
+              close();
+              onOpenFriends();
+            }}
+          />
+        </>
+      )}
       {profile.isPending && (
         <Group gap="sm" wrap="nowrap" aria-busy>
           <Skeleton circle height={56} />
@@ -183,14 +181,30 @@ const LoggedIn: FC<LoggedInProps> = ({ close, onPickPhoto, onEditName }) => {
           <Text size="xs" c="dimmed">
             <Trans>The editor has its own login.</Trans>
           </Text>
+          {adminUrl && (
+            <>
+              <Button
+                component="a"
+                href={adminUrl}
+                target="_blank"
+                rel="noopener"
+                variant="light"
+                leftSection={<IdentificationCard />}
+                rightSection={<ArrowUpRight />}
+                onClick={close}
+              >
+                <Trans>Member admin</Trans>
+              </Button>
+              <Text size="xs" c="dimmed">
+                <Trans>Memberships and payments live in the club's member system. It has its own login.</Trans>
+              </Text>
+            </>
+          )}
           <Button
             variant="default"
             leftSection={<FolderSimpleLock />}
-            rightSection={<RequestCountBadge />}
             onClick={close}
-            renderRoot={(props) => (
-              <Link {...props} to="/styret/medlemmer" search={requestCount > 0 ? REQUESTS_SEARCH : undefined} />
-            )}
+            renderRoot={(props) => <Link {...props} to="/styret" />}
           >
             <Trans>Board pages</Trans>
           </Button>
@@ -221,13 +235,16 @@ export const AccountButton: FC<{ position?: FloatingPosition }> = ({ position })
   const userId = useSessionUserId();
   const email = useSessionEmail();
   const profile = useProfile();
-  const requestCount = useOpenRequestCount().data ?? 0;
+  const unread = useUnreadCount();
+  const friendRequests = useFriends({ select: selectIncomingCount }).data ?? 0;
+  const hasNews = unread > 0 || friendRequests > 0;
   const name = profile.data?.name;
-  const account = name ? t`Account menu for ${name}` : t`Account`;
-  const requests = t`${plural(requestCount, { one: '# open membership request', other: '# open membership requests' })}`;
-  const label = requestCount > 0 ? `${account}, ${requests}` : account;
+  const labelParts = [name ? t`Account menu for ${name}` : t`Account`];
+  if (hasNews) labelParts.push(t`something new in ShuttleKaos`);
+  const label = labelParts.join(', ');
   const [photo, setPhoto] = useState<File | null>(null);
   const [editingName, setEditingName] = useState(false);
+  const [friendsOpened, friendsModal] = useDisclosure(false);
 
   return (
     <>
@@ -247,15 +264,7 @@ export const AccountButton: FC<{ position?: FloatingPosition }> = ({ position })
               {...props}
             >
               <VisuallyHidden>{label}</VisuallyHidden>
-              <Indicator
-                label={requestCount}
-                disabled={requestCount === 0}
-                size={18}
-                offset={2}
-                color="blue"
-                withBorder
-                aria-hidden
-              >
+              <Indicator disabled={!hasNews} size={12} offset={2} color="blue" withBorder aria-hidden>
                 <Avatar
                   src={profile.data?.avatarUrl}
                   name={name ?? email}
@@ -274,7 +283,12 @@ export const AccountButton: FC<{ position?: FloatingPosition }> = ({ position })
       >
         {({ close }) =>
           userId ? (
-            <LoggedIn close={close} onPickPhoto={setPhoto} onEditName={() => setEditingName(true)} />
+            <LoggedIn
+              close={close}
+              onPickPhoto={setPhoto}
+              onEditName={() => setEditingName(true)}
+              onOpenFriends={friendsModal.open}
+            />
           ) : (
             <LoggedOut close={close} />
           )
@@ -288,6 +302,11 @@ export const AccountButton: FC<{ position?: FloatingPosition }> = ({ position })
       {editingName && profile.data && (
         <Suspense fallback={null}>
           <NameModal user={profile.data} onClose={() => setEditingName(false)} />
+        </Suspense>
+      )}
+      {friendsOpened && userId && (
+        <Suspense fallback={null}>
+          <FriendsModal onClose={friendsModal.close} />
         </Suspense>
       )}
     </>

@@ -3,7 +3,7 @@ import { Anchor, Container, Stack, Text } from '@mantine/core';
 import { Link } from '@tanstack/react-router';
 import { memo, useLayoutEffect, useRef, type FC } from 'react';
 
-import { useClub } from '~/cms/siteData';
+import { useClub, useMemberSystem } from '~/cms/siteData';
 import { AddressLink, SocialLinks, ClubLogo } from '~/components/ui';
 import { CLUB } from '~/data/club';
 import { FooterMark, useSettings } from '~/stores/settings';
@@ -82,6 +82,7 @@ export const SiteFooter = memo(() => {
   const { i18n, t } = useLingui();
   const footerMark = useSettings((s) => s.footerMark);
   const club = useClub();
+  const { accountUrl } = useMemberSystem();
   const { email } = club;
 
   return (
@@ -130,9 +131,11 @@ export const SiteFooter = memo(() => {
         </nav>
 
         <Stack gap={6} className={classes.links}>
-          <Anchor component={Link} to="/medlemskap/mine" size="sm" c="inherit">
-            <Trans>My membership</Trans>
-          </Anchor>
+          {accountUrl && (
+            <Anchor href={accountUrl} target="_blank" rel="noopener" size="sm" c="inherit">
+              <Trans>My membership</Trans>
+            </Anchor>
+          )}
           <Anchor component={Link} to="/klubben" hash="varsling" size="sm" c="inherit">
             <Trans>Report a concern</Trans>
           </Anchor>

@@ -20,7 +20,6 @@ import { Route as ArrangementerSlugRouteImport } from './routes/arrangementer.$s
 import { Route as KlubbenIndexRouteImport } from './routes/klubben.index'
 import { Route as MedlemskapIndexRouteImport } from './routes/medlemskap.index'
 import { Route as MedlemskapBliMedlemRouteImport } from './routes/medlemskap.bli-medlem'
-import { Route as MedlemskapMineRouteImport } from './routes/medlemskap.mine'
 import { Route as NyheterIndexRouteImport } from './routes/nyheter.index'
 import { Route as NyheterSlugRouteImport } from './routes/nyheter.$slug'
 import { Route as ShuttlekaosCodeRouteImport } from './routes/shuttlekaos.$code'
@@ -30,14 +29,16 @@ import { Route as Studie404RouteImport } from './routes/studie_.404'
 import { Route as StyretIndexRouteImport } from './routes/styret.index'
 import { Route as StyretBesokendeRouteImport } from './routes/styret.besokende'
 import { Route as StyretDugnadRouteImport } from './routes/styret.dugnad'
-import { Route as StyretMedlemmerRouteImport } from './routes/styret.medlemmer'
+import { Route as StyretHallerRouteImport } from './routes/styret.haller'
 import { Route as StyretTilgangRouteImport } from './routes/styret.tilgang'
 import { Route as TreningIndexRouteImport } from './routes/trening.index'
 import { Route as TreningSesongRouteImport } from './routes/trening.$sesong'
 import { Route as ShuttlekaosCodeSkjermRouteImport } from './routes/shuttlekaos.$code_.skjerm'
 import { Route as ShuttlekaosHomeIndexRouteImport } from './routes/shuttlekaos._home.index'
 import { Route as ShuttlekaosHomeLobbyRouteImport } from './routes/shuttlekaos._home.lobby'
+import { Route as ShuttlekaosHomeRangeringRouteImport } from './routes/shuttlekaos._home.rangering'
 import { Route as ShuttlekaosHomeStatistikkRouteImport } from './routes/shuttlekaos._home.statistikk'
+import { Route as ShuttlekaosSpillerProfileIdRouteImport } from './routes/shuttlekaos.spiller.$profileId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -94,11 +95,6 @@ const MedlemskapBliMedlemRoute = MedlemskapBliMedlemRouteImport.update({
   path: '/medlemskap/bli-medlem',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MedlemskapMineRoute = MedlemskapMineRouteImport.update({
-  id: '/medlemskap/mine',
-  path: '/medlemskap/mine',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const NyheterIndexRoute = NyheterIndexRouteImport.update({
   id: '/nyheter/',
   path: '/nyheter/',
@@ -143,9 +139,9 @@ const StyretDugnadRoute = StyretDugnadRouteImport.update({
   path: '/dugnad',
   getParentRoute: () => StyretRoute,
 } as any)
-const StyretMedlemmerRoute = StyretMedlemmerRouteImport.update({
-  id: '/medlemmer',
-  path: '/medlemmer',
+const StyretHallerRoute = StyretHallerRouteImport.update({
+  id: '/haller',
+  path: '/haller',
   getParentRoute: () => StyretRoute,
 } as any)
 const StyretTilgangRoute = StyretTilgangRouteImport.update({
@@ -178,11 +174,23 @@ const ShuttlekaosHomeLobbyRoute = ShuttlekaosHomeLobbyRouteImport.update({
   path: '/lobby',
   getParentRoute: () => ShuttlekaosHomeRoute,
 } as any)
+const ShuttlekaosHomeRangeringRoute =
+  ShuttlekaosHomeRangeringRouteImport.update({
+    id: '/rangering',
+    path: '/rangering',
+    getParentRoute: () => ShuttlekaosHomeRoute,
+  } as any)
 const ShuttlekaosHomeStatistikkRoute =
   ShuttlekaosHomeStatistikkRouteImport.update({
     id: '/statistikk',
     path: '/statistikk',
     getParentRoute: () => ShuttlekaosHomeRoute,
+  } as any)
+const ShuttlekaosSpillerProfileIdRoute =
+  ShuttlekaosSpillerProfileIdRouteImport.update({
+    id: '/spiller/$profileId',
+    path: '/spiller/$profileId',
+    getParentRoute: () => ShuttlekaosRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -194,14 +202,13 @@ export interface FileRoutesByFullPath {
   '/admin/$': typeof AdminSplatRoute
   '/arrangementer/$slug': typeof ArrangementerSlugRoute
   '/medlemskap/bli-medlem': typeof MedlemskapBliMedlemRoute
-  '/medlemskap/mine': typeof MedlemskapMineRoute
   '/nyheter/$slug': typeof NyheterSlugRoute
   '/shuttlekaos/$code': typeof ShuttlekaosCodeRoute
   '/shuttlekaos/ny': typeof ShuttlekaosNyRoute
   '/studie/404': typeof Studie404Route
   '/styret/besokende': typeof StyretBesokendeRoute
   '/styret/dugnad': typeof StyretDugnadRoute
-  '/styret/medlemmer': typeof StyretMedlemmerRoute
+  '/styret/haller': typeof StyretHallerRoute
   '/styret/tilgang': typeof StyretTilgangRoute
   '/trening/$sesong': typeof TreningSesongRoute
   '/arrangementer/': typeof ArrangementerIndexRoute
@@ -212,7 +219,9 @@ export interface FileRoutesByFullPath {
   '/trening/': typeof TreningIndexRoute
   '/shuttlekaos/$code/skjerm': typeof ShuttlekaosCodeSkjermRoute
   '/shuttlekaos/lobby': typeof ShuttlekaosHomeLobbyRoute
+  '/shuttlekaos/rangering': typeof ShuttlekaosHomeRangeringRoute
   '/shuttlekaos/statistikk': typeof ShuttlekaosHomeStatistikkRoute
+  '/shuttlekaos/spiller/$profileId': typeof ShuttlekaosSpillerProfileIdRoute
   '/shuttlekaos/': typeof ShuttlekaosHomeIndexRoute
 }
 export interface FileRoutesByTo {
@@ -223,14 +232,13 @@ export interface FileRoutesByTo {
   '/admin/$': typeof AdminSplatRoute
   '/arrangementer/$slug': typeof ArrangementerSlugRoute
   '/medlemskap/bli-medlem': typeof MedlemskapBliMedlemRoute
-  '/medlemskap/mine': typeof MedlemskapMineRoute
   '/nyheter/$slug': typeof NyheterSlugRoute
   '/shuttlekaos/$code': typeof ShuttlekaosCodeRoute
   '/shuttlekaos/ny': typeof ShuttlekaosNyRoute
   '/studie/404': typeof Studie404Route
   '/styret/besokende': typeof StyretBesokendeRoute
   '/styret/dugnad': typeof StyretDugnadRoute
-  '/styret/medlemmer': typeof StyretMedlemmerRoute
+  '/styret/haller': typeof StyretHallerRoute
   '/styret/tilgang': typeof StyretTilgangRoute
   '/trening/$sesong': typeof TreningSesongRoute
   '/arrangementer': typeof ArrangementerIndexRoute
@@ -241,7 +249,9 @@ export interface FileRoutesByTo {
   '/trening': typeof TreningIndexRoute
   '/shuttlekaos/$code/skjerm': typeof ShuttlekaosCodeSkjermRoute
   '/shuttlekaos/lobby': typeof ShuttlekaosHomeLobbyRoute
+  '/shuttlekaos/rangering': typeof ShuttlekaosHomeRangeringRoute
   '/shuttlekaos/statistikk': typeof ShuttlekaosHomeStatistikkRoute
+  '/shuttlekaos/spiller/$profileId': typeof ShuttlekaosSpillerProfileIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -253,7 +263,6 @@ export interface FileRoutesById {
   '/admin/$': typeof AdminSplatRoute
   '/arrangementer/$slug': typeof ArrangementerSlugRoute
   '/medlemskap/bli-medlem': typeof MedlemskapBliMedlemRoute
-  '/medlemskap/mine': typeof MedlemskapMineRoute
   '/nyheter/$slug': typeof NyheterSlugRoute
   '/shuttlekaos/$code': typeof ShuttlekaosCodeRoute
   '/shuttlekaos/_home': typeof ShuttlekaosHomeRouteWithChildren
@@ -261,7 +270,7 @@ export interface FileRoutesById {
   '/studie_/404': typeof Studie404Route
   '/styret/besokende': typeof StyretBesokendeRoute
   '/styret/dugnad': typeof StyretDugnadRoute
-  '/styret/medlemmer': typeof StyretMedlemmerRoute
+  '/styret/haller': typeof StyretHallerRoute
   '/styret/tilgang': typeof StyretTilgangRoute
   '/trening/$sesong': typeof TreningSesongRoute
   '/arrangementer/': typeof ArrangementerIndexRoute
@@ -272,7 +281,9 @@ export interface FileRoutesById {
   '/trening/': typeof TreningIndexRoute
   '/shuttlekaos/$code_/skjerm': typeof ShuttlekaosCodeSkjermRoute
   '/shuttlekaos/_home/lobby': typeof ShuttlekaosHomeLobbyRoute
+  '/shuttlekaos/_home/rangering': typeof ShuttlekaosHomeRangeringRoute
   '/shuttlekaos/_home/statistikk': typeof ShuttlekaosHomeStatistikkRoute
+  '/shuttlekaos/spiller/$profileId': typeof ShuttlekaosSpillerProfileIdRoute
   '/shuttlekaos/_home/': typeof ShuttlekaosHomeIndexRoute
 }
 export interface FileRouteTypes {
@@ -286,14 +297,13 @@ export interface FileRouteTypes {
     | '/admin/$'
     | '/arrangementer/$slug'
     | '/medlemskap/bli-medlem'
-    | '/medlemskap/mine'
     | '/nyheter/$slug'
     | '/shuttlekaos/$code'
     | '/shuttlekaos/ny'
     | '/studie/404'
     | '/styret/besokende'
     | '/styret/dugnad'
-    | '/styret/medlemmer'
+    | '/styret/haller'
     | '/styret/tilgang'
     | '/trening/$sesong'
     | '/arrangementer/'
@@ -304,7 +314,9 @@ export interface FileRouteTypes {
     | '/trening/'
     | '/shuttlekaos/$code/skjerm'
     | '/shuttlekaos/lobby'
+    | '/shuttlekaos/rangering'
     | '/shuttlekaos/statistikk'
+    | '/shuttlekaos/spiller/$profileId'
     | '/shuttlekaos/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -315,14 +327,13 @@ export interface FileRouteTypes {
     | '/admin/$'
     | '/arrangementer/$slug'
     | '/medlemskap/bli-medlem'
-    | '/medlemskap/mine'
     | '/nyheter/$slug'
     | '/shuttlekaos/$code'
     | '/shuttlekaos/ny'
     | '/studie/404'
     | '/styret/besokende'
     | '/styret/dugnad'
-    | '/styret/medlemmer'
+    | '/styret/haller'
     | '/styret/tilgang'
     | '/trening/$sesong'
     | '/arrangementer'
@@ -333,7 +344,9 @@ export interface FileRouteTypes {
     | '/trening'
     | '/shuttlekaos/$code/skjerm'
     | '/shuttlekaos/lobby'
+    | '/shuttlekaos/rangering'
     | '/shuttlekaos/statistikk'
+    | '/shuttlekaos/spiller/$profileId'
   id:
     | '__root__'
     | '/'
@@ -344,7 +357,6 @@ export interface FileRouteTypes {
     | '/admin/$'
     | '/arrangementer/$slug'
     | '/medlemskap/bli-medlem'
-    | '/medlemskap/mine'
     | '/nyheter/$slug'
     | '/shuttlekaos/$code'
     | '/shuttlekaos/_home'
@@ -352,7 +364,7 @@ export interface FileRouteTypes {
     | '/studie_/404'
     | '/styret/besokende'
     | '/styret/dugnad'
-    | '/styret/medlemmer'
+    | '/styret/haller'
     | '/styret/tilgang'
     | '/trening/$sesong'
     | '/arrangementer/'
@@ -363,7 +375,9 @@ export interface FileRouteTypes {
     | '/trening/'
     | '/shuttlekaos/$code_/skjerm'
     | '/shuttlekaos/_home/lobby'
+    | '/shuttlekaos/_home/rangering'
     | '/shuttlekaos/_home/statistikk'
+    | '/shuttlekaos/spiller/$profileId'
     | '/shuttlekaos/_home/'
   fileRoutesById: FileRoutesById
 }
@@ -376,7 +390,6 @@ export interface RootRouteChildren {
   AdminSplatRoute: typeof AdminSplatRoute
   ArrangementerSlugRoute: typeof ArrangementerSlugRoute
   MedlemskapBliMedlemRoute: typeof MedlemskapBliMedlemRoute
-  MedlemskapMineRoute: typeof MedlemskapMineRoute
   NyheterSlugRoute: typeof NyheterSlugRoute
   Studie404Route: typeof Studie404Route
   TreningSesongRoute: typeof TreningSesongRoute
@@ -466,13 +479,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MedlemskapBliMedlemRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/medlemskap/mine': {
-      id: '/medlemskap/mine'
-      path: '/medlemskap/mine'
-      fullPath: '/medlemskap/mine'
-      preLoaderRoute: typeof MedlemskapMineRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/nyheter/': {
       id: '/nyheter/'
       path: '/nyheter'
@@ -536,11 +542,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StyretDugnadRouteImport
       parentRoute: typeof StyretRoute
     }
-    '/styret/medlemmer': {
-      id: '/styret/medlemmer'
-      path: '/medlemmer'
-      fullPath: '/styret/medlemmer'
-      preLoaderRoute: typeof StyretMedlemmerRouteImport
+    '/styret/haller': {
+      id: '/styret/haller'
+      path: '/haller'
+      fullPath: '/styret/haller'
+      preLoaderRoute: typeof StyretHallerRouteImport
       parentRoute: typeof StyretRoute
     }
     '/styret/tilgang': {
@@ -585,6 +591,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShuttlekaosHomeLobbyRouteImport
       parentRoute: typeof ShuttlekaosHomeRoute
     }
+    '/shuttlekaos/_home/rangering': {
+      id: '/shuttlekaos/_home/rangering'
+      path: '/rangering'
+      fullPath: '/shuttlekaos/rangering'
+      preLoaderRoute: typeof ShuttlekaosHomeRangeringRouteImport
+      parentRoute: typeof ShuttlekaosHomeRoute
+    }
     '/shuttlekaos/_home/statistikk': {
       id: '/shuttlekaos/_home/statistikk'
       path: '/statistikk'
@@ -592,17 +605,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShuttlekaosHomeStatistikkRouteImport
       parentRoute: typeof ShuttlekaosHomeRoute
     }
+    '/shuttlekaos/spiller/$profileId': {
+      id: '/shuttlekaos/spiller/$profileId'
+      path: '/spiller/$profileId'
+      fullPath: '/shuttlekaos/spiller/$profileId'
+      preLoaderRoute: typeof ShuttlekaosSpillerProfileIdRouteImport
+      parentRoute: typeof ShuttlekaosRoute
+    }
   }
 }
 
 interface ShuttlekaosHomeRouteChildren {
   ShuttlekaosHomeLobbyRoute: typeof ShuttlekaosHomeLobbyRoute
+  ShuttlekaosHomeRangeringRoute: typeof ShuttlekaosHomeRangeringRoute
   ShuttlekaosHomeStatistikkRoute: typeof ShuttlekaosHomeStatistikkRoute
   ShuttlekaosHomeIndexRoute: typeof ShuttlekaosHomeIndexRoute
 }
 
 const ShuttlekaosHomeRouteChildren: ShuttlekaosHomeRouteChildren = {
   ShuttlekaosHomeLobbyRoute: ShuttlekaosHomeLobbyRoute,
+  ShuttlekaosHomeRangeringRoute: ShuttlekaosHomeRangeringRoute,
   ShuttlekaosHomeStatistikkRoute: ShuttlekaosHomeStatistikkRoute,
   ShuttlekaosHomeIndexRoute: ShuttlekaosHomeIndexRoute,
 }
@@ -616,6 +638,7 @@ interface ShuttlekaosRouteChildren {
   ShuttlekaosHomeRoute: typeof ShuttlekaosHomeRouteWithChildren
   ShuttlekaosNyRoute: typeof ShuttlekaosNyRoute
   ShuttlekaosCodeSkjermRoute: typeof ShuttlekaosCodeSkjermRoute
+  ShuttlekaosSpillerProfileIdRoute: typeof ShuttlekaosSpillerProfileIdRoute
 }
 
 const ShuttlekaosRouteChildren: ShuttlekaosRouteChildren = {
@@ -623,6 +646,7 @@ const ShuttlekaosRouteChildren: ShuttlekaosRouteChildren = {
   ShuttlekaosHomeRoute: ShuttlekaosHomeRouteWithChildren,
   ShuttlekaosNyRoute: ShuttlekaosNyRoute,
   ShuttlekaosCodeSkjermRoute: ShuttlekaosCodeSkjermRoute,
+  ShuttlekaosSpillerProfileIdRoute: ShuttlekaosSpillerProfileIdRoute,
 }
 
 const ShuttlekaosRouteWithChildren = ShuttlekaosRoute._addFileChildren(
@@ -632,7 +656,7 @@ const ShuttlekaosRouteWithChildren = ShuttlekaosRoute._addFileChildren(
 interface StyretRouteChildren {
   StyretBesokendeRoute: typeof StyretBesokendeRoute
   StyretDugnadRoute: typeof StyretDugnadRoute
-  StyretMedlemmerRoute: typeof StyretMedlemmerRoute
+  StyretHallerRoute: typeof StyretHallerRoute
   StyretTilgangRoute: typeof StyretTilgangRoute
   StyretIndexRoute: typeof StyretIndexRoute
 }
@@ -640,7 +664,7 @@ interface StyretRouteChildren {
 const StyretRouteChildren: StyretRouteChildren = {
   StyretBesokendeRoute: StyretBesokendeRoute,
   StyretDugnadRoute: StyretDugnadRoute,
-  StyretMedlemmerRoute: StyretMedlemmerRoute,
+  StyretHallerRoute: StyretHallerRoute,
   StyretTilgangRoute: StyretTilgangRoute,
   StyretIndexRoute: StyretIndexRoute,
 }
@@ -657,7 +681,6 @@ const rootRouteChildren: RootRouteChildren = {
   AdminSplatRoute: AdminSplatRoute,
   ArrangementerSlugRoute: ArrangementerSlugRoute,
   MedlemskapBliMedlemRoute: MedlemskapBliMedlemRoute,
-  MedlemskapMineRoute: MedlemskapMineRoute,
   NyheterSlugRoute: NyheterSlugRoute,
   Studie404Route: Studie404Route,
   TreningSesongRoute: TreningSesongRoute,

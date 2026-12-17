@@ -184,31 +184,31 @@ export const PAGE_META = {
   '/medlemskap/bli-medlem': {
     nb: {
       title: 'Bli medlem - Bygdø Badmintonklubb',
-      description: 'Velg gruppen som passer deg og send en forespørsel. Styret tar det derfra.',
+      description: 'Velg gruppen som passer deg, og meld deg inn i klubbens medlemssystem.',
     },
     en: {
       title: 'Join the club - Bygdø Badmintonklubb',
-      description: 'Pick the group that fits you and send a request. The board takes it from there.',
+      description: 'Pick the group that fits you, then sign up in the club’s member system.',
     },
     sv: {
       title: 'Bli medlem - Bygdø Badmintonklubb',
-      description: 'Välj gruppen som passar dig och skicka en förfrågan. Styrelsen tar det därifrån.',
+      description: 'Välj gruppen som passar dig och anmäl dig i klubbens medlemssystem.',
     },
     da: {
       title: 'Bliv medlem - Bygdø Badmintonklubb',
-      description: 'Vælg den gruppe, der passer dig, og send en forespørgsel. Bestyrelsen tager den derfra.',
+      description: 'Vælg den gruppe, der passer dig, og meld dig ind i klubbens medlemssystem.',
     },
     fi: {
       title: 'Liity seuraan - Bygdø Badmintonklubb',
-      description: 'Valitse sinulle sopiva ryhmä ja lähetä pyyntö. Hallitus hoitaa loput.',
+      description: 'Valitse sinulle sopiva ryhmä ja liity seuran jäsenjärjestelmässä.',
     },
     is: {
       title: 'Gerast félagi - Bygdø Badmintonklubb',
-      description: 'Veldu hópinn sem hentar þér og sendu beiðni. Stjórnin sér um rest.',
+      description: 'Veldu hópinn sem hentar þér og skráðu þig í félagakerfi klúbbsins.',
     },
     zh: {
       title: '加入俱乐部 - Bygdø Badmintonklubb',
-      description: '选好适合你的小组，发送申请，剩下的交给理事会。',
+      description: '选好适合你的小组，然后在俱乐部的会员系统里报名。',
     },
   },
   '/klubben': {

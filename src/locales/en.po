@@ -16,6 +16,16 @@ msgstr "“We want as many people as possible to enjoy playing badminton!”"
 msgid "{0, plural, one {# admin} other {# admins}}"
 msgstr "{0, plural, one {# admin} other {# admins}}"
 
+#. placeholder {0}: Math.max(MIN_RANKED_MATCHES - matches, 1)
+#: src/pages/shuttlekaos/profile/RatingTile.tsx
+msgid "{0, plural, one {# more match to get a rating} other {# more matches to get a rating}}"
+msgstr "{0, plural, one {# more match to get a rating} other {# more matches to get a rating}}"
+
+#. placeholder {0}: hall.reports.length
+#: src/pages/board/halls/HallList.tsx
+msgid "{0, plural, one {# open report} other {# open reports}}"
+msgstr "{0, plural, one {# open report} other {# open reports}}"
+
 #. placeholder {0}: hits.length
 #: src/pages/news/NewsPage.tsx
 msgid "{0, plural, one {# post matches} other {# posts match}}"
@@ -26,17 +36,17 @@ msgstr "{0, plural, one {# post matches} other {# posts match}}"
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# post} other {# posts}}"
 
-#. placeholder {0}: requests.length
-#: src/pages/board/MembersPage.tsx
-msgid "{0, plural, one {# request} other {# requests}}"
-msgstr "{0, plural, one {# request} other {# requests}}"
-
 #. placeholder {0}: guess.rounds
 #: src/pages/shuttlekaos/SettingsSummary.tsx
 msgid "{0, plural, one {# round} other {# rounds}}, about {perRound} each"
 msgstr "{0, plural, one {# round} other {# rounds}}, about {perRound} each"
 
-#. Heading for your latest match results
+#. placeholder {0}: hall.upcomingSessions
+#: src/pages/board/halls/HallList.tsx
+msgid "{0, plural, one {# upcoming session} other {# upcoming sessions}}"
+msgstr "{0, plural, one {# upcoming session} other {# upcoming sessions}}"
+
+#. Heading for a player's latest match results
 #. placeholder {0}: matches.length
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "{0, plural, one {Last match} other {Last # matches}}"
@@ -58,37 +68,39 @@ msgstr "{0, plural, one {Our partner} other {Our partners}}"
 msgid "{0} + {1} per visit"
 msgstr "{0} + {1} per visit"
 
-#. Badge: amount this person still owes
-#. placeholder {0}: kr(unpaidNok)
-#: src/pages/board/PeopleList.tsx
-msgid "{0} not paid"
-msgstr "{0} not paid"
-
 #. placeholder {0}: kr(p.perVisit)
 #: src/pages/membership/MembershipPage.tsx
 msgid "{0} per visit"
 msgstr "{0} per visit"
 
-#: src/pages/board/NewSeasonModal.tsx
-msgid "{added, plural, one {Copy # membership} other {Copy # memberships}}"
-msgstr "{added, plural, one {Copy # membership} other {Copy # memberships}}"
+#. Notification to board members. hallName is the name of a sports hall
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{actor} added {hallName}. It's waiting for approval."
+msgstr "{actor} added {hallName}. It's waiting for approval."
 
-#: src/pages/board/MarkPaidModal.tsx
-msgid "{count, plural, one {# membership} other {# memberships}}, <0>{total}</0> in total."
-msgstr "{count, plural, one {# membership} other {# memberships}}, <0>{total}</0> in total."
+#. Notification. title is the name of a session
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{actor} added you to {title}"
+msgstr "{actor} added you to {title}"
 
-#: src/components/auth/RequestCountBadge.tsx
-msgid "{count, plural, one {# open request} other {# open requests}}"
-msgstr "{count, plural, one {# open request} other {# open requests}}"
+#. Notification about a session with no name
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{actor} added you to a session"
+msgstr "{actor} added you to a session"
 
-#: src/pages/board/BulkActions.tsx
-msgid "{count, plural, one {Copy # email} other {Copy # emails}}"
-msgstr "{count, plural, one {Copy # email} other {Copy # emails}}"
+#. Notification to board members. hallName is the name of a sports hall
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{actor} reported {hallName}"
+msgstr "{actor} reported {hallName}"
 
-#. How many memberships are picked, and what they cost together
-#: src/pages/board/BulkActions.tsx
-msgid "{count} selected · {total}"
-msgstr "{count} selected · {total}"
+#. Notification about a friend request
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{actor} wants to be friends"
+msgstr "{actor} wants to be friends"
+
+#: src/pages/board/halls/HallCountBadge.tsx
+msgid "{count, plural, one {# hall to review} other {# halls to review}}"
+msgstr "{count, plural, one {# hall to review} other {# halls to review}}"
 
 #: src/pages/shuttlekaos/SettingsSummary.tsx
 msgid "{courts, plural, one {# court} other {# courts}}"
@@ -107,6 +119,10 @@ msgstr "{covered} of {total} pairings played"
 msgid "{done} of {rounds} rounds played"
 msgstr "{done} of {rounds} rounds played"
 
+#: src/pages/shuttlekaos/SettingsForm.tsx
+msgid "{every, plural, one {week} other {weeks}}"
+msgstr "{every, plural, one {week} other {weeks}}"
+
 #: src/components/events/EventCard.tsx
 msgid "{filled} of {needed} spots filled"
 msgstr "{filled} of {needed} spots filled"
@@ -119,13 +135,32 @@ msgstr "{firstName}'s email address was copied to the clipboard"
 msgid "{firstName}'s phone number was copied to the clipboard"
 msgstr "{firstName}'s phone number was copied to the clipboard"
 
+#. Notification to the player who added a sports hall. hallName is the name of the hall
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{hallName} is approved. Everyone can pick it now."
+msgstr "{hallName} is approved. Everyone can pick it now."
+
 #: src/pages/study/notfound/ideas/KeepItUp.tsx
 msgid "{hits, plural, one {# hit} other {# hits}}: {callout}"
 msgstr "{hits, plural, one {# hit} other {# hits}}: {callout}"
 
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "{incoming, plural, one {# friend request} other {# friend requests}}"
+msgstr "{incoming, plural, one {# friend request} other {# friend requests}}"
+
 #: src/pages/shuttlekaos/PlaySession.tsx
 msgid "{left, plural, one {# court still needs a score.} other {# courts still need a score.}}"
 msgstr "{left, plural, one {# court still needs a score.} other {# courts still need a score.}}"
+
+#. Under a player's rating: ranked matches played and won this year
+#: src/pages/shuttlekaos/profile/RatingTile.tsx
+msgid "{matches, plural, one {# match, {won} won} other {# matches, {won} won}}"
+msgstr "{matches, plural, one {# match, {won} won} other {# matches, {won} won}}"
+
+#. Rankings row: matches played this year
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "{matches, plural, one {# match} other {# matches}}"
+msgstr "{matches, plural, one {# match} other {# matches}}"
 
 #: src/pages/training/TrainingPage.tsx
 msgid "{name} in your calendar"
@@ -135,17 +170,25 @@ msgstr "{name} in your calendar"
 msgid "{name} is already an admin."
 msgstr "{name} is already an admin."
 
-#: src/pages/board/MembershipList.tsx
-msgid "{name} is in!"
-msgstr "{name} is in!"
+#: src/pages/board/halls/HallList.tsx
+msgid "{name} is approved"
+msgstr "{name} is approved"
+
+#: src/pages/board/halls/HallList.tsx
+msgid "{name} is back in the list"
+msgstr "{name} is back in the list"
+
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "{name} is disabled"
+msgstr "{name} is disabled"
+
+#: src/pages/board/halls/HallList.tsx
+msgid "{name} is hidden"
+msgstr "{name} is hidden"
 
 #: src/pages/shuttlekaos/LinkPlayers.tsx
 msgid "{name} is linked."
 msgstr "{name} is linked."
-
-#: src/pages/board/MarkPaidModal.tsx
-msgid "{name} is marked as paid"
-msgstr "{name} is marked as paid"
 
 #: src/pages/board/access/RemoveAdminModal.tsx
 msgid "{name} is no longer an admin"
@@ -167,10 +210,6 @@ msgstr "{name} is playing in another session."
 msgid "{name} is unlinked."
 msgstr "{name} is unlinked."
 
-#: src/pages/board/MarkPaidModal.tsx
-msgid "{name} paid <0>{total}</0>."
-msgstr "{name} paid <0>{total}</0>."
-
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "{name}'s session"
 msgstr "{name}'s session"
@@ -183,25 +222,27 @@ msgstr "{needed, plural, one {# volunteer needed} other {# volunteers needed}}"
 msgid "{needed} players fill {courts, plural, one {# court} other {# courts}}. Extra players take turns resting."
 msgstr "{needed} players fill {courts, plural, one {# court} other {# courts}}. Extra players take turns resting."
 
-#: src/pages/board/BulkActions.tsx
-msgid "{noAccount, plural, one {# person without an account is not included.} other {# people without an account are not included.}}"
-msgstr "{noAccount, plural, one {# person without an account is not included.} other {# people without an account are not included.}}"
-
-#: src/pages/board/NewSeasonModal.tsx
-msgid "{oneOff, plural, one {# drop-in or trial is not copied.} other {# drop-ins and trials are not copied.}}"
-msgstr "{oneOff, plural, one {# drop-in or trial is not copied.} other {# drop-ins and trials are not copied.}}"
-
 #. Open spots on a volunteer team, e.g. 2 open
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "{open} open"
 msgstr "{open} open"
+
+#. Notification. title is the name of a session
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{organizer} deleted {title}"
+msgstr "{organizer} deleted {title}"
+
+#. Notification about a session with no name
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{organizer} deleted a session"
+msgstr "{organizer} deleted a session"
 
 #. Shift has more volunteers than spots, e.g. 1 over
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "{over} over"
 msgstr "{over} over"
 
-#. Matches you played on the same side as this partner
+#. Matches the player played on the same side as this partner
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "{played, plural, one {# match together} other {# matches together}}"
 msgstr "{played, plural, one {# match together} other {# matches together}}"
@@ -237,19 +278,6 @@ msgstr "{pointsFor} for · {pointsAgainst} against"
 msgid "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}"
 msgstr "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}"
 
-#: src/components/auth/UserMenu.tsx
-msgid "{requestCount, plural, one {# open membership request} other {# open membership requests}}"
-msgstr "{requestCount, plural, one {# open membership request} other {# open membership requests}}"
-
-#: src/pages/board/MembersPage.tsx
-msgid "{requestCount} open"
-msgstr "{requestCount} open"
-
-#. Badge: membership requests from this person, waiting for the board
-#: src/pages/board/PeopleList.tsx
-msgid "{requested} requested"
-msgstr "{requested} requested"
-
 #. A match result and its score, e.g. Won 21–15
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "{result} {score}"
@@ -268,6 +296,15 @@ msgstr "{sessions, plural, one {# session played} other {# sessions played}}"
 msgid "{share} of all views"
 msgstr "{share} of all views"
 
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
+msgid "{shortName} keeps their stats private."
+msgstr "{shortName} keeps their stats private."
+
+#. On a player profile: this player sent you a friend request
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "{shortName} wants to be friends."
+msgstr "{shortName} wants to be friends."
+
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "{shown} is on the shift"
 msgstr "{shown} is on the shift"
@@ -275,10 +312,6 @@ msgstr "{shown} is on the shift"
 #: src/pages/shuttlekaos/ScoreSheet.tsx
 msgid "{sideName}, game {gameNumber}"
 msgstr "{sideName}, game {gameNumber}"
-
-#: src/pages/board/NewSeasonModal.tsx
-msgid "{skipped, plural, one {# already has the same plan this season and is skipped.} other {# already have the same plan this season and are skipped.}}"
-msgstr "{skipped, plural, one {# already has the same plan this season and is skipped.} other {# already have the same plan this season and are skipped.}}"
 
 #. How many spots of a volunteer shift are taken, e.g. 2 of 3
 #. placeholder {0}: shift.spots
@@ -304,15 +337,38 @@ msgstr "{taken} of {spots} spots taken"
 msgid "{title} disappears from your history. The organizer keeps the scores."
 msgstr "{title} disappears from your history. The organizer keeps the scores."
 
+#. Notification. title is the name of a session
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{title} has a new time or place"
+msgstr "{title} has a new time or place"
+
+#. Notification. title is the name of a session
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{title} was canceled"
+msgstr "{title} was canceled"
+
 #: src/pages/shuttlekaos/PlayerPicker.tsx
 msgid "{trimmed} is already playing."
 msgstr "{trimmed} is already playing."
 
-#: src/pages/board/MembersOverview.tsx
-msgid "{unpaidCount} not paid"
-msgstr "{unpaidCount} not paid"
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "{unread, plural, one {# new notification} other {# new notifications}}"
+msgstr "{unread, plural, one {# new notification} other {# new notifications}}"
 
-#. Stats tile detail: share of sessions you won, e.g. 22% of sessions
+#: src/components/notifications/NotificationBell.tsx
+msgid "{unread, plural, one {Notifications, # unread} other {Notifications, # unread}}"
+msgstr "{unread, plural, one {Notifications, # unread} other {Notifications, # unread}}"
+
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "{upcoming, plural, one {This cancels # upcoming session here and tells the players.} other {This cancels # upcoming sessions here and tells the players.}}"
+msgstr "{upcoming, plural, one {This cancels # upcoming session here and tells the players.} other {This cancels # upcoming sessions here and tells the players.}}"
+
+#. Rankings row: share of matches won, e.g. 58% won
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "{winRate} won"
+msgstr "{winRate} won"
+
+#. Stats tile detail: share of sessions the player won, e.g. 22% of sessions
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "{winShare} of sessions"
 msgstr "{winShare} of sessions"
@@ -326,6 +382,11 @@ msgstr "{won} of {played}"
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "{won} of {played} won"
 msgstr "{won} of {played} won"
+
+#. Label above a player's rating for one calendar year, e.g. 2026 rating
+#: src/pages/shuttlekaos/profile/RatingTile.tsx
+msgid "{year} rating"
+msgstr "{year} rating"
 
 #: src/components/training/TrainingSchedule.tsx
 msgid "+{count} more"
@@ -413,10 +474,6 @@ msgstr "A"
 msgid "A bit off-center"
 msgstr "A bit off-center"
 
-#: src/pages/board/MembershipForm.tsx
-msgid "A child, or someone without an account."
-msgstr "A child, or someone without an account."
-
 #: src/data/photos.ts
 msgid "A coach leading a group session at Bygdøhus"
 msgstr "A coach leading a group session at Bygdøhus"
@@ -456,6 +513,16 @@ msgstr "A racket, a shuttle and a phone on a bench in a badminton hall at sunset
 #: src/pages/shuttlekaos/labels.ts
 msgid "A score can't go past the target."
 msgstr "A score can't go past the target."
+
+#. Notification about a session with no name
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "A session has a new time or place"
+msgstr "A session has a new time or place"
+
+#. Notification about a session with no name
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "A session was canceled"
+msgstr "A session was canceled"
 
 #: src/pages/shuttlekaos/labels.ts
 msgid "A set rotation. You play with and against as many people as possible."
@@ -517,17 +584,23 @@ msgstr "About {total}"
 msgid "About the club"
 msgstr "About the club"
 
+#. Button: accept a friend request
+#. Button: accept a friend request
+#. Button: say yes to a friend request
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/pages/shuttlekaos/notifications/actions.tsx
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "Accept"
+msgstr "Accept"
+
 #. Badge on a player that is linked to a ShuttleKaos account
 #. Badge on a player that is linked to a ShuttleKaos account
-#. Table column: the user account linked to the membership
 #: src/components/auth/UserMenu.tsx
-#: src/pages/board/MembershipList.tsx
 #: src/pages/shuttlekaos/LinkPlayers.tsx
 #: src/pages/shuttlekaos/PlayerPicker.tsx
 msgid "Account"
 msgstr "Account"
 
-#: src/pages/board/MembershipForm.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Account email"
 msgstr "Account email"
@@ -546,23 +619,14 @@ msgstr "Account number: {0}"
 msgid "Action"
 msgstr "Action"
 
-#: src/pages/board/MembershipList.tsx
-#: src/pages/board/PeopleList.tsx
-msgid "Actions"
-msgstr "Actions"
-
-#. Button: add a membership for this person
-#. Short button label on phones: add a membership
-#: src/pages/board/MembersPage.tsx
-#: src/pages/board/PeopleList.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 #: src/pages/shuttlekaos/PlayerPicker.tsx
 msgid "Add"
 msgstr "Add"
 
-#: src/pages/board/PeopleList.tsx
-msgid "Add a membership for {name}"
-msgstr "Add a membership for {name}"
+#: src/pages/shuttlekaos/LocationPicker.tsx
+msgid "Add a hall"
+msgstr "Add a hall"
 
 #: src/pages/shuttlekaos/PlayerPicker.tsx
 msgid "Add a name"
@@ -593,10 +657,10 @@ msgstr "Add at least {min} players."
 msgid "Add Bygdø BK to your Home Screen"
 msgstr "Add Bygdø BK to your Home Screen"
 
-#: src/pages/board/MembershipForm.tsx
-#: src/pages/board/MembersPage.tsx
-msgid "Add membership"
-msgstr "Add membership"
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "Add friend"
+msgstr "Add friend"
 
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Add people now, or let them join with the link once the session exists."
@@ -623,6 +687,10 @@ msgstr "Add shifts to an event in Sanity, and they show up here."
 msgid "Add ShuttleKaos to your Home Screen"
 msgstr "Add ShuttleKaos to your Home Screen"
 
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Add this hall"
+msgstr "Add this hall"
+
 #: src/components/events/CalendarButton.tsx
 #: src/pages/training/TrainingPage.tsx
 msgid "Add to calendar"
@@ -633,19 +701,29 @@ msgstr "Add to calendar"
 msgid "Add to Home screen"
 msgstr "Add to Home screen"
 
-#: src/pages/board/NewSeasonModal.tsx
-msgid "Added {count, plural, one {# membership} other {# memberships}} to {toLabel}"
-msgstr "Added {count, plural, one {# membership} other {# memberships}} to {toLabel}"
+#. When a sports hall was added to the list
+#: src/pages/board/halls/HallList.tsx
+msgid "Added {day}"
+msgstr "Added {day}"
+
+#. Who added this sports hall, and when
+#: src/pages/board/halls/HallList.tsx
+msgid "Added by {createdByName} · {day}"
+msgstr "Added by {createdByName} · {day}"
 
 #. Who put this person on the shift. {who} is a name or 'the board'
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "Added by {who}"
 msgstr "Added by {who}"
 
-#. Who added this membership. {who} is a name or 'the board'
-#: src/pages/board/MembershipList.tsx
-msgid "Added by {who} · {day}"
-msgstr "Added by {who} · {day}"
+#. Switch: notify me when an organizer adds me to a ShuttleKaos session
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Added to a session"
+msgstr "Added to a session"
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Added. You can use it now; others see it once the club approves it."
+msgstr "Added. You can use it now; others see it once the club approves it."
 
 #. User role: can edit the site
 #: src/components/auth/ProfileCard.tsx
@@ -666,6 +744,10 @@ msgstr "Admins"
 msgid "Admins can open the board pages and edit the website."
 msgstr "Admins can open the board pages and edit the website."
 
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "Africa"
+msgstr "Africa"
+
 #. placeholder {0}: kr(dropin.membership)
 #: src/pages/home/components/StartCards.tsx
 msgid "after the {0} membership"
@@ -678,12 +760,17 @@ msgstr "Ages 7–12 try half a season for {0}"
 
 #. Events filter option that shows upcoming and past events
 #. Filter option: show every round
-#. People filter: everyone
-#: src/pages/board/MembersPage.tsx
+#. Who sees my ShuttleKaos ranking and stats: every logged-in player
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 #: src/pages/events/EventsPage.tsx
 #: src/pages/news/NewsPage.tsx
 #: src/pages/shuttlekaos/MatchGrid.tsx
 #: src/pages/study/notfound/NotFoundGallery.tsx
+msgid "All"
+msgstr "All"
+
+#: src/pages/board/halls/HallsPage.tsx
+msgctxt "Hall filter: every hall"
 msgid "All"
 msgstr "All"
 
@@ -718,11 +805,6 @@ msgstr "All news"
 msgid "All players"
 msgstr "All players"
 
-#. Season filter option
-#: src/pages/board/MembersPage.tsx
-msgid "All seasons"
-msgstr "All seasons"
-
 #. Year picker while searching, since search covers every year
 #: src/pages/news/NewsPage.tsx
 msgid "All years"
@@ -736,10 +818,6 @@ msgstr "Already a member?"
 msgid "Already on this shift."
 msgstr "Already on this shift."
 
-#: src/pages/join/JoinPage.tsx
-msgid "Already requested. The board will get back to you."
-msgstr "Already requested. The board will get back to you."
-
 #. Name of a social game format from padel. Usually not translated
 #: src/pages/shuttlekaos/labels.ts
 msgid "Americano"
@@ -749,22 +827,23 @@ msgstr "Americano"
 msgid "Americano and Mexicano, without the paper and pens."
 msgstr "Americano and Mexicano, without the paper and pens."
 
-#: src/pages/board/MembershipForm.tsx
-msgid "An account holder"
-msgstr "An account holder"
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "Antarctica"
+msgstr "Antarctica"
 
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Any of the picked levels can join."
 msgstr "Any of the picked levels can join."
 
-#: src/pages/board/MembershipList.tsx
+#. Button: let everyone use a sports hall a player added
+#: src/pages/board/halls/HallList.tsx
 msgid "Approve"
 msgstr "Approve"
 
-#. Who said yes to a membership request. {who} is a name or 'the board'
-#: src/pages/board/MembershipList.tsx
-msgid "Approved by {who} · {day}"
-msgstr "Approved by {who} · {day}"
+#. Badge: everyone can pick this sports hall
+#: src/pages/board/halls/HallList.tsx
+msgid "Approved"
+msgstr "Approved"
 
 #: src/pages/news/NewsPage.tsx
 msgid "Archive"
@@ -775,6 +854,10 @@ msgstr "Archive"
 msgid "As of {asOf}"
 msgstr "As of {asOf}"
 
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "Asia"
+msgstr "Asia"
+
 #: src/pages/training/TrainingPage.tsx
 msgid "Ask about a spot"
 msgstr "Ask about a spot"
@@ -783,15 +866,14 @@ msgstr "Ask about a spot"
 msgid "Ask for the code"
 msgstr "Ask for the code"
 
-#: src/pages/shuttlekaos/LocationPicker.tsx
-msgid "Ask the board to add it"
-msgstr "Ask the board to add it"
-
-#. Your average place in sessions
+#. A player's average place in sessions
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Average place"
 msgstr "Average place"
 
+#. Button: go back to the search results
+#: src/pages/shuttlekaos/BrandHeader.tsx
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
 #: src/pages/shuttlekaos/SetupSteps.tsx
 msgid "Back"
 msgstr "Back"
@@ -815,16 +897,15 @@ msgstr "Back to ShuttleKaos"
 msgid "Back to the front page"
 msgstr "Back to the front page"
 
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Back to the list"
+msgstr "Back to the list"
+
 #: src/components/styles/classic/ClassicHero.tsx
 #: src/components/styles/court/CourtHero.tsx
 #: src/components/styles/flight/FlightHero.tsx
 msgid "Badminton for everyone at Bygdøhus"
 msgstr "Badminton for everyone at Bygdøhus"
-
-#. Payment method
-#: src/pages/board/format.ts
-msgid "Bank transfer"
-msgstr "Bank transfer"
 
 #: src/pages/home/components/StartCards.tsx
 msgid "Beginners play with a coach"
@@ -846,7 +927,7 @@ msgstr "Best of 3"
 msgid "Best of 3 to {points}"
 msgstr "Best of 3 to {points}"
 
-#. Your best place, e.g. Best: 1st
+#. A player's best place, e.g. Best: 1st
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Best: <0/>"
 msgstr "Best: <0/>"
@@ -903,11 +984,6 @@ msgstr "BWF standard: 15 (21 before 2027)"
 msgid "By {organizer}"
 msgstr "By {organizer}"
 
-#. Heading above a table that splits the numbers per membership plan
-#: src/pages/board/MembersOverview.tsx
-msgid "By plan"
-msgstr "By plan"
-
 #. Role under the author name of a news post
 #: src/data/news.ts
 #: src/pages/news/NewsPage.tsx
@@ -946,9 +1022,17 @@ msgstr "Call stands: still not found"
 msgid "Can I try before I join?"
 msgstr "Can I try before I join?"
 
+#. Button: take me off a session someone added me to
+#: src/pages/shuttlekaos/notifications/actions.tsx
+msgid "Can't come"
+msgstr "Can't come"
+
+#: src/pages/shuttlekaos/LocationPicker.tsx
+msgid "Can't find it?"
+msgstr "Can't find it?"
+
 #: src/access/queries.ts
 #: src/components/auth/errors.ts
-#: src/memberships/queries.ts
 #: src/pages/board/LoadError.tsx
 #: src/shuttlekaos/queries.ts
 #: src/volunteers/queries.ts
@@ -961,10 +1045,8 @@ msgstr "Can't reach the server. Check your connection."
 #: src/components/auth/NameModal.tsx
 #: src/components/events/ShiftBoard.tsx
 #: src/components/ui/ConfirmActions.tsx
-#: src/pages/board/MarkPaidModal.tsx
-#: src/pages/board/MembershipForm.tsx
-#: src/pages/board/NewSeasonModal.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
+#: src/pages/shuttlekaos/halls/ReportHall.tsx
 #: src/pages/shuttlekaos/LinkPlayers.tsx
 #: src/pages/shuttlekaos/OpenSession.tsx
 #: src/pages/shuttlekaos/PlaySession.tsx
@@ -972,19 +1054,19 @@ msgstr "Can't reach the server. Check your connection."
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/components/auth/MyMemberships.tsx
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
 msgid "Cancel request"
 msgstr "Cancel request"
 
-#. Payment method: paid with a bank card
-#: src/pages/board/format.ts
-msgid "Card"
-msgstr "Card"
-
-#. Payment method
-#: src/pages/board/format.ts
-msgid "Cash"
-msgstr "Cash"
+#. Session status: the session was called off
+#. Session status: the session was called off
+#. Session status: the session was called off
+#: src/pages/shuttlekaos/halls/CanceledSession.tsx
+#: src/pages/shuttlekaos/HallScreen.tsx
+#: src/pages/shuttlekaos/home/SessionCards.tsx
+msgid "Canceled"
+msgstr "Canceled"
 
 #: src/pages/news/NewsPage.tsx
 msgid "Category"
@@ -1045,8 +1127,6 @@ msgstr "Classic"
 msgid "Classic games. The first side to reach the target wins."
 msgstr "Classic games. The first side to reach the target wins."
 
-#. Button: unselect all picked memberships
-#: src/pages/board/BulkActions.tsx
 #: src/pages/shuttlekaos/NumberSheet.tsx
 msgid "Clear"
 msgstr "Clear"
@@ -1059,22 +1139,18 @@ msgstr "Clear {name}"
 msgid "Clear all"
 msgstr "Clear all"
 
-#: src/pages/board/MembersPage.tsx
-msgid "Clear filters"
-msgstr "Clear filters"
-
 #: src/pages/shuttlekaos/ScoreSheet.tsx
 msgid "Clear score"
 msgstr "Clear score"
 
 #: src/components/ui/SearchInput.tsx
+#: src/pages/board/halls/HallsPage.tsx
 #: src/pages/news/NewsPage.tsx
 msgid "Clear search"
 msgstr "Clear search"
 
 #: src/components/calendar/CalendarFeed.tsx
 #: src/components/ui/ResponsiveModal.tsx
-#: src/pages/board/NewSeasonModal.tsx
 #: src/pages/board/volunteers/PrintShiftPlan.tsx
 #: src/pages/shuttlekaos/RoundDone.tsx
 #: src/pages/shuttlekaos/SessionChat.tsx
@@ -1093,13 +1169,27 @@ msgstr "Close language menu"
 msgid "Close menu"
 msgstr "Close menu"
 
+#: src/components/notifications/NotificationBell.tsx
+msgid "Close notifications"
+msgstr "Close notifications"
+
 #: src/components/layout/ThemeSwitch.tsx
 msgid "Close theme menu"
 msgstr "Close theme menu"
 
+#. Why a sports hall was disabled
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "Closed"
+msgstr "Closed"
+
 #: src/components/events/EventDetails.tsx
 msgid "Closed {deadline}"
 msgstr "Closed {deadline}"
+
+#. Why a sports hall was reported
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "Closed or gone"
+msgstr "Closed or gone"
 
 #. Badge when the sign-up deadline is within 3 days
 #: src/components/events/EventDetails.tsx
@@ -1168,6 +1258,10 @@ msgstr "Contact form message from {name}"
 msgid "Contact form: {topic} (from {name})"
 msgstr "Contact form: {topic} (from {name})"
 
+#: src/pages/join/JoinPage.tsx
+msgid "Contact the board"
+msgstr "Contact the board"
+
 #: src/pages/club/ClubPage.tsx
 msgid "Contact us"
 msgstr "Contact us"
@@ -1186,6 +1280,10 @@ msgstr "Contained"
 msgid "Continue"
 msgstr "Continue"
 
+#: src/pages/join/JoinPage.tsx
+msgid "Continue to sign-up"
+msgstr "Continue to sign-up"
+
 #: src/components/auth/LoginModal.tsx
 msgid "Continue with Google"
 msgstr "Continue with Google"
@@ -1193,10 +1291,6 @@ msgstr "Continue with Google"
 #: src/components/auth/LoginModal.tsx
 msgid "Continue with Microsoft"
 msgstr "Continue with Microsoft"
-
-#: src/pages/board/BulkActions.tsx
-msgid "Copied! Paste them into Bcc"
-msgstr "Copied! Paste them into Bcc"
 
 #. placeholder {0}: member.name
 #: src/pages/club/sections.tsx
@@ -1208,27 +1302,12 @@ msgstr "Copy email address for {0}"
 msgid "Copy link"
 msgstr "Copy link"
 
-#. placeholder {0}: lastSeason.label
-#: src/pages/board/MembersPage.tsx
-msgid "Copy members from {0}"
-msgstr "Copy members from {0}"
-
 #. placeholder {0}: member.name
 #: src/pages/club/sections.tsx
 msgid "Copy phone number for {0}"
 msgstr "Copy phone number for {0}"
 
-#. placeholder {0}: lastSeason.label
-#: src/pages/board/MembersPage.tsx
-msgid "Copy the members from {0} to get the new season going."
-msgstr "Copy the members from {0} to get the new season going."
-
-#: src/pages/board/NewSeasonModal.tsx
-msgid "Copy the members from {fromLabel} to {toLabel}?"
-msgstr "Copy the members from {fromLabel} to {toLabel}?"
-
 #: src/components/ui/CopyLinkButton.tsx
-#: src/pages/board/BulkActions.tsx
 msgid "Could not copy"
 msgstr "Could not copy"
 
@@ -1249,10 +1328,6 @@ msgstr "Couldn't find where you are. Try again."
 msgid "Couldn't load open sessions"
 msgstr "Couldn't load open sessions"
 
-#: src/pages/board/NewSeasonModal.tsx
-msgid "Couldn't load season {fromLabel}"
-msgstr "Couldn't load season {fromLabel}"
-
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Couldn't load that session"
 msgstr "Couldn't load that session"
@@ -1261,13 +1336,22 @@ msgstr "Couldn't load that session"
 msgid "Couldn't load the admins"
 msgstr "Couldn't load the admins"
 
+#: src/pages/board/halls/HallsPage.tsx
+msgid "Couldn't load the halls"
+msgstr "Couldn't load the halls"
+
 #: src/pages/shuttlekaos/LocationPicker.tsx
 msgid "Couldn't load the halls. Try again."
 msgstr "Couldn't load the halls. Try again."
 
-#: src/pages/board/MembersPage.tsx
-msgid "Couldn't load the memberships"
-msgstr "Couldn't load the memberships"
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
+msgid "Couldn't load the rankings"
+msgstr "Couldn't load the rankings"
+
+#: src/pages/shuttlekaos/profile/RatingTile.tsx
+msgid "Couldn't load the rating"
+msgstr "Couldn't load the rating"
 
 #: src/components/events/ShiftBoard.tsx
 msgid "Couldn't load the spots"
@@ -1281,13 +1365,17 @@ msgstr "Couldn't load the visitor numbers"
 msgid "Couldn't load the volunteers"
 msgstr "Couldn't load the volunteers"
 
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
+msgid "Couldn't load this player"
+msgstr "Couldn't load this player"
+
 #: src/pages/shuttlekaos/Fallbacks.tsx
 msgid "Couldn't load this session"
 msgstr "Couldn't load this session"
 
-#: src/pages/membership/MyMembershipPage.tsx
-msgid "Couldn't load your membership"
-msgstr "Couldn't load your membership"
+#: src/components/notifications/NotificationBell.tsx
+msgid "Couldn't load your notifications"
+msgstr "Couldn't load your notifications"
 
 #: src/pages/shuttlekaos/home/PlayPage.tsx
 #: src/pages/shuttlekaos/home/SessionCards.tsx
@@ -1309,10 +1397,6 @@ msgstr "Couldn't look up that email. Try again."
 #: src/components/auth/avatar.ts
 msgid "Couldn't remove your photo. Try again."
 msgstr "Couldn't remove your photo. Try again."
-
-#: src/memberships/queries.ts
-msgid "Couldn't save the membership. Try again."
-msgstr "Couldn't save the membership. Try again."
 
 #: src/volunteers/queries.ts
 msgid "Couldn't save the shift. Try again."
@@ -1410,43 +1494,14 @@ msgstr "Date and time"
 msgid "Day"
 msgstr "Day"
 
-#. Button: say no to a membership request
-#. Button: say no to a membership request
-#: src/pages/board/DeclineRequestModal.tsx
-#: src/pages/board/MembershipList.tsx
+#. Button: decline a friend request
+#. Button: decline a friend request
+#. Button: say no to a friend request
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/pages/shuttlekaos/notifications/actions.tsx
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
 msgid "Decline"
 msgstr "Decline"
-
-#: src/pages/board/DeclineRequestModal.tsx
-msgid "Decline request?"
-msgstr "Decline request?"
-
-#: src/pages/board/DeclineRequestModal.tsx
-msgid "Decline the request from <0>{name}</0>? It moves to <1>Show declined</1>, where you can undo it."
-msgstr "Decline the request from <0>{name}</0>? It moves to <1>Show declined</1>, where you can undo it."
-
-#. Badge: the board said no to this membership request
-#: src/pages/board/MembershipList.tsx
-msgid "Declined"
-msgstr "Declined"
-
-#. Who said no to a membership request. {who} is a name or 'the board'
-#: src/pages/board/MembershipList.tsx
-msgid "Declined by {who} · {day}"
-msgstr "Declined by {who} · {day}"
-
-#: src/pages/board/DeleteMembershipModal.tsx
-#: src/pages/board/MembershipList.tsx
-msgid "Delete"
-msgstr "Delete"
-
-#: src/pages/board/MembershipList.tsx
-msgid "Delete {name}"
-msgstr "Delete {name}"
-
-#: src/pages/board/DeleteMembershipModal.tsx
-msgid "Delete membership?"
-msgstr "Delete membership?"
 
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Delete message"
@@ -1458,10 +1513,6 @@ msgstr "Delete message"
 msgid "Delete session"
 msgstr "Delete session"
 
-#: src/pages/board/DeleteMembershipModal.tsx
-msgid "Delete the membership for <0>{name}</0> in season {season}? You can't undo this."
-msgstr "Delete the membership for <0>{name}</0> in season {season}? You can't undo this."
-
 #: src/pages/shuttlekaos/home/ActionModal.tsx
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Delete this session?"
@@ -1470,6 +1521,11 @@ msgstr "Delete this session?"
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Details"
 msgstr "Details"
+
+#. Button in the final standings: opens the match details of a player or pair
+#: src/pages/shuttlekaos/StandingsTable.tsx
+msgid "Details for {label}"
+msgstr "Details for {label}"
 
 #. Column heading: phone, tablet or computer
 #: src/pages/board/visitors/VisitorsPage.tsx
@@ -1484,9 +1540,39 @@ msgstr "Devices"
 msgid "Did you play?"
 msgstr "Did you play?"
 
+#. Button: stop a sports hall from being used
+#. Button: stop a sports hall from being used
+#: src/pages/board/halls/HallDialogs.tsx
+#: src/pages/board/halls/HallList.tsx
+msgid "Disable"
+msgstr "Disable"
+
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "Disable this hall?"
+msgstr "Disable this hall?"
+
+#. Badge: this sports hall can not be used for sessions
+#: src/pages/board/halls/HallList.tsx
+msgid "Disabled"
+msgstr "Disabled"
+
+#. Hall filter
+#: src/pages/board/halls/HallsPage.tsx
+msgid "Disabled or hidden"
+msgstr "Disabled or hidden"
+
 #: src/pages/membership/MembershipPage.tsx
 msgid "Discounts and help"
 msgstr "Discounts and help"
+
+#: src/pages/board/halls/HallDialogs.tsx
+#: src/pages/board/halls/HallList.tsx
+msgid "Dismiss reports"
+msgstr "Dismiss reports"
+
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "Dismiss the reports?"
+msgstr "Dismiss the reports?"
 
 #. A court whose score is entered
 #. Badge on a tournament that has already taken place
@@ -1521,15 +1607,8 @@ msgstr "Doubles. New partner every round."
 msgid "Down {steps}"
 msgstr "Down {steps}"
 
-#. Button: save the memberships as a file for Excel
-#: src/pages/board/MembersOverview.tsx
-msgid "Download spreadsheet"
-msgstr "Download spreadsheet"
-
 #. Shown briefly after the calendar file was downloaded
-#. Shown briefly after the file was downloaded
 #: src/components/events/CalendarButton.tsx
-#: src/pages/board/MembersOverview.tsx
 msgid "Downloaded"
 msgstr "Downloaded"
 
@@ -1583,6 +1662,11 @@ msgstr "Drop-in: {0} per visit"
 msgid "Drop-in: Vipps {0} to {1}"
 msgstr "Drop-in: Vipps {0} to {1}"
 
+#. Why a sports hall was reported: it is in the list twice
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "Duplicate"
+msgstr "Duplicate"
+
 #: src/pages/board/volunteers/PrintShiftPlan.tsx
 msgid "Each day starts on a new page."
 msgstr "Each day starts on a new page."
@@ -1590,18 +1674,6 @@ msgstr "Each day starts on a new page."
 #: src/pages/shuttlekaos/labels.ts
 msgid "Each round matches players with similar scores. Games get closer as you go."
 msgstr "Each round matches players with similar scores. Games get closer as you go."
-
-#: src/pages/board/MembershipList.tsx
-msgid "Edit"
-msgstr "Edit"
-
-#: src/pages/board/MembershipList.tsx
-msgid "Edit {name}"
-msgstr "Edit {name}"
-
-#: src/pages/board/MembershipForm.tsx
-msgid "Edit membership"
-msgstr "Edit membership"
 
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Edit note"
@@ -1630,7 +1702,6 @@ msgstr "Elite. 500+ ranking points, the top of Norway."
 
 #: src/components/auth/LoginModal.tsx
 #: src/pages/board/access/AddAdminForm.tsx
-#: src/pages/board/membersCsv.ts
 #: src/pages/contact/ContactSection.tsx
 msgid "Email"
 msgstr "Email"
@@ -1643,14 +1714,10 @@ msgstr "Email login isn't switched on yet."
 msgid "Empty line? Write your name on it."
 msgstr "Empty line? Write your name on it."
 
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/MembershipForm.tsx
-msgid "End"
-msgstr "End"
-
-#: src/pages/board/MembershipForm.tsx
-msgid "End can't be before start"
-msgstr "End can't be before start"
+#. Button: let players use a hidden or disabled sports hall again
+#: src/pages/board/halls/HallList.tsx
+msgid "Enable again"
+msgstr "Enable again"
 
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "End session"
@@ -1668,17 +1735,12 @@ msgstr "End the session?"
 msgid "Enter a name"
 msgstr "Enter a name"
 
-#: src/pages/board/MembershipForm.tsx
-msgid "Enter a price"
-msgstr "Enter a price"
-
 #: src/pages/shuttlekaos/labels.ts
 msgid "Enter a score for every game."
 msgstr "Enter a score for every game."
 
 #: src/components/auth/LoginModal.tsx
 #: src/pages/board/access/AddAdminForm.tsx
-#: src/pages/board/MembershipForm.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 #: src/pages/contact/ContactSection.tsx
 msgid "Enter a valid email address"
@@ -1692,21 +1754,9 @@ msgstr "Enter one side. The other fills in."
 msgid "Enter score"
 msgstr "Enter score"
 
-#: src/pages/board/MembershipForm.tsx
-msgid "Enter the account's email"
-msgstr "Enter the account's email"
-
 #: src/pages/shuttlekaos/ScoreSheet.tsx
 msgid "Enter the losing score. The winner gets the target."
 msgstr "Enter the losing score. The winner gets the target."
-
-#: src/pages/board/MembershipForm.tsx
-msgid "Enter the player's name"
-msgstr "Enter the player's name"
-
-#: src/pages/join/JoinPage.tsx
-msgid "Enter your child’s name"
-msgstr "Enter your child’s name"
 
 #: src/pages/contact/ContactSection.tsx
 msgid "Enter your name"
@@ -1717,6 +1767,10 @@ msgstr "Enter your name"
 #: src/components/layout/SiteHeader.tsx
 msgid "Est. {0}"
 msgstr "Est. {0}"
+
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "Europe"
+msgstr "Europe"
 
 #. News category
 #: src/data/news.ts
@@ -1732,14 +1786,18 @@ msgstr "Event"
 msgid "Events"
 msgstr "Events"
 
-#. Session repeat option
-#: src/pages/shuttlekaos/labels.ts
-msgid "Every 2 weeks"
-msgstr "Every 2 weeks"
+#. Label above a number of weeks between repeats
+#: src/pages/shuttlekaos/SettingsForm.tsx
+msgid "Every"
+msgstr "Every"
 
 #: src/pages/shuttlekaos/LocationPicker.tsx
 msgid "Every hall has its own rules. Some only let in members of the club that rents it, others charge a fee. Only pick a hall you know how to get into."
 msgstr "Every hall has its own rules. Some only let in members of the club that rents it, others charge a fee. Only pick a hall you know how to get into."
+
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Every logged-in player can see you in rankings and open your stats."
+msgstr "Every logged-in player can see you in rankings and open your stats."
 
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "Every spot is filled. Nice work!"
@@ -1750,10 +1808,6 @@ msgstr "Every spot is filled. Nice work!"
 msgid "Everyone"
 msgstr "Everyone"
 
-#: src/pages/board/NewSeasonModal.tsx
-msgid "Everyone from {fromLabel} is already in {toLabel}."
-msgstr "Everyone from {fromLabel} is already in {toLabel}."
-
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Everyone gets the final standings."
 msgstr "Everyone gets the final standings."
@@ -1761,10 +1815,6 @@ msgstr "Everyone gets the final standings."
 #: src/pages/shuttlekaos/PairPicker.tsx
 msgid "Everyone has a partner."
 msgstr "Everyone has a partner."
-
-#: src/pages/board/MembersOverview.tsx
-msgid "Everyone has paid!"
-msgstr "Everyone has paid!"
 
 #. Rounds until everyone has played together, e.g. Everyone together, ~9 rounds
 #: src/pages/shuttlekaos/SettingsSummary.tsx
@@ -1782,11 +1832,6 @@ msgstr "Exit focus mode"
 #: src/pages/shuttlekaos/HallScreen.tsx
 msgid "Exit full screen"
 msgstr "Exit full screen"
-
-#. Table column: kroner the memberships should bring in
-#: src/pages/board/MembersOverview.tsx
-msgid "Expected"
-msgstr "Expected"
 
 #. Tooltip on the flask icon next to ShuttleKaos in menus
 #: src/components/layout/ExperimentalMark.tsx
@@ -1806,7 +1851,7 @@ msgstr "Fault"
 msgid "Fault!"
 msgstr "Fault!"
 
-#: src/pages/shuttlekaos/StatsPage.tsx
+#: src/pages/shuttlekaos/MyStats.tsx
 msgid "Favorite partners"
 msgstr "Favorite partners"
 
@@ -1824,14 +1869,13 @@ msgstr "Fill in the form"
 msgid "Final standings"
 msgstr "Final standings"
 
-#. Button that looks up an account by email
-#: src/pages/board/MembershipForm.tsx
-msgid "Find"
-msgstr "Find"
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+msgid "Find players"
+msgstr "Find players"
 
 #: src/pages/join/JoinPage.tsx
-msgid "Find the plan that fits you and send a request. The board takes it from there."
-msgstr "Find the plan that fits you and send a request. The board takes it from there."
+msgid "Find the plan that fits you, then sign up in the club's member system."
+msgstr "Find the plan that fits you, then sign up in the club's member system."
 
 #: src/components/layout/MobileMenu.tsx
 msgid "Find us"
@@ -1905,12 +1949,7 @@ msgstr "Footer mark"
 msgid "Footer menu"
 msgstr "Footer menu"
 
-#. Label: who the membership is for
-#: src/pages/board/MembershipForm.tsx
-msgid "For"
-msgstr "For"
-
-#. Heading for your places in your latest sessions
+#. Heading for a player's places in their latest sessions
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Form"
 msgstr "Form"
@@ -1927,9 +1966,30 @@ msgstr "Format"
 msgid "Frame shot!"
 msgstr "Frame shot!"
 
-#: src/components/auth/MyMemberships.tsx
-msgid "From {from}"
-msgstr "From {from}"
+#. Small tag next to a player in the rankings who is your friend
+#. Tag on a search result: this player is one of your ShuttleKaos friends
+#: src/pages/shuttlekaos/PlayerPicker.tsx
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "Friend"
+msgstr "Friend"
+
+#. Switch: notify me about new and accepted friend requests
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Friend requests"
+msgstr "Friend requests"
+
+#. Badge on a player profile: you and this player are friends
+#. Heading: the list of your ShuttleKaos friends
+#. Rankings level: you and your friends
+#. Row in the account menu that opens the list of your ShuttleKaos friends
+#. Shown next to a player who is already your friend
+#. Who sees my ShuttleKaos ranking and stats: only my friends
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "Friends"
+msgstr "Friends"
 
 #: src/pages/board/visitors/VisitorsPage.tsx
 msgid "From other sites"
@@ -2000,10 +2060,19 @@ msgstr "Get in touch"
 msgid "Get under it and hit it as it drops. Swing on the move to steer."
 msgstr "Get under it and hit it as it drops. Swing on the move to steer."
 
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Give the hall a name."
+msgstr "Give the hall a name."
+
 #. Color palette name, a soft blue-green
 #: src/components/layout/VariantPanel.tsx
 msgid "Glacier"
 msgstr "Glacier"
+
+#. Playful nudge under 'Nothing new' in the empty notification list
+#: src/components/notifications/NotificationBell.tsx
+msgid "Go play!"
+msgstr "Go play!"
 
 #: src/pages/training/TrainingPage.tsx
 msgid "Go to season {currentLabel}"
@@ -2044,6 +2113,18 @@ msgstr "Groups"
 msgid "Half price on Beginners your first season"
 msgstr "Half price on Beginners your first season"
 
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Hall name"
+msgstr "Hall name"
+
+#: src/pages/board/halls/HallsPage.tsx
+msgid "Hall name or address"
+msgstr "Hall name or address"
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Hall name or street address"
+msgstr "Hall name or street address"
+
 #: src/pages/study/notfound/ideas/Scoreboard.tsx
 msgid "Hall scoreboard"
 msgstr "Hall scoreboard"
@@ -2052,6 +2133,11 @@ msgstr "Hall scoreboard"
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Hall screen"
 msgstr "Hall screen"
+
+#. Switch: notify me about halls I added and reports I sent
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Halls and reports"
+msgstr "Halls and reports"
 
 #: src/pages/club/sections.tsx
 msgid "Has something happened in the club that isn’t okay? You can report it to the Norwegian sports federation, outside the club."
@@ -2075,7 +2161,6 @@ msgid "Hi! I have a question about paying for my membership."
 msgstr "Hi! I have a question about paying for my membership."
 
 #: src/pages/membership/MembershipPage.tsx
-#: src/pages/membership/MyMembershipPage.tsx
 msgid "Hi! I'd like to change or end my membership."
 msgstr "Hi! I'd like to change or end my membership."
 
@@ -2091,17 +2176,19 @@ msgstr "Hi! I'd like to join mid-season. What would the price be?"
 msgid "Hi! Let me know when a spot opens up in a group."
 msgstr "Hi! Let me know when a spot opens up in a group."
 
-#: src/pages/shuttlekaos/LocationPicker.tsx
-msgid "Hi! Please add this hall to ShuttleKaos: "
-msgstr "Hi! Please add this hall to ShuttleKaos: "
-
 #: src/data/contact.ts
 msgid "Hi! We'd like to hear more about sponsoring the club."
 msgstr "Hi! We'd like to hear more about sponsoring the club."
 
-#: src/pages/board/PeopleList.tsx
-msgid "Hide memberships for {name}"
-msgstr "Hide memberships for {name}"
+#. Badge: this sports hall is not shown to players
+#: src/pages/board/halls/HallList.tsx
+msgid "Hidden"
+msgstr "Hidden"
+
+#. Button: take a sports hall out of the list players pick from
+#: src/pages/board/halls/HallList.tsx
+msgid "Hide"
+msgstr "Hide"
 
 #: src/pages/board/visitors/ViewsChart.tsx
 msgid "Hide the numbers"
@@ -2231,10 +2318,6 @@ msgstr "Keep it up"
 msgid "Keep playing"
 msgstr "Keep playing"
 
-#: src/pages/board/MembershipForm.tsx
-msgid "Keep the note to {NOTE_MAX} characters"
-msgstr "Keep the note to {NOTE_MAX} characters"
-
 #: src/pages/study/notfound/ideas/KeepItUp.tsx
 msgid "Keep-it-up game. Move the racket with the arrow keys and press Space or Enter to hit the shuttle when it falls to the racket."
 msgstr "Keep-it-up game. Move the racket with the arrow keys and press Space or Enter to hit the shuttle when it falls to the racket."
@@ -2276,15 +2359,10 @@ msgstr "Large"
 msgid "Last 5"
 msgstr "Last 5"
 
-#. Under your places in your latest sessions
+#. Under a player's places in their latest sessions
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Last 5, newest on the right"
 msgstr "Last 5, newest on the right"
-
-#. Who last edited this membership. {who} is a name or 'the board'
-#: src/pages/board/MembershipList.tsx
-msgid "Last changed by {who} · {day}"
-msgstr "Last changed by {who} · {day}"
 
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Last date"
@@ -2337,7 +2415,9 @@ msgstr "Leave this empty"
 msgid "Leave this session?"
 msgstr "Leave this session?"
 
+#. Label for the rankings level picker (friends, region, country…)
 #: src/pages/shuttlekaos/PublicSessions.tsx
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Level"
 msgstr "Level"
@@ -2404,10 +2484,6 @@ msgstr "Link players"
 msgid "Link your account to your name, and the result shows up in your history."
 msgstr "Link your account to your name, and the result shows up in your history."
 
-#: src/pages/board/MembershipForm.tsx
-msgid "Linked account email"
-msgstr "Linked account email"
-
 #: src/pages/shuttlekaos/LinkPlayers.tsx
 msgid "Linked. The session is in your history now."
 msgstr "Linked. The session is in your history now."
@@ -2460,7 +2536,6 @@ msgstr "Location access is off. Allow it in the browser, or pick the hall from t
 
 #: src/components/auth/LoginModal.tsx
 #: src/components/auth/UserMenu.tsx
-#: src/pages/membership/MyMembershipPage.tsx
 #: src/pages/shuttlekaos/LoginPrompt.tsx
 msgid "Log in"
 msgstr "Log in"
@@ -2477,17 +2552,17 @@ msgstr "Log in to join"
 msgid "Log in to join. Watching works without an account."
 msgstr "Log in to join. Watching works without an account."
 
-#: src/pages/membership/MyMembershipPage.tsx
-msgid "Log in to see your membership and your requests."
-msgstr "Log in to see your membership and your requests."
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
+msgid "Log in to see players."
+msgstr "Log in to see players."
+
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
+msgid "Log in to see the rankings."
+msgstr "Log in to see the rankings."
 
 #: src/pages/shuttlekaos/StatsPage.tsx
 msgid "Log in to see your stats from the sessions you played."
 msgstr "Log in to see your stats from the sessions you played."
-
-#: src/pages/join/JoinPage.tsx
-msgid "Log in to send your request"
-msgstr "Log in to send your request"
 
 #: src/components/auth/UserMenu.tsx
 msgid "Log in to sign up for volunteer shifts. Board members can edit the site."
@@ -2513,14 +2588,6 @@ msgstr "Logged in as {email}, but your profile didn't load."
 msgid "Login was canceled."
 msgstr "Login was canceled."
 
-#: src/pages/board/NewSeasonModal.tsx
-msgid "Looking at season {fromLabel}…"
-msgstr "Looking at season {fromLabel}…"
-
-#: src/pages/board/MembershipForm.tsx
-msgid "Looking for the account…"
-msgstr "Looking for the account…"
-
 #: src/pages/shuttlekaos/labels.ts
 msgid "Lost"
 msgstr "Lost"
@@ -2530,30 +2597,11 @@ msgstr "Lost"
 msgid "Main menu"
 msgstr "Main menu"
 
-#: src/pages/board/BulkActions.tsx
-#: src/pages/board/MarkPaidModal.tsx
-msgid "Mark {count} as paid"
-msgstr "Mark {count} as paid"
-
-#: src/pages/board/MarkPaidModal.tsx
-#: src/pages/board/MembershipList.tsx
-msgid "Mark as paid"
-msgstr "Mark as paid"
-
-#: src/pages/board/MarkPaidModal.tsx
-msgid "Marked {done, plural, one {# membership} other {# memberships}} as paid"
-msgstr "Marked {done, plural, one {# membership} other {# memberships}} as paid"
-
-#. Who marked this membership as paid. {who} is a name or 'the board'
-#: src/pages/board/MembershipList.tsx
-msgid "Marked paid by {who}"
-msgstr "Marked paid by {who}"
-
 #: src/pages/shuttlekaos/StandingsTable.tsx
 msgid "Matches"
 msgstr "Matches"
 
-#. Stats tile: share of matches you won
+#. Stats tile: share of matches the player won
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Matches won"
 msgstr "Matches won"
@@ -2571,21 +2619,10 @@ msgstr "Me"
 msgid "Meeting"
 msgstr "Meeting"
 
-#. Badge: has a club membership this season
-#: src/components/auth/ProfileCard.tsx
-msgid "Member"
-msgstr "Member"
-
-#. Payment method: paid on the external membership website
-#: src/pages/board/format.ts
-msgid "Member site"
-msgstr "Member site"
-
-#. Tab: everyone with an account or a membership
-#: src/pages/board/MembersOverview.tsx
-#: src/pages/board/MembersPage.tsx
-msgid "Members"
-msgstr "Members"
+#: src/components/auth/UserMenu.tsx
+#: src/pages/board/BoardNav.tsx
+msgid "Member admin"
+msgstr "Member admin"
 
 #: src/pages/membership/MembershipPage.tsx
 msgid "Members also get a deal at {onlyDealName}. <0>See the member deal</0>"
@@ -2598,35 +2635,16 @@ msgstr "Members also get deals from our partners. <0>See the member deals</0>"
 #. Main menu
 #: src/components/layout/nav.ts
 #: src/pages/membership/MembershipPage.tsx
-#: src/pages/membership/MyMembershipPage.tsx
 msgid "Membership"
 msgstr "Membership"
-
-#: src/pages/board/MembershipForm.tsx
-msgid "Membership added"
-msgstr "Membership added"
 
 #: src/pages/membership/MembershipPage.tsx
 msgid "Membership and prices"
 msgstr "Membership and prices"
 
-#: src/pages/board/DeleteMembershipModal.tsx
-msgid "Membership for {name} deleted"
-msgstr "Membership for {name} deleted"
-
-#: src/pages/board/MembershipForm.tsx
-msgid "Membership saved"
-msgstr "Membership saved"
-
-#. Sticky title of the board page that lists memberships
-#. Table column: the person's memberships this season
-#: src/components/layout/PageTitle.tsx
-#: src/pages/board/BoardNav.tsx
-#: src/pages/board/MembersOverview.tsx
-#: src/pages/board/MembersPage.tsx
-#: src/pages/board/PeopleList.tsx
-msgid "Memberships"
-msgstr "Memberships"
+#: src/components/auth/UserMenu.tsx
+msgid "Memberships and payments live in the club's member system. It has its own login."
+msgstr "Memberships and payments live in the club's member system. It has its own login."
 
 #: src/components/layout/VariantPanel.tsx
 msgid "Menu"
@@ -2659,10 +2677,6 @@ msgstr "Missed the sweet spot"
 msgid "Missed!"
 msgstr "Missed!"
 
-#: src/pages/shuttlekaos/LocationPicker.tsx
-msgid "Missing a hall?"
-msgstr "Missing a hall?"
-
 #. Table column: calendar month
 #: src/components/training/TrainingSchedule.tsx
 #: src/pages/board/visitors/ViewsChart.tsx
@@ -2682,34 +2696,23 @@ msgstr "More news"
 msgid "More stats"
 msgstr "More stats"
 
-#: src/pages/board/MembersPage.tsx
-msgid "More ways to add"
-msgstr "More ways to add"
-
 #: src/pages/join/JoinPage.tsx
 msgid "My child"
 msgstr "My child"
 
-#: src/components/layout/PageTitle.tsx
+#: src/components/auth/UserMenu.tsx
 #: src/components/layout/SiteFooter.tsx
 #: src/pages/board/visitors/pageNames.ts
 #: src/pages/home/components/StartCards.tsx
 #: src/pages/membership/MembershipPage.tsx
-#: src/pages/membership/MyMembershipPage.tsx
 msgid "My membership"
 msgstr "My membership"
 
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/MembershipList.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 #: src/pages/contact/ContactSection.tsx
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Name"
 msgstr "Name"
-
-#: src/pages/board/MembersPage.tsx
-msgid "Name or email"
-msgstr "Name or email"
 
 #: src/pages/board/access/AddAdminForm.tsx
 msgid "name@example.com"
@@ -2719,6 +2722,16 @@ msgstr "name@example.com"
 #: src/pages/shuttlekaos/PublicSessions.tsx
 msgid "Nearest first"
 msgstr "Nearest first"
+
+#. Hall filter: halls waiting for approval and halls with open reports
+#: src/pages/board/halls/HallsPage.tsx
+msgid "Needs review"
+msgstr "Needs review"
+
+#. Marks a notification the player has not seen before
+#: src/components/notifications/NotificationItem.tsx
+msgid "New"
+msgstr "New"
 
 #: src/components/auth/errors.ts
 msgid "New accounts are closed right now."
@@ -2798,16 +2811,10 @@ msgstr "Next up: <0>{0}</0>, date coming soon"
 msgid "Next: {nextName}"
 msgstr "Next: {nextName}"
 
-#: src/pages/board/MembershipList.tsx
-#: src/pages/board/PeopleList.tsx
-msgid "No account"
-msgstr "No account"
-
 #: src/pages/shuttlekaos/LinkPlayers.tsx
 msgid "No account found. People only show up if they allow it in their account menu."
 msgstr "No account found. People only show up if they allow it in their account menu."
 
-#: src/pages/board/MembershipForm.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "No account with that email"
 msgstr "No account with that email"
@@ -2815,10 +2822,6 @@ msgstr "No account with that email"
 #: src/access/queries.ts
 msgid "No account with this email yet. Ask them to log in once first."
 msgstr "No account with this email yet. Ask them to log in once first."
-
-#: src/pages/board/MembersPage.tsx
-msgid "No accounts or memberships yet"
-msgstr "No accounts or memberships yet"
 
 #: src/pages/training/TrainingPage.tsx
 msgid "No breaks this season."
@@ -2836,6 +2839,10 @@ msgstr "No change"
 msgid "No coach"
 msgstr "No coach"
 
+#: src/pages/board/halls/HallsPage.tsx
+msgid "No disabled or hidden halls"
+msgstr "No disabled or hidden halls"
+
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "No doubles partners yet."
 msgstr "No doubles partners yet."
@@ -2852,40 +2859,26 @@ msgstr "No events match this filter"
 msgid "No events with shifts yet"
 msgstr "No events with shifts yet"
 
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+msgid "No friends yet. Search above, or tap a player's name in a session."
+msgstr "No friends yet. Search above, or tap a player's name in a session."
+
 #: src/pages/shuttlekaos/LocationPicker.tsx
 msgid "No hall from the list is close to you. Pick one here."
 msgstr "No hall from the list is close to you. Pick one here."
 
+#: src/pages/board/halls/HallsPage.tsx
 #: src/pages/shuttlekaos/LocationPicker.tsx
 msgid "No hall matches \"{trimmed}\"."
 msgstr "No hall matches \"{trimmed}\"."
 
+#: src/pages/board/halls/HallsPage.tsx
+msgid "No halls yet"
+msgstr "No halls yet"
+
 #: src/pages/shuttlekaos/LocationPicker.tsx
 msgid "No location. Add one so people know where to go."
 msgstr "No location. Add one so people know where to go."
-
-#. Badge: this person has no membership in the chosen season
-#. People filter: account without a membership
-#: src/pages/board/MembersPage.tsx
-#: src/pages/board/PeopleList.tsx
-msgid "No membership"
-msgstr "No membership"
-
-#: src/pages/membership/MyMembershipPage.tsx
-msgid "No membership yet. Pick a plan and send a request!"
-msgstr "No membership yet. Pick a plan and send a request!"
-
-#: src/pages/board/MembersPage.tsx
-msgid "No memberships in {seasonLabel} yet"
-msgstr "No memberships in {seasonLabel} yet"
-
-#: src/pages/board/MembersPage.tsx
-msgid "No memberships this season yet"
-msgstr "No memberships this season yet"
-
-#: src/pages/board/MembersPage.tsx
-msgid "No memberships yet"
-msgstr "No memberships yet"
 
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "No messages yet"
@@ -2899,17 +2892,22 @@ msgstr "No new dates get added. Dates already planned stay. Delete them one by o
 msgid "No new dates will be added."
 msgstr "No new dates will be added."
 
-#: src/pages/board/MembersPage.tsx
-msgid "No one matches"
-msgstr "No one matches"
-
-#: src/pages/board/MembersPage.tsx
-msgid "No open requests. All caught up!"
-msgstr "No open requests. All caught up!"
+#. Who sees my ShuttleKaos ranking and stats: nobody but me
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "No one"
+msgstr "No one"
 
 #: src/components/auth/LoginModal.tsx
 msgid "No password needed."
 msgstr "No password needed."
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "No places found. Try the street address."
+msgstr "No places found. Try the street address."
+
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+msgid "No players found."
+msgstr "No players found."
 
 #: src/pages/shuttlekaos/HallScreen.tsx
 #: src/pages/shuttlekaos/PlayerPicker.tsx
@@ -2928,9 +2926,18 @@ msgstr "No posts match"
 msgid "No prices here yet. <0>Ask the board</0>"
 msgstr "No prices here yet. <0>Ask the board</0>"
 
-#: src/pages/board/MembersPage.tsx
-msgid "No requests match"
-msgstr "No requests match"
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
+msgid "No public sessions yet"
+msgstr "No public sessions yet"
+
+#: src/pages/shuttlekaos/profile/RatingTile.tsx
+msgid "No ranked matches in {year}"
+msgstr "No ranked matches in {year}"
+
+#. Title when there are no rankings to show
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
+msgid "No rankings yet"
+msgstr "No rankings yet"
 
 #. A match that has no valid score
 #: src/pages/shuttlekaos/MatchGrid.tsx
@@ -2966,6 +2973,14 @@ msgstr "No training: {range}."
 msgid "No training: {reason}"
 msgstr "No training: {reason}"
 
+#: src/pages/board/halls/HallList.tsx
+msgid "No upcoming sessions"
+msgstr "No upcoming sessions"
+
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "No upcoming sessions here."
+msgstr "No upcoming sessions here."
+
 #: src/pages/board/visitors/VisitorsPage.tsx
 msgid "No visits counted yet"
 msgstr "No visits counted yet"
@@ -2982,6 +2997,10 @@ msgstr "Nobody can join after this."
 msgid "Nobody can join after this. Round 1 gets drawn right away."
 msgstr "Nobody can join after this. Round 1 gets drawn right away."
 
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "Nobody is ranked here yet."
+msgstr "Nobody is ranked here yet."
+
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "Nobody yet."
 msgstr "Nobody yet."
@@ -2991,9 +3010,9 @@ msgstr "Nobody yet."
 msgid "None"
 msgstr "None"
 
-#: src/pages/board/MarkPaidModal.tsx
-msgid "Not marked as paid: {missedNames}"
-msgstr "Not marked as paid: {missedNames}"
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "North America"
+msgstr "North America"
 
 #. Hides the banner that suggests adding ShuttleKaos to the Home screen
 #: src/components/auth/NameModal.tsx
@@ -3001,14 +3020,10 @@ msgstr "Not marked as paid: {missedNames}"
 msgid "Not now"
 msgstr "Not now"
 
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/MembershipList.tsx
-msgid "Not paid"
-msgstr "Not paid"
-
-#: src/components/auth/MyMemberships.tsx
-msgid "Not paid yet"
-msgstr "Not paid yet"
+#. A player has too few matches this year to get a rating
+#: src/pages/shuttlekaos/profile/RatingTile.tsx
+msgid "Not ranked yet"
+msgstr "Not ranked yet"
 
 #: src/pages/membership/MembershipPage.tsx
 msgid "Not sure? Start as a beginner."
@@ -3019,11 +3034,14 @@ msgstr "Not sure? Start as a beginner."
 msgid "Not yet"
 msgstr "Not yet"
 
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/MembershipForm.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Note"
 msgstr "Note"
+
+#: src/pages/board/halls/HallDialogs.tsx
+#: src/pages/shuttlekaos/halls/ReportHall.tsx
+msgid "Note (optional)"
+msgstr "Note (optional)"
 
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Note for {name}"
@@ -3037,10 +3055,28 @@ msgstr "Note for {name} saved"
 msgid "Nothing matches these filters."
 msgstr "Nothing matches these filters."
 
+#. Shown when the player has no notifications
+#: src/components/notifications/NotificationBell.tsx
+msgid "Nothing new"
+msgstr "Nothing new"
+
 #: src/pages/events/EventsPage.tsx
 #: src/pages/home/HomePage.tsx
 msgid "Nothing planned yet. New events show up here."
 msgstr "Nothing planned yet. New events show up here."
+
+#: src/pages/board/halls/HallsPage.tsx
+msgid "Nothing to review. All caught up!"
+msgstr "Nothing to review. All caught up!"
+
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+#: src/components/notifications/NotificationBell.tsx
+msgid "Notifications"
+msgstr "Notifications"
+
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Notifications are kept for 30 days."
+msgstr "Notifications are kept for 30 days."
 
 #. Session start option: start right away
 #: src/pages/shuttlekaos/labels.ts
@@ -3052,10 +3088,9 @@ msgstr "Now"
 msgid "Now on"
 msgstr "Now on"
 
-#. Below the kroner received, e.g. of kr 112 800
-#: src/pages/board/MembersOverview.tsx
-msgid "of {expected}"
-msgstr "of {expected}"
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "Oceania"
+msgstr "Oceania"
 
 #: src/pages/shuttlekaos/ScoreBox.tsx
 msgid "OK"
@@ -3077,6 +3112,11 @@ msgstr "Older post"
 #: src/pages/news/components/YearPager.tsx
 msgid "Older posts: {older}"
 msgstr "Older posts: {older}"
+
+#. Label above the weekdays a session repeats on
+#: src/pages/shuttlekaos/SettingsForm.tsx
+msgid "On"
+msgstr "On"
 
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "On a shift that's gone"
@@ -3125,10 +3165,6 @@ msgstr "One side needs to reach the target."
 msgid "Only admins can change board access."
 msgstr "Only admins can change board access."
 
-#: src/memberships/queries.ts
-msgid "Only admins can change memberships."
-msgstr "Only admins can change memberships."
-
 #: src/pages/shuttlekaos/labels.ts
 msgid "Only one side can reach the target."
 msgstr "Only one side can reach the target."
@@ -3153,6 +3189,24 @@ msgstr "Only the board sees this."
 msgid "Only the organizer can do that."
 msgstr "Only the organizer can do that."
 
+#. Note on your own player profile
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "Only you see your rating and stats."
+msgstr "Only you see your rating and stats."
+
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "Only your friends see you here."
+msgstr "Only your friends see you here."
+
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Only your friends see you in rankings and your stats."
+msgstr "Only your friends see you in rankings and your stats."
+
+#. Note on your own player profile
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "Only your friends see your rating and stats."
+msgstr "Only your friends see your rating and stats."
+
 #. The shuttle hit the racket frame, not the strings
 #: src/pages/study/notfound/ideas/KeepItUp.tsx
 msgid "Oops, rim shot!"
@@ -3167,6 +3221,7 @@ msgid "Open in calendar app"
 msgstr "Open in calendar app"
 
 #: src/components/ui/AddressLink.tsx
+#: src/pages/board/halls/HallList.tsx
 #: src/pages/training/TrainingPage.tsx
 msgid "Open in maps"
 msgstr "Open in maps"
@@ -3202,10 +3257,6 @@ msgstr "Open to join"
 #: src/pages/shuttlekaos/AddToHome.tsx
 msgid "Opens full screen, straight to your sessions."
 msgstr "Opens full screen, straight to your sessions."
-
-#: src/pages/board/MembershipForm.tsx
-msgid "Optional. Usually a parent's account."
-msgstr "Optional. Usually a parent's account."
 
 #. Table heading for the options menu
 #: src/pages/shuttlekaos/home/SessionCards.tsx
@@ -3245,17 +3296,17 @@ msgstr "Org. no. {0}"
 msgid "Organizer"
 msgstr "Organizer"
 
-#: src/components/auth/UserMenu.tsx
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 msgid "Organizers can find you by name when they set up a session."
 msgstr "Organizers can find you by name when they set up a session."
 
-#. Payment method that is none of the listed ones
-#: src/pages/board/format.ts
+#: src/pages/shuttlekaos/SettingsForm.tsx
+msgctxt "ShuttleKaos points: pick your own number"
 msgid "Other"
 msgstr "Other"
 
-#: src/pages/shuttlekaos/SettingsForm.tsx
-msgctxt "ShuttleKaos points: pick your own number"
+#: src/pages/shuttlekaos/halls/labels.ts
+msgctxt "Why a sports hall was disabled"
 msgid "Other"
 msgstr "Other"
 
@@ -3264,9 +3315,9 @@ msgstr "Other"
 msgid "Other sites"
 msgstr "Other sites"
 
-#: src/components/auth/UserMenu.tsx
-msgid "Others can add me to ShuttleKaos"
-msgstr "Others can add me to ShuttleKaos"
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Others can add me"
+msgstr "Others can add me"
 
 #: src/pages/events/EventsPage.tsx
 msgid "Our tournaments at Bygdøhus run on volunteers. Grab a shift!"
@@ -3284,11 +3335,6 @@ msgstr "Out!"
 #: src/components/layout/VariantPanel.tsx
 msgid "Outline"
 msgstr "Outline"
-
-#. Tab: the season's membership numbers at a glance
-#: src/pages/board/MembersPage.tsx
-msgid "Overview"
-msgstr "Overview"
 
 #. Short column heading for matches played
 #: src/pages/shuttlekaos/StandingsTable.tsx
@@ -3311,32 +3357,6 @@ msgstr "Page not found, but the rally isn't over"
 #: src/pages/board/visitors/VisitorsPage.tsx
 msgid "Page views"
 msgstr "Page views"
-
-#. Badge: all of this person's memberships are paid
-#. People filter: everyone has paid
-#. Switch: the membership is paid
-#. Table column: whether and when the membership was paid
-#: src/components/auth/MyMemberships.tsx
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/MembershipForm.tsx
-#: src/pages/board/MembershipList.tsx
-#: src/pages/board/MembersOverview.tsx
-#: src/pages/board/MembersPage.tsx
-#: src/pages/board/PeopleList.tsx
-msgid "Paid"
-msgstr "Paid"
-
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/PaymentFields.tsx
-msgid "Paid on"
-msgstr "Paid on"
-
-#. Label for the payment method, like Vipps or cash
-#. Label for the payment method, like Vipps or cash
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/PaymentFields.tsx
-msgid "Paid with"
-msgstr "Paid with"
 
 #: src/pages/shuttlekaos/StandingsTable.tsx
 msgid "Pair"
@@ -3389,16 +3409,9 @@ msgstr "Pay"
 msgid "People can sign up now. You start it when everyone's there."
 msgstr "People can sign up now. You start it when everyone's there."
 
-#. Table column: from and to date of the membership
-#: src/pages/board/MembershipList.tsx
 #: src/pages/board/visitors/VisitorsPage.tsx
 msgid "Period"
 msgstr "Period"
-
-#. Table column: a person, with their account email
-#: src/pages/board/PeopleList.tsx
-msgid "Person"
-msgstr "Person"
 
 #. Visitor numbers: views from mobile phones
 #: src/pages/board/visitors/VisitorsPage.tsx
@@ -3432,53 +3445,33 @@ msgstr "Pick a free shift below and tap Sign up."
 msgid "Pick a free shift below. Log in first, it takes a minute."
 msgstr "Pick a free shift below. Log in first, it takes a minute."
 
-#: src/pages/board/MembershipForm.tsx
-msgid "Pick a plan"
-msgstr "Pick a plan"
-
 #: src/pages/join/JoinPage.tsx
 msgid "Pick a plan above to see the price."
 msgstr "Pick a plan above to see the price."
 
-#: src/pages/board/MembersPage.tsx
-msgid "Pick a season to copy last season's members"
-msgstr "Pick a season to copy last season's members"
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "Pick a reason"
+msgstr "Pick a reason"
 
 #: src/pages/news/NewsPostPage.tsx
 msgid "Pick a shift"
 msgstr "Pick a shift"
 
-#: src/pages/board/MembershipForm.tsx
-msgid "Pick a start date"
-msgstr "Pick a start date"
-
 #: src/pages/shuttlekaos/home/HowItWorks.tsx
 msgid "Pick Americano or Mexicano and how many courts. That's it."
 msgstr "Pick Americano or Mexicano and how many courts. That's it."
-
-#: src/pages/board/MembershipForm.tsx
-msgid "Pick an end date"
-msgstr "Pick an end date"
 
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Pick how many rounds to play."
 msgstr "Pick how many rounds to play."
 
-#: src/pages/board/format.ts
-msgid "Pick how they paid"
-msgstr "Pick how they paid"
-
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Pick none for all levels."
 msgstr "Pick none for all levels."
 
-#: src/pages/board/PaymentFields.tsx
-msgid "Pick one"
-msgstr "Pick one"
-
-#: src/pages/board/format.ts
-msgid "Pick the day they paid"
-msgstr "Pick the day they paid"
+#: src/pages/join/JoinPage.tsx
+msgid "Pick the same membership there."
+msgstr "Pick the same membership there."
 
 #: src/pages/join/JoinPage.tsx
 msgid "Pick who is joining above."
@@ -3487,16 +3480,6 @@ msgstr "Pick who is joining above."
 #: src/components/styles/court/CourtHero.tsx
 msgid "Pick your group on the court"
 msgstr "Pick your group on the court"
-
-#. Label: the membership plan, like Adults or Junior
-#. Table column: the membership plan, like Adults or Junior
-#. Table column: the membership plan, like Adults or Junior
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/MembershipForm.tsx
-#: src/pages/board/MembershipList.tsx
-#: src/pages/board/MembersOverview.tsx
-msgid "Plan"
-msgstr "Plan"
 
 #: src/components/styles/court/CourtHero.tsx
 msgid "Play"
@@ -3534,12 +3517,14 @@ msgstr "Play the replay again"
 msgid "Played"
 msgstr "Played"
 
+#. Browser tab title for a player profile
+#. Page title of a player profile
 #: src/pages/shuttlekaos/MatchGrid.tsx
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
 #: src/pages/shuttlekaos/StandingsTable.tsx
 msgid "Player"
 msgstr "Player"
 
-#: src/pages/board/MembershipForm.tsx
 #: src/pages/shuttlekaos/PlayerPicker.tsx
 msgid "Player name"
 msgstr "Player name"
@@ -3552,6 +3537,10 @@ msgstr "Player name"
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Players"
 msgstr "Players"
+
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "Players can't pick <0>{name}</0> for new sessions while it is disabled."
+msgstr "Players can't pick <0>{name}</0> for new sessions while it is disabled."
 
 #: src/components/auth/NameModal.tsx
 msgid "Players see your first name. Your last name only shows when two people share a first name."
@@ -3589,7 +3578,7 @@ msgstr "Pling! That hit the frame"
 msgid "Pock!"
 msgstr "Pock!"
 
-#. Stats tile: sessions where you finished in the top 3
+#. Stats tile: sessions where the player finished in the top 3
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Podiums"
 msgstr "Podiums"
@@ -3628,16 +3617,6 @@ msgstr "Points to win a game"
 #: src/components/training/TrainingSchedule.tsx
 msgid "Previous"
 msgstr "Previous"
-
-#: src/pages/board/MembershipForm.tsx
-#: src/pages/board/MembershipList.tsx
-msgid "Price"
-msgstr "Price"
-
-#. Spreadsheet column: price in Norwegian kroner
-#: src/pages/board/membersCsv.ts
-msgid "Price (kr)"
-msgstr "Price (kr)"
 
 #: src/pages/training/TrainingPage.tsx
 msgid "Prices and joining"
@@ -3689,6 +3668,11 @@ msgstr "Public sessions"
 #: src/pages/shuttlekaos/home/LobbyPage.tsx
 msgid "Public sessions anyone can join. Jump in or watch the scores live."
 msgstr "Public sessions anyone can join. Jump in or watch the scores live."
+
+#. Note above a player's stats: they only count sessions that are public
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
+msgid "Public sessions only"
+msgstr "Public sessions only"
 
 #: src/pages/shuttlekaos/home/QuietCourt.tsx
 msgid "Public sessions show up here the moment someone opens one."
@@ -3746,6 +3730,29 @@ msgstr "Rally in progress"
 msgid "Rank"
 msgstr "Rank"
 
+#. Browser tab title for the ShuttleKaos rankings
+#. Page title: player rankings by rating
+#. ShuttleKaos tab: player rankings by rating
+#: src/pages/shuttlekaos/home/HomeShell.tsx
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
+msgid "Rankings"
+msgstr "Rankings"
+
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
+msgid "Rankings show up once public sessions with a hall have been played."
+msgstr "Rankings show up once public sessions with a hall have been played."
+
+#. Label of the rating tile on a player profile
+#. Read out before a player's rating number
+#: src/pages/shuttlekaos/profile/RatingTile.tsx
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "Rating"
+msgstr "Rating"
+
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "Ratings count public sessions in {year}. Play {MIN_RANKED_MATCHES} matches to get on the list."
+msgstr "Ratings count public sessions in {year}. Play {MIN_RANKED_MATCHES} matches to get on the list."
+
 #: src/pages/club/sections.tsx
 msgid "Read about privacy"
 msgstr "Read about privacy"
@@ -3754,10 +3761,14 @@ msgstr "Read about privacy"
 msgid "Ready for chaos?"
 msgstr "Ready for chaos?"
 
-#. Money paid in so far for memberships
-#: src/pages/board/MembersOverview.tsx
-msgid "Received"
-msgstr "Received"
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "Reason"
+msgstr "Reason"
+
+#. Rankings level: one region, picked in the list next to it
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
+msgid "Region"
+msgstr "Region"
 
 #: src/components/events/EventDetails.tsx
 msgid "Registration closed"
@@ -3768,12 +3779,19 @@ msgstr "Registration closed"
 msgid "Regular"
 msgstr "Regular"
 
+#. Button: say no to a sports hall a player added
+#: src/pages/board/halls/HallList.tsx
+msgid "Reject"
+msgstr "Reject"
+
 #: src/pages/news/NewsPostPage.tsx
 msgid "Related event"
 msgstr "Related event"
 
+#. Button: remove this player from your friends
 #. Button: take away someone's admin access
 #. Button: take away someone's admin access
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
 #: src/pages/board/access/AccessPage.tsx
 #: src/pages/board/access/RemoveAdminModal.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
@@ -3788,13 +3806,30 @@ msgstr "Remove {name}"
 msgid "Remove {name} as admin"
 msgstr "Remove {name} as admin"
 
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+msgid "Remove {name} from your friends"
+msgstr "Remove {name} from your friends"
+
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+msgid "Remove {name} from your friends?"
+msgstr "Remove {name} from your friends?"
+
 #: src/pages/shuttlekaos/PlayerPicker.tsx
 msgid "Remove {playerName}"
 msgstr "Remove {playerName}"
 
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "Remove {shortName} as a friend?"
+msgstr "Remove {shortName} as a friend?"
+
 #: src/pages/board/access/RemoveAdminModal.tsx
 msgid "Remove admin?"
 msgstr "Remove admin?"
+
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "Remove friend"
+msgstr "Remove friend"
 
 #: src/pages/shuttlekaos/LocationPicker.tsx
 msgid "Remove location"
@@ -3823,25 +3858,40 @@ msgstr "Remove yourself?"
 msgid "Repeat"
 msgstr "Repeat"
 
-#. weekday is a day name, e.g. Thursday
+#. Session repeat option: happens again on set weekdays
 #: src/pages/shuttlekaos/labels.ts
-msgid "Repeats every {weekday}"
-msgstr "Repeats every {weekday}"
+msgid "Repeats"
+msgstr "Repeats"
 
-#. weekday is a day name, e.g. Thursday. date is the last date
+#. weekdays lists day names, e.g. Tuesday and Thursday
 #: src/pages/shuttlekaos/labels.ts
-msgid "Repeats every {weekday} until {date}"
-msgstr "Repeats every {weekday} until {date}"
+msgid "Repeats every {weekdays}"
+msgstr "Repeats every {weekdays}"
 
-#. weekday is a day name, e.g. Thursday
+#. weekdays lists day names, e.g. Tuesday and Thursday. date is the last date
 #: src/pages/shuttlekaos/labels.ts
-msgid "Repeats every other {weekday}"
-msgstr "Repeats every other {weekday}"
+msgid "Repeats every {weekdays} until {date}"
+msgstr "Repeats every {weekdays} until {date}"
 
-#. weekday is a day name, e.g. Thursday. date is the last date
+#. weeks is 3 to 8. weekdays lists day names, e.g. Tuesday and Thursday
 #: src/pages/shuttlekaos/labels.ts
-msgid "Repeats every other {weekday} until {date}"
-msgstr "Repeats every other {weekday} until {date}"
+msgid "Repeats every {weeks} weeks on {weekdays}"
+msgstr "Repeats every {weeks} weeks on {weekdays}"
+
+#. weeks is 3 to 8. weekdays lists day names, e.g. Tuesday and Thursday. date is the last date
+#: src/pages/shuttlekaos/labels.ts
+msgid "Repeats every {weeks} weeks on {weekdays} until {date}"
+msgstr "Repeats every {weeks} weeks on {weekdays} until {date}"
+
+#. Every second week. weekdays lists day names, e.g. Tuesday and Thursday
+#: src/pages/shuttlekaos/labels.ts
+msgid "Repeats every other {weekdays}"
+msgstr "Repeats every other {weekdays}"
+
+#. Every second week. weekdays lists day names, e.g. Tuesday and Thursday. date is the last date
+#: src/pages/shuttlekaos/labels.ts
+msgid "Repeats every other {weekdays} until {date}"
+msgstr "Repeats every other {weekdays} until {date}"
 
 #: src/pages/study/notfound/ideas/CourtOut.tsx
 msgid "Replay"
@@ -3855,38 +3905,37 @@ msgstr "Replay of a line call: the shuttle flies over the net and lands just pas
 msgid "Report a concern"
 msgstr "Report a concern"
 
+#: src/pages/shuttlekaos/halls/ReportHall.tsx
+msgid "Report this hall"
+msgstr "Report this hall"
+
 #: src/pages/club/sections.tsx
 msgid "Report to the sports federation"
 msgstr "Report to the sports federation"
 
-#: src/pages/membership/MyMembershipPage.tsx
-msgid "Request a membership"
-msgstr "Request a membership"
+#. When a sports hall was reported
+#: src/pages/board/halls/HallList.tsx
+msgid "Reported {day}"
+msgstr "Reported {day}"
 
-#: src/pages/board/DeclineRequestModal.tsx
-msgid "Request from {name} declined"
-msgstr "Request from {name} declined"
+#. Who reported a sports hall, and when
+#: src/pages/board/halls/HallList.tsx
+msgid "Reported by {reporterName} · {day}"
+msgstr "Reported by {reporterName} · {day}"
 
-#: src/pages/join/JoinPage.tsx
-msgid "Request sent!"
-msgstr "Request sent!"
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "Reports on {name} dismissed"
+msgstr "Reports on {name} dismissed"
 
-#. Badge: membership request waiting for the board
-#. Badge: membership request waiting for the board
-#. People filter: has a membership request
-#: src/components/auth/MyMemberships.tsx
-#: src/pages/board/MembershipList.tsx
-#: src/pages/board/MembersPage.tsx
-msgid "Requested"
-msgstr "Requested"
+#. Shown next to a player you already sent a friend request to
+#. State on a player profile: you asked this player to be friends and they have not answered
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "Request sent"
+msgstr "Request sent"
 
-#. A member asked for this membership. {who} is a name or 'the board'
-#: src/pages/board/MembershipList.tsx
-msgid "Requested by {who} · {day}"
-msgstr "Requested by {who} · {day}"
-
-#. Tab: membership requests sent from the join page
-#: src/pages/board/MembersPage.tsx
+#. Heading: friend requests other players sent you
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
 msgid "Requests"
 msgstr "Requests"
 
@@ -3980,12 +4029,7 @@ msgstr "Safe sport"
 msgid "Same partner all session."
 msgstr "Same partner all session."
 
-#: src/pages/board/NewSeasonModal.tsx
-msgid "Same people and plans, at today's prices. They start as not paid. Period: {period}."
-msgstr "Same people and plans, at today's prices. They start as not paid. Period: {period}."
-
 #: src/components/auth/NameModal.tsx
-#: src/pages/board/MembershipForm.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 #: src/pages/shuttlekaos/OpenSession.tsx
 msgid "Save"
@@ -3999,9 +4043,18 @@ msgstr "Save photo"
 msgid "Save score"
 msgstr "Save score"
 
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "Saved with the reports, for the club's own records."
+msgstr "Saved with the reports, for the club's own records."
+
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Say hi to the group."
 msgstr "Say hi to the group."
+
+#. Next to a QR code that opens a canceled session
+#: src/pages/shuttlekaos/labels.ts
+msgid "Scan for the details"
+msgstr "Scan for the details"
 
 #. Next to a QR code that opens the final standings
 #: src/pages/shuttlekaos/labels.ts
@@ -4039,13 +4092,18 @@ msgstr "Scoreboard"
 msgid "Scoring"
 msgstr "Scoring"
 
-#: src/pages/board/MembersPage.tsx
+#: src/pages/board/halls/HallsPage.tsx
 msgid "Search"
 msgstr "Search"
 
 #: src/pages/shuttlekaos/LinkPlayers.tsx
 msgid "Search accounts"
 msgstr "Search accounts"
+
+#. Credit line under the place search. OpenStreetMap is a name
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Search by OpenStreetMap"
+msgstr "Search by OpenStreetMap"
 
 #: src/pages/shuttlekaos/LocationPicker.tsx
 msgid "Search halls"
@@ -4059,7 +4117,11 @@ msgstr "Search news"
 msgid "Search results"
 msgstr "Search results"
 
-#: src/pages/board/MembersPage.tsx
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+#: src/pages/shuttlekaos/LocationPicker.tsx
+msgid "Search the map"
+msgstr "Search the map"
+
 #: src/pages/training/TrainingPage.tsx
 msgid "Season"
 msgstr "Season"
@@ -4081,47 +4143,36 @@ msgstr "See all"
 msgid "See groups and times"
 msgstr "See groups and times"
 
-#: src/pages/join/JoinPage.tsx
-msgid "See my membership"
-msgstr "See my membership"
-
 #: src/pages/news/NewsPostPage.tsx
 msgid "See the event"
 msgstr "See the event"
+
+#. Link on a player's rating tile: opens the Rankings tab
+#: src/pages/shuttlekaos/profile/RatingTile.tsx
+msgid "See the rankings"
+msgstr "See the rankings"
+
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
+msgid "See who tops the list among your friends, in your region and beyond."
+msgstr "See who tops the list among your friends, in your region and beyond."
 
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "See who's on each shift, and who we still need."
 msgstr "See who's on each shift, and who we still need."
 
-#. Table column with checkboxes to pick memberships
-#: src/pages/board/MembershipList.tsx
-msgid "Select"
-msgstr "Select"
-
-#: src/pages/board/MembershipList.tsx
-msgid "Select {name}"
-msgstr "Select {name}"
-
-#: src/pages/board/PeopleList.tsx
-msgid "Select all {count} unpaid"
-msgstr "Select all {count} unpaid"
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "See your full stats"
+msgstr "See your full stats"
 
 #: src/components/training/TrainingSchedule.tsx
 msgid "Select month"
 msgstr "Select month"
 
-#: src/pages/board/PeopleList.tsx
-msgid "Select unpaid memberships for {name}"
-msgstr "Select unpaid memberships for {name}"
-
 #: src/components/training/TrainingSchedule.tsx
 msgid "Select year"
 msgstr "Select year"
 
-#: src/pages/board/BulkActions.tsx
-msgid "Selected memberships"
-msgstr "Selected memberships"
-
+#: src/pages/shuttlekaos/halls/ReportHall.tsx
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Send"
 msgstr "Send"
@@ -4133,10 +4184,6 @@ msgstr "Send again"
 #: src/components/auth/LoginModal.tsx
 msgid "Send me a link"
 msgstr "Send me a link"
-
-#: src/pages/join/JoinPage.tsx
-msgid "Send membership request"
-msgstr "Send membership request"
 
 #: src/pages/contact/ContactSection.tsx
 msgid "Send message"
@@ -4150,9 +4197,10 @@ msgstr "Send the link or let people scan the code. They join from their own phon
 msgid "Sending as"
 msgstr "Sending as"
 
-#: src/components/auth/MyMemberships.tsx
-msgid "Sent {sent}"
-msgstr "Sent {sent}"
+#. Heading: friend requests you sent that are not answered yet
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+msgid "Sent"
+msgstr "Sent"
 
 #: src/components/styles/flight/HowToJoin.tsx
 msgid "Serve"
@@ -4185,11 +4233,16 @@ msgstr "Session code"
 msgid "Session deleted."
 msgstr "Session deleted."
 
+#. Switch: notify me when a session I am in gets a new time or is canceled
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Session moved or canceled"
+msgstr "Session moved or canceled"
+
 #: src/pages/shuttlekaos/OpenSession.tsx
 msgid "Session settings"
 msgstr "Session settings"
 
-#. Stats tile: finished sessions you played
+#. Stats tile: finished sessions the player played
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Sessions"
 msgstr "Sessions"
@@ -4202,6 +4255,7 @@ msgstr "Set location"
 msgid "Set number"
 msgstr "Set number"
 
+#: src/pages/shuttlekaos/halls/CanceledSession.tsx
 #: src/pages/shuttlekaos/home/SessionCards.tsx
 #: src/pages/shuttlekaos/SessionMenu.tsx
 #: src/pages/shuttlekaos/SetupPage.tsx
@@ -4254,7 +4308,7 @@ msgstr "Shifts come later"
 msgid "Shop at {name}"
 msgstr "Shop at {name}"
 
-#: src/pages/board/MembersPage.tsx
+#: src/pages/board/halls/HallsPage.tsx
 #: src/pages/events/EventsPage.tsx
 msgid "Show"
 msgstr "Show"
@@ -4267,19 +4321,6 @@ msgstr "Show all events"
 msgid "Show all news"
 msgstr "Show all news"
 
-#. Filter chip: also list membership requests the board said no to
-#: src/pages/board/MembersPage.tsx
-msgid "Show declined"
-msgstr "Show declined"
-
-#: src/pages/board/PeopleList.tsx
-msgid "Show memberships"
-msgstr "Show memberships"
-
-#: src/pages/board/PeopleList.tsx
-msgid "Show memberships for {name}"
-msgstr "Show memberships for {name}"
-
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Show QR code"
 msgstr "Show QR code"
@@ -4291,11 +4332,6 @@ msgstr "Show the numbers"
 #: src/pages/shuttlekaos/home/HowItWorks.tsx
 msgid "Show the QR or read out the code. Everyone joins from their phone."
 msgstr "Show the QR or read out the code. Everyone joins from their phone."
-
-#. Button: list the members who have not paid yet
-#: src/pages/board/MembersOverview.tsx
-msgid "Show who"
-msgstr "Show who"
 
 #. Design style with a flying shuttlecock
 #: src/components/layout/VariantPanel.tsx
@@ -4314,6 +4350,17 @@ msgstr "ShuttleKaos · New session"
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "ShuttleKaos · Set up again"
 msgstr "ShuttleKaos · Set up again"
+
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+msgid "ShuttleKaos friends"
+msgstr "ShuttleKaos friends"
+
+#. Board screen with the sports halls players can pick in ShuttleKaos
+#. Board screen with the sports halls players can pick in ShuttleKaos
+#: src/pages/board/BoardNav.tsx
+#: src/pages/board/halls/HallsPage.tsx
+msgid "ShuttleKaos halls"
+msgstr "ShuttleKaos halls"
 
 #: src/data/club.ts
 msgid "Shuttles are included at coached sessions."
@@ -4386,7 +4433,6 @@ msgstr "Social"
 msgid "Soft"
 msgstr "Soft"
 
-#: src/memberships/queries.ts
 #: src/volunteers/queries.ts
 msgid "Some of these details don't add up. Check them and try again."
 msgstr "Some of these details don't add up. Check them and try again."
@@ -4400,17 +4446,14 @@ msgstr "Some sessions this season are elsewhere:"
 msgid "Some settings don't add up. Check them again."
 msgstr "Some settings don't add up. Check them again."
 
-#: src/pages/board/MembershipForm.tsx
-msgid "Someone else"
-msgstr "Someone else"
+#. Starts a sentence in place of a player name we do not know, e.g. Someone added you to a session
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "Someone"
+msgstr "Someone"
 
 #: src/shuttlekaos/queries.ts
 msgid "Someone else changed this session. Check it and try again."
 msgstr "Someone else changed this session. Check it and try again."
-
-#: src/pages/board/MarkPaidModal.tsx
-msgid "Someone else may already have marked them as paid or deleted them."
-msgstr "Someone else may already have marked them as paid or deleted them."
 
 #: src/pages/shuttlekaos/BusyAlert.tsx
 msgid "Someone is busy elsewhere"
@@ -4420,10 +4463,18 @@ msgstr "Someone is busy elsewhere"
 msgid "Something in this session doesn't add up."
 msgstr "Something in this session doesn't add up."
 
+#: src/components/auth/UserMenu.tsx
+msgid "something new in ShuttleKaos"
+msgstr "something new in ShuttleKaos"
+
 #: src/components/auth/errors.ts
 #: src/pages/board/LoadError.tsx
 msgid "Something went wrong. Try again."
 msgstr "Something went wrong. Try again."
+
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "South America"
+msgstr "South America"
 
 #: src/pages/shuttlekaos/PairPicker.tsx
 msgid "Split up {names}"
@@ -4440,8 +4491,6 @@ msgid "Standings"
 msgstr "Standings"
 
 #. How it works, step 1
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/MembershipForm.tsx
 #: src/pages/shuttlekaos/home/HowItWorks.tsx
 msgid "Start"
 msgstr "Start"
@@ -4466,19 +4515,15 @@ msgstr "Start now"
 msgid "Start now?"
 msgstr "Start now?"
 
-#: src/pages/board/NewSeasonModal.tsx
-msgid "Start season {label}"
-msgstr "Start season {label}"
-
 #: src/pages/shuttlekaos/OpenSession.tsx
 msgid "Start when everyone's here."
 msgstr "Start when everyone's here."
 
-#. Table column: where a membership request stands, and who sent it
-#. Table column: whether the person has paid
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/MembershipList.tsx
-#: src/pages/board/PeopleList.tsx
+#. ShuttleKaos tab: your results and history. Keep it to one short word
+#: src/pages/shuttlekaos/home/HomeShell.tsx
+msgid "Stats"
+msgstr "Stats"
+
 #: src/pages/shuttlekaos/PublicSessions.tsx
 msgid "Status"
 msgstr "Status"
@@ -4586,6 +4631,16 @@ msgstr "Tap to serve again"
 msgid "Tap two players to pair them."
 msgstr "Tap two players to pair them."
 
+#. Notification to a player who reported a sports hall. hallName is the name of the hall
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "Thanks for the report. {hallName} is now disabled."
+msgstr "Thanks for the report. {hallName} is now disabled."
+
+#. Notification to a player who reported a sports hall. hallName is the name of the hall
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "Thanks for the report. {hallName} was taken off the list."
+msgstr "Thanks for the report. {hallName} was taken off the list."
+
 #: src/pages/events/EventPage.tsx
 msgid "Thanks to everyone who helped."
 msgstr "Thanks to everyone who helped."
@@ -4593,6 +4648,10 @@ msgstr "Thanks to everyone who helped."
 #: src/pages/contact/ContactSection.tsx
 msgid "Thanks, {name}!"
 msgstr "Thanks, {name}!"
+
+#: src/pages/shuttlekaos/halls/ReportHall.tsx
+msgid "Thanks. The club will take a look."
+msgstr "Thanks. The club will take a look."
 
 #: src/pages/contact/ContactSection.tsx
 msgid "That didn't go through"
@@ -4602,6 +4661,13 @@ msgstr "That didn't go through"
 msgid "That didn't work. Try again, or get a link by email."
 msgstr "That didn't work. Try again, or get a link by email."
 
+#: src/components/auth/shuttlekaos/friends.ts
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/pages/shuttlekaos/halls/labels.ts
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "That didn't work. Try again."
+msgstr "That didn't work. Try again."
+
 #: src/components/auth/errors.ts
 msgid "That email won't work. Try another one."
 msgstr "That email won't work. Try another one."
@@ -4609,10 +4675,6 @@ msgstr "That email won't work. Try another one."
 #: src/components/auth/errors.ts
 msgid "That link has expired. Get a new one below."
 msgstr "That link has expired. Get a new one below."
-
-#: src/memberships/queries.ts
-msgid "That membership is gone. Someone may have deleted it."
-msgstr "That membership is gone. Someone may have deleted it."
 
 #: src/pages/study/notfound/ideas/CourtOut.tsx
 msgid "That one landed out"
@@ -4634,9 +4696,18 @@ msgstr "That time has passed. Pick a later one."
 msgid "That was the last round. Time for the results!"
 msgstr "That was the last round. Time for the results!"
 
-#: src/memberships/queries.ts
-msgid "That's a lot of open requests! Wait for the board to answer first."
-msgstr "That's a lot of open requests! Wait for the board to answer first."
+#: src/components/auth/shuttlekaos/friends.ts
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "That's a lot of friend requests for one day. Try again tomorrow."
+msgstr "That's a lot of friend requests for one day. Try again tomorrow."
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "That's a lot of new halls for one day. Try again tomorrow."
+msgstr "That's a lot of new halls for one day. Try again tomorrow."
+
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "That's a lot of reports for one day. Try again tomorrow."
+msgstr "That's a lot of reports for one day. Try again tomorrow."
 
 #: src/shuttlekaos/queries.ts
 msgid "That's a lot of sessions for one day. Try again tomorrow."
@@ -4666,7 +4737,7 @@ msgstr "the board"
 #. Eyebrow above the page title: the club board
 #: src/data/news.ts
 #: src/pages/board/access/AccessPage.tsx
-#: src/pages/board/MembersPage.tsx
+#: src/pages/board/halls/HallsPage.tsx
 #: src/pages/board/visitors/VisitorsPage.tsx
 #: src/pages/board/volunteers/VolunteersPage.tsx
 #: src/pages/club/ClubPage.tsx
@@ -4681,10 +4752,6 @@ msgstr "The board applies any discounts after you sign up."
 msgid "The board is still writing this page"
 msgstr "The board is still writing this page"
 
-#: src/pages/join/JoinPage.tsx
-msgid "The board will confirm it and let you know about payment."
-msgstr "The board will confirm it and let you know about payment."
-
 #. Main menu
 #: src/components/layout/nav.ts
 msgid "The club"
@@ -4694,9 +4761,38 @@ msgstr "The club"
 msgid "The editor has its own login."
 msgstr "The editor has its own login."
 
+#. Used in place of the name of a sports hall we do not know
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "The hall"
+msgstr "The hall"
+
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "The hall can't be used right now."
+msgstr "The hall can't be used right now."
+
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "The hall is closed."
+msgstr "The hall is closed."
+
 #: src/pages/study/notfound/ideas/index.ts
 msgid "The hall scoreboard reads 4–04, fault."
 msgstr "The hall scoreboard reads 4–04, fault."
+
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "The hall was disabled as unsafe."
+msgstr "The hall was disabled as unsafe."
+
+#: src/pages/board/halls/HallsPage.tsx
+msgid "The halls players can pick in ShuttleKaos. Approve new ones and look at reports."
+msgstr "The halls players can pick in ShuttleKaos. Approve new ones and look at reports."
+
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
+msgid "The link may be wrong, or the account is gone."
+msgstr "The link may be wrong, or the account is gone."
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "The map search isn't answering. Try again."
+msgstr "The map search isn't answering. Try again."
 
 #: src/pages/shuttlekaos/labels.ts
 msgid "The match was already won. Drop the last game."
@@ -4714,6 +4810,11 @@ msgstr "The next 2 dates are always open for sign-up."
 msgid "The number of rounds follows the players."
 msgstr "The number of rounds follows the players."
 
+#. Starts a sentence in place of the organizer name, e.g. The organizer deleted a session
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "The organizer"
+msgstr "The organizer"
+
 #: src/pages/shuttlekaos/Fallbacks.tsx
 msgid "The organizer may have deleted it. Start your own instead!"
 msgstr "The organizer may have deleted it. Start your own instead!"
@@ -4722,13 +4823,9 @@ msgstr "The organizer may have deleted it. Start your own instead!"
 msgid "The points don't add up to the match total."
 msgstr "The points don't add up to the match total."
 
-#: src/pages/board/MembershipForm.tsx
-msgid "The price can't be below 0"
-msgstr "The price can't be below 0"
-
-#: src/pages/board/MembershipList.tsx
-msgid "The request from {name} is open again"
-msgstr "The request from {name} is open again"
+#: src/pages/shuttlekaos/SessionMenu.tsx
+msgid "The session disappears from your history."
+msgstr "The session disappears from your history."
 
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "The session disappears from your history. The organizer keeps the scores."
@@ -4759,13 +4856,13 @@ msgstr "Theme"
 msgid "Theme: {0}"
 msgstr "Theme: {0}"
 
-#: src/pages/board/NewSeasonModal.tsx
-msgid "There's no one in {fromLabel} to copy."
-msgstr "There's no one in {fromLabel} to copy."
-
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "These people are on a shift that was removed in Sanity."
 msgstr "These people are on a shift that was removed in Sanity."
+
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "This closes the open reports on <0>{name}</0> and tells the people who sent them. The hall stays as it is."
+msgstr "This closes the open reports on <0>{name}</0> and tells the people who sent them. The hall stays as it is."
 
 #: src/pages/events/EventPage.tsx
 msgid "This event is over"
@@ -4775,13 +4872,26 @@ msgstr "This event is over"
 msgid "This group has a waiting list. The board lets you know when there is a spot."
 msgstr "This group has a waiting list. The board lets you know when there is a spot."
 
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "This hall is no longer listed."
+msgstr "This hall is no longer listed."
+
 #: src/pages/training/TrainingPage.tsx
 msgid "This is an earlier season. Times may have changed since."
 msgstr "This is an earlier season. Times may have changed since."
 
+#. Note on your own player profile
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "This is how others see you."
+msgstr "This is how others see you."
+
 #: src/pages/shuttlekaos/LinkPlayers.tsx
 msgid "This is me"
 msgstr "This is me"
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "This is the name everyone sees."
+msgstr "This is the name everyone sees."
 
 #: src/components/auth/errors.ts
 msgid "This login isn't switched on yet."
@@ -4790,6 +4900,10 @@ msgstr "This login isn't switched on yet."
 #: src/pages/study/notfound/ideas/KeepItUp.tsx
 msgid "This page is out of play. Keep the shuttle up while you're here, or head back to the club."
 msgstr "This page is out of play. Keep the shuttle up while you're here, or head back to the club."
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "This place can't be used."
+msgstr "This place can't be used."
 
 #: src/pages/shuttlekaos/home/ActionModal.tsx
 msgid "This removes {title} for everyone, including the players' history. This can't be undone."
@@ -4845,6 +4959,7 @@ msgid "Time slot"
 msgstr "Time slot"
 
 #: src/pages/shuttlekaos/Fallbacks.tsx
+#: src/pages/shuttlekaos/halls/CanceledSession.tsx
 msgid "To ShuttleKaos"
 msgstr "To ShuttleKaos"
 
@@ -4868,7 +4983,12 @@ msgstr "Too many emails for now. Try again later."
 msgid "Too many tries. Try again in a bit."
 msgstr "Too many tries. Try again in a bit."
 
-#. Stats tile detail: share of sessions you finished top 3, e.g. Top 3 in 48%
+#. Under the rankings list when it is cut off, e.g. Top 100 of 240 players
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "Top {shown} of {total} players"
+msgstr "Top {shown} of {total} players"
+
+#. Stats tile detail: share of sessions the player finished top 3, e.g. Top 3 in 48%
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Top 3 in {podiumShare}"
 msgstr "Top 3 in {podiumShare}"
@@ -4886,7 +5006,6 @@ msgstr "Top pages"
 msgid "Topic"
 msgstr "Topic"
 
-#: src/pages/board/MembersOverview.tsx
 #: src/pages/membership/MembershipPage.tsx
 msgid "Total"
 msgstr "Total"
@@ -4900,8 +5019,8 @@ msgstr "Total points"
 msgid "Total points per match"
 msgstr "Total points per match"
 
-#. Heading for your stats tiles
-#: src/pages/shuttlekaos/StatsPage.tsx
+#. Heading for a player's stats tiles
+#: src/pages/shuttlekaos/MyStats.tsx
 msgid "Totals"
 msgstr "Totals"
 
@@ -4967,11 +5086,14 @@ msgstr "Try a session"
 msgid "Try a style"
 msgstr "Try a style"
 
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 #: src/components/auth/UserMenu.tsx
 #: src/components/events/ShiftBoard.tsx
 #: src/components/layout/RouteFallbacks.tsx
 #: src/pages/board/LoadError.tsx
 #: src/pages/contact/ContactSection.tsx
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
 msgid "Try again"
 msgstr "Try again"
 
@@ -4988,6 +5110,10 @@ msgstr "Try another category, or see all the news."
 msgid "Two players have the same name. Make them different."
 msgstr "Two players have the same name. Make them different."
 
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Type at least {MIN_PLACE_QUERY} letters to search."
+msgstr "Type at least {MIN_PLACE_QUERY} letters to search."
+
 #: src/pages/shuttlekaos/home/HowItWorks.tsx
 msgid "Type the score after each match. Standings update live for everyone."
 msgstr "Type the score after each match. Standings update live for everyone."
@@ -4995,11 +5121,6 @@ msgstr "Type the score after each match. Standings update live for everyone."
 #: src/pages/study/notfound/ideas/Scoreboard.tsx
 msgid "Umpire"
 msgstr "Umpire"
-
-#. Button: undo declining a membership request
-#: src/pages/board/MembershipList.tsx
-msgid "Undo decline"
-msgstr "Undo decline"
 
 #: src/pages/shuttlekaos/PlaySession.tsx
 msgid "Undo round"
@@ -5009,14 +5130,11 @@ msgstr "Undo round"
 msgid "Unlink {name}"
 msgstr "Unlink {name}"
 
-#. People filter: still owes money
-#: src/pages/board/MembersPage.tsx
-msgid "Unpaid"
-msgstr "Unpaid"
-
-#: src/components/auth/MyMemberships.tsx
-msgid "Until {until}"
-msgstr "Until {until}"
+#. Why a sports hall was reported or disabled
+#. Why a sports hall was reported or disabled
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "Unsafe"
+msgstr "Unsafe"
 
 #: src/pages/shuttlekaos/SettingsForm.tsx
 #: src/pages/shuttlekaos/SettingsSummary.tsx
@@ -5080,11 +5198,6 @@ msgstr "Views per day"
 msgid "Views per month"
 msgstr "Views per month"
 
-#. Payment method: the Norwegian mobile payment app
-#: src/pages/board/format.ts
-msgid "Vipps"
-msgstr "Vipps"
-
 #: src/pages/membership/MembershipPage.tsx
 msgid "Vipps number {vipps}"
 msgstr "Vipps number {vipps}"
@@ -5128,6 +5241,16 @@ msgstr "W"
 msgid "Wait a few seconds and try again."
 msgstr "Wait a few seconds and try again."
 
+#. Badge: a player added this sports hall and the board has not looked at it yet
+#: src/pages/board/halls/HallList.tsx
+msgid "Waiting"
+msgstr "Waiting"
+
+#. Badge on a sports hall that a player added and the club has not approved yet
+#: src/pages/shuttlekaos/LocationPicker.tsx
+msgid "Waiting for approval"
+msgstr "Waiting for approval"
+
 #. A training group takes new players only from a waiting list
 #: src/components/training/GroupStatusBadge.tsx
 msgid "Waiting list"
@@ -5146,10 +5269,6 @@ msgstr "Want a shift?"
 msgid "Want to back badminton at Bygdøhus? We’d love to hear from you."
 msgstr "Want to back badminton at Bygdøhus? We’d love to hear from you."
 
-#: src/pages/membership/MyMembershipPage.tsx
-msgid "Want to change or end a membership? <0>Write to the board</0>."
-msgstr "Want to change or end a membership? <0>Write to the board</0>."
-
 #: src/pages/events/EventPage.tsx
 msgid "Want to help?"
 msgstr "Want to help?"
@@ -5162,6 +5281,10 @@ msgstr "Want to sponsor the club?"
 msgid "Watch"
 msgstr "Watch"
 
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
+msgid "We can't find this player"
+msgstr "We can't find this player"
+
 #: src/components/auth/errors.ts
 msgid "We can't send email to that address yet."
 msgstr "We can't send email to that address yet."
@@ -5170,9 +5293,23 @@ msgstr "We can't send email to that address yet."
 msgid "We checked the replay: this page is past the baseline. It may have moved, or the link has a typo."
 msgstr "We checked the replay: this page is past the baseline. It may have moved, or the link has a typo."
 
+#. Notification to a player who reported a sports hall. hallName is the name of the hall
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "We checked your report of {hallName}."
+msgstr "We checked your report of {hallName}."
+
+#. Notification to a player who reported a sports hall. The hall stays in use
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "We checked your report of {hallName}. The hall stays open."
+msgstr "We checked your report of {hallName}. The hall stays open."
+
 #: src/components/layout/RouteFallbacks.tsx
 msgid "We could not load the page. Check your connection and try again."
 msgstr "We could not load the page. Check your connection and try again."
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "We couldn't find that place again. Search once more."
+msgstr "We couldn't find that place again. Search once more."
 
 #: src/components/auth/avatar.ts
 msgid "We couldn't open that photo. Try another one."
@@ -5199,14 +5336,17 @@ msgstr "Week {0}"
 msgid "Weekday"
 msgstr "Weekday"
 
-#. Session repeat option
-#: src/pages/shuttlekaos/labels.ts
-msgid "Weekly"
-msgstr "Weekly"
+#: src/pages/shuttlekaos/SettingsForm.tsx
+msgid "Weekdays"
+msgstr "Weekdays"
 
 #: src/pages/training/TrainingPage.tsx
 msgid "Weekly schedule"
 msgstr "Weekly schedule"
+
+#: src/pages/shuttlekaos/SettingsForm.tsx
+msgid "Weeks between dates"
+msgstr "Weeks between dates"
 
 #. Greeting when we don't know your name
 #: src/pages/shuttlekaos/home/PlayPage.tsx
@@ -5225,6 +5365,10 @@ msgstr "What to bring"
 #: src/pages/club/sections.tsx
 msgid "What we store about you, why, and who helps us keep it."
 msgstr "What we store about you, why, and who helps us keep it."
+
+#: src/pages/shuttlekaos/halls/ReportHall.tsx
+msgid "What's wrong with {hall}?"
+msgstr "What's wrong with {hall}?"
 
 #: src/components/auth/NameModal.tsx
 msgid "What's your name?"
@@ -5251,13 +5395,13 @@ msgstr "Which one is you?"
 msgid "Who can join"
 msgstr "Who can join"
 
-#: src/pages/board/MembersPage.tsx
-msgid "Who has a membership, and who still needs to pay."
-msgstr "Who has a membership, and who still needs to pay."
-
 #: src/pages/join/JoinPage.tsx
 msgid "Who is joining?"
 msgstr "Who is joining?"
+
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Who sees my ranking and stats"
+msgstr "Who sees my ranking and stats"
 
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "Who to find"
@@ -5277,7 +5421,7 @@ msgstr "Width"
 msgid "Winner"
 msgstr "Winner"
 
-#. Stats tile: sessions you finished first
+#. Stats tile: sessions the player finished first
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Wins"
 msgstr "Wins"
@@ -5290,6 +5434,11 @@ msgstr "With coach"
 #: src/pages/shuttlekaos/labels.ts
 msgid "Won"
 msgstr "Won"
+
+#. Rankings level: every player
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "World"
+msgstr "World"
 
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Write a message"
@@ -5309,9 +5458,16 @@ msgstr "Write at least a short sentence"
 msgid "Write to the board"
 msgstr "Write to the board"
 
+#. Why a sports hall was reported
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "Wrong place on the map"
+msgstr "Wrong place on the map"
+
+#. Label for the rankings year picker
 #: src/components/training/TrainingSchedule.tsx
 #: src/pages/events/EventsPage.tsx
 #: src/pages/news/NewsPage.tsx
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
 msgid "Year"
 msgstr "Year"
 
@@ -5327,13 +5483,15 @@ msgstr "Yes. Children can start with a trial membership, and adults can drop in.
 msgid "You"
 msgstr "You"
 
-#: src/memberships/queries.ts
-msgid "You already asked for this one. The board will get back to you."
-msgstr "You already asked for this one. The board will get back to you."
+#. Notification. actor is a player name
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "You and {actor} are now friends"
+msgstr "You and {actor} are now friends"
 
-#: src/pages/join/JoinPage.tsx
-msgid "You already have this one this season."
-msgstr "You already have this one this season."
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "You can add each other again later."
+msgstr "You can add each other again later."
 
 #: src/pages/club/sections.tsx
 msgid "You can also talk to a board member you trust."
@@ -5359,6 +5517,11 @@ msgstr "You helped"
 msgid "You helped out"
 msgstr "You helped out"
 
+#. Shown after the player took themselves off a session
+#: src/pages/shuttlekaos/notifications/actions.tsx
+msgid "You left"
+msgstr "You left"
+
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "You left the session."
 msgstr "You left the session."
@@ -5377,6 +5540,14 @@ msgstr "You: #{rank}, {points} pts"
 msgid "You're already playing in another session. Leave that one first."
 msgstr "You're already playing in another session. Leave that one first."
 
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "You're hidden from rankings, and your stats are private."
+msgstr "You're hidden from rankings, and your stats are private."
+
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "You're hidden from rankings. You can change that in your account menu."
+msgstr "You're hidden from rankings. You can change that in your account menu."
+
 #: src/components/events/ShiftBoard.tsx
 msgid "You're in"
 msgstr "You're in"
@@ -5384,6 +5555,10 @@ msgstr "You're in"
 #: src/pages/shuttlekaos/OpenSession.tsx
 msgid "You're in! The organizer starts when everyone's here."
 msgstr "You're in! The organizer starts when everyone's here."
+
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "You're not on this list yet."
+msgstr "You're not on this list yet."
 
 #: src/pages/shuttlekaos/home/ActionModal.tsx
 #: src/pages/shuttlekaos/SessionMenu.tsx
@@ -5402,21 +5577,13 @@ msgstr "You're the only admin. Add another admin first."
 msgid "Your account"
 msgstr "Your account"
 
-#: src/pages/join/JoinPage.tsx
-msgid "Your child’s name"
-msgstr "Your child’s name"
-
 #: src/pages/club/sections.tsx
 msgid "Your data"
 msgstr "Your data"
 
-#: src/components/auth/MyMemberships.tsx
-msgid "Your memberships"
-msgstr "Your memberships"
-
-#: src/pages/membership/MyMembershipPage.tsx
-msgid "Your memberships and requests, all in one spot."
-msgstr "Your memberships and requests, all in one spot."
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+msgid "Your friends didn't load."
+msgstr "Your friends didn't load."
 
 #: src/pages/contact/ContactSection.tsx
 msgid "Your message is on its way to the board."
@@ -5430,9 +5597,11 @@ msgstr "Your name"
 msgid "Your pick"
 msgstr "Your pick"
 
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Your ShuttleKaos settings didn't load."
+msgstr "Your ShuttleKaos settings didn't load."
+
 #. Browser tab title for your ShuttleKaos stats
-#. ShuttleKaos tab: your results and history
-#: src/pages/shuttlekaos/home/HomeShell.tsx
 #: src/pages/shuttlekaos/StatsPage.tsx
 msgid "Your stats"
 msgstr "Your stats"

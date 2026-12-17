@@ -4,8 +4,8 @@ import type { FC } from 'react';
 
 import { accessErrorMessage, useRevokeAdmin } from '~/access/queries';
 import { ConfirmActions } from '~/components/ui';
-import type { BoardProfile } from '~/memberships/model';
 import { notifyDone } from '~/pages/board/format';
+import type { BoardProfile } from '~/supabase/profile';
 
 const RemoveConfirm: FC<{ admin: BoardProfile; onDone: () => void }> = ({ admin, onDone }) => {
   const { i18n, t } = useLingui();

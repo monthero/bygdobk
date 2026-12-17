@@ -28,12 +28,9 @@ export const TopicId = z.enum([
   'board',
   'privacy',
   'images',
-  'memberships',
-  'newSeason',
-  'markPaid',
-  'reminders',
   'volunteers',
   'printShifts',
+  'halls',
   'boardAccess',
   'visitors',
 ]);
@@ -483,7 +480,7 @@ export const HELP_TOPICS: Record<TopicId, HelpTopic> = {
         'For rabatter: åpne «Discounts», trykk «+» og skriv «Title» og «Text». De vises under «Rabatter og hjelp».',
       ],
       tips: [
-        'Prisen lagres i forespørselen når noen melder seg inn. Endrer du prisen senere, gjelder det bare nye forespørsler.',
+        'Prisene her er bare til visning. Det folk faktisk betaler, settes opp i medlemssystemet. Hold dem like.',
         'For «Drop-in (pay per visit)» viser siden Vipps-nummeret i stedet for en total.',
       ],
     },
@@ -503,7 +500,7 @@ export const HELP_TOPICS: Record<TopicId, HelpTopic> = {
         'For discounts: open “Discounts”, click “+” and write the “Title” and “Text”. They show under “Discounts and help”.',
       ],
       tips: [
-        'The price is saved in the request when someone joins. If you change the price later, only new requests get it.',
+        'The prices here are only shown on the site. What people actually pay is set up in the member system. Keep them the same.',
         'For “Drop-in (pay per visit)”, the website shows the Vipps number instead of a total.',
       ],
     },
@@ -584,6 +581,9 @@ export const HELP_TOPICS: Record<TopicId, HelpTopic> = {
         '«Map link» er valgfri. Uten den åpner siden adressen i kartappen til den som besøker.',
         '«Organization number» skriver du slik: 993 621 358.',
         '«Whistleblowing link» vises på klubbsiden, der medlemmer kan varsle utenfor klubben.',
+        'Under «Spond group code» skriver du koden folk bruker for å be om å bli med i klubbens gruppe i Spond. Den vises på treningssiden.',
+        'Under «Member system» limer du inn lenkene til klubbens medlemssystem (i dag IdrettenOnline). «Sign-up link» er der nye medlemmer melder seg inn. Knappen på «Bli medlem» går dit.',
+        '«My membership link» er der medlemmer ser og betaler medlemskapet sitt. «Member admin link» er der styret har medlemslisten. Den vises bare for administratorer.',
         'Trykk «Publish».',
       ],
       tips: ['Tomme felt skjules på siden.'],
@@ -599,8 +599,10 @@ export const HELP_TOPICS: Record<TopicId, HelpTopic> = {
         '“Map link” is optional. Without it, the site opens the address in the visitor’s map app.',
         'Write the “Organization number” like this: 993 621 358.',
         '“Whistleblowing link” shows on the club page, where members can report problems outside the club.',
+        'In “Spond group code”, enter the code people use to ask to join the club’s group in Spond. It shows on the training page.',
+        'Under “Member system”, paste the links to the club’s member system (today IdrettenOnline). “Sign-up link” is where new members join. The button on “Join the club” goes there.',
+        '“My membership link” is where members see and pay their membership. “Member admin link” is where the board keeps the member list. Only admins see it.',
         'Click “Publish”.',
-        'Under «Spond group code» skriver du koden folk bruker for å be om å bli med i klubbens gruppe i Spond. Den vises på treningssiden.',
       ],
       tips: ['Empty fields are hidden on the site.'],
     },
@@ -616,7 +618,6 @@ export const HELP_TOPICS: Record<TopicId, HelpTopic> = {
         '«Bank account number» er valgfritt. Det vises i steget «Pay» på medlemskapssiden.',
         '«How to pay» er teksten i steget «Pay». Skriv den på engelsk, og gjerne på norsk.',
         'Trykk «Publish».',
-        'In “Spond group code”, enter the code people use to ask to join the club’s group in Spond. It shows on the training page.',
       ],
       tips: [],
     },
@@ -682,7 +683,7 @@ export const HELP_TOPICS: Record<TopicId, HelpTopic> = {
       ],
       tips: [
         'Er gruppen full, kan ingen velge den på innmeldingssiden. Treningssiden viser «Spør om plass» i stedet.',
-        'Med venteliste kan folk fortsatt sende forespørsel. De får vite at gruppen har venteliste.',
+        'Med venteliste kan folk fortsatt velge gruppen. De får vite at gruppen har venteliste.',
       ],
     },
     en: {
@@ -699,7 +700,7 @@ export const HELP_TOPICS: Record<TopicId, HelpTopic> = {
       ],
       tips: [
         'When a group is full, nobody can pick it on the join page. The training page shows “Ask about a spot” instead.',
-        'With a waiting list, people can still send a request. They are told the group has a waiting list.',
+        'With a waiting list, people can still pick the group. They are told the group has a waiting list.',
       ],
     },
   },
@@ -824,146 +825,6 @@ export const HELP_TOPICS: Record<TopicId, HelpTopic> = {
       ],
     },
   },
-  [TopicId.enum.memberships]: {
-    area: HelpArea.enum.site,
-    nb: {
-      title: 'Medlemskap og betaling',
-      intro:
-        'Medlemmer og betaling styrer du på nettsiden, ikke i Studio. Åpne kontomenyen og trykk «Styresider». Da kommer du rett til «Medlemskap».',
-      steps: [
-        'Når noen melder seg inn på «Bli medlem», havner forespørselen under «Forespørsler».',
-        'Trykk «Godkjenn» for å gjøre personen til medlem, eller «Avslå». Avslåtte finner du med «Vis avslåtte». Der kan du trykke «Angre avslag».',
-        'Under «Medlemmer» ser du alle med konto, og alle som har et medlemskap. Velg sesong øverst. Med «Alle», «Betalt», «Ubetalt», «Venter» og «Uten medlemskap» ser du bare dem du trenger.',
-        'Trykk på en person for å se medlemskapene deres, også barnas. Har noen konto, men ikke medlemskap, trykker du «Legg til». E-posten er allerede fylt ut.',
-        'Når noen har betalt, trykk «Marker som betalt». Velg «Betalt dato» og «Betalt med», for eksempel Vipps eller bankoverføring. Har mange betalt? Se «Marker mange som betalt».',
-        'Med «Legg til medlemskap» legger du inn noen selv, for eksempel et barn uten konto. Blyanten endrer, søppelbøtta sletter.',
-        '«Oversikt» viser antall medlemmer, hvor mange som har betalt, og hvor mye som er innbetalt per type. «Vis hvem» viser dem som ikke har betalt.',
-        '«Last ned regneark» lagrer medlemmene i sesongen som en fil du kan åpne i Excel.',
-      ],
-      tips: [
-        'Et blått tall på profilbildet ditt viser hvor mange forespørsler som venter. Samme tall står på «Styresider» og på «Medlemskap».',
-        'Linjen øverst på alle styresidene bytter mellom «Medlemskap», «Frivillige», «Styretilgang» og «Besøkende».',
-        'Søk på navn eller e-post for å finne noen raskt.',
-        'Åpne en person for å se hvem som la til, godkjente, markerte som betalt og sist endret hvert medlemskap. Merket «Styret» betyr at e-posten til personen står i «Board members» i Studio. Står det «styret» uten navn, skjedde det før vi begynte å lagre navn.',
-      ],
-    },
-    en: {
-      title: 'Members and payments',
-      intro:
-        'You handle members and payments on the website, not in the Studio. Open the account menu and click “Board pages”. It opens “Memberships”.',
-      steps: [
-        'When someone joins on “Join the club”, the request shows under “Requests”.',
-        'Click “Approve” to make them a member, or “Decline”. Find declined ones with “Show declined”. There you can click “Undo decline”.',
-        'Under “Members” you see everyone with an account, and everyone with a membership. Pick the season at the top. Use “All”, “Paid”, “Unpaid”, “Requested” and “No membership” to show only the people you need.',
-        'Click a person to see their memberships, including their children’s. If someone has an account but no membership, click “Add”. Their email is already filled in.',
-        'When someone has paid, click “Mark as paid”. Pick “Paid on” and “Paid with”, for example Vipps or bank transfer. Many people paid? See “Mark many as paid”.',
-        'With “Add membership” you add someone yourself, for example a child without an account. The pencil edits, the trash can deletes.',
-        '“Overview” shows how many members there are, how many have paid, and how much came in per plan. “Show who” lists the ones who have not paid.',
-        '“Download spreadsheet” saves the season’s members as a file you can open in Excel.',
-      ],
-      tips: [
-        'A blue number on your profile picture shows how many requests are waiting. The same number shows on “Board pages” and on “Memberships”.',
-        'The bar at the top of every board page switches between “Memberships”, “Volunteers”, “Board access” and “Visitors”.',
-        'Search by name or email to find someone fast.',
-        'Open a person to see who added, approved, marked as paid and last changed each membership. The “Board” tag means the person’s email is in “Board members” in the Studio. “the board” without a name means it happened before names were saved.',
-      ],
-    },
-  },
-  [TopicId.enum.newSeason]: {
-    area: HelpArea.enum.site,
-    nb: {
-      title: 'Start en ny sesong',
-      intro: 'Kopier medlemmene fra forrige sesong, så slipper du å legge inn alle på nytt.',
-      steps: [
-        'Gå til «Medlemskap» og velg den nye sesongen i «Sesong» øverst.',
-        'Trykk pilen ved «Legg til medlemskap» og velg «Kopier medlemmer fra …». Er sesongen tom, finner du samme knapp under fanene.',
-        'Sjekk tallene: hvor mange som blir lagt til, og hvem som allerede er med.',
-        'Trykk «Kopier … medlemskap».',
-      ],
-      tips: [
-        'Alle starter som ikke betalt, til dagens priser.',
-        'Drop-in og prøvemedlemskap blir ikke kopiert.',
-        'Har noen allerede samme medlemskap i den nye sesongen, hoppes de over.',
-      ],
-    },
-    en: {
-      title: 'Start a new season',
-      intro: 'Copy the members from last season, so you don’t have to add everyone again.',
-      steps: [
-        'Go to “Memberships” and pick the new season in “Season” at the top.',
-        'Click the arrow next to “Add membership” and pick “Copy members from …”. If the season is empty, the same button is under the tabs.',
-        'Check the numbers: how many will be added, and who is already in.',
-        'Click “Copy … memberships”.',
-      ],
-      tips: [
-        'Everyone starts as not paid, at today’s prices.',
-        'Drop-ins and trials are not copied.',
-        'If someone already has the same plan in the new season, they are skipped.',
-      ],
-    },
-  },
-  [TopicId.enum.markPaid]: {
-    area: HelpArea.enum.site,
-    nb: {
-      title: 'Marker mange som betalt',
-      intro: 'Har mange betalt, kan du markere dem på én gang.',
-      steps: [
-        'Gå til fanen «Medlemmer» på «Medlemskap». Velg «Ubetalt» for å se bare dem som ikke har betalt.',
-        'Kryss av ved dem som har betalt, eller kryss av «Velg alle … ubetalte» øverst.',
-        'Trykk «Marker … som betalt» i linjen nederst.',
-        'Velg «Betalt dato» og «Betalt med». Trykk «Marker … som betalt» for å lagre.',
-      ],
-      tips: [
-        'Bare ubetalte medlemskap kan krysses av.',
-        '«Fjern valg» i linjen nederst fjerner alle kryssene.',
-        'Ble noen ikke lagret, står navnene deres under «Ikke markert som betalt». Kanskje noen andre har gjort det allerede.',
-      ],
-    },
-    en: {
-      title: 'Mark many as paid',
-      intro: 'If many people have paid, you can mark them all at once.',
-      steps: [
-        'Open the “Members” tab on “Memberships”. Pick “Unpaid” to see only the people who have not paid.',
-        'Tick the people who paid, or tick “Select all … unpaid” at the top.',
-        'Click “Mark … as paid” in the bar at the bottom.',
-        'Pick “Paid on” and “Paid with”. Click “Mark … as paid” to save.',
-      ],
-      tips: [
-        'You can only tick memberships that are not paid.',
-        '“Clear” in the bar at the bottom removes all the ticks.',
-        'If some didn’t save, their names show under “Not marked as paid”. Someone else may have done it already.',
-      ],
-    },
-  },
-  [TopicId.enum.reminders]: {
-    area: HelpArea.enum.site,
-    nb: {
-      title: 'Purr på betaling',
-      intro: 'Send én e-post til alle som ikke har betalt.',
-      steps: [
-        'Gå til fanen «Medlemmer» på «Medlemskap» og velg «Ubetalt».',
-        'Trykk «Kopier … e-postadresser».',
-        'Lim dem inn i Bcc-feltet i e-posten din. Da ser ikke mottakerne hverandres adresser.',
-      ],
-      tips: [
-        'De uten konto er ikke med. Under knappen står det hvor mange det gjelder. Kontakt dem på en annen måte.',
-        'Fra «Oversikt» kommer du rett hit med «Vis hvem».',
-      ],
-    },
-    en: {
-      title: 'Remind unpaid members',
-      intro: 'Send one email to everyone who has not paid.',
-      steps: [
-        'Open the “Members” tab on “Memberships” and pick “Unpaid”.',
-        'Click “Copy … emails”.',
-        'Paste them into the Bcc field of your email. Then people don’t see each other’s addresses.',
-      ],
-      tips: [
-        'People without an account are not included. Under the button it says how many. Reach them another way.',
-        'From “Overview”, “Show who” takes you straight here.',
-      ],
-    },
-  },
   [TopicId.enum.volunteers]: {
     area: HelpArea.enum.site,
     nb: {
@@ -1032,6 +893,53 @@ export const HELP_TOPICS: Record<TopicId, HelpTopic> = {
       ],
     },
   },
+  [TopicId.enum.halls]: {
+    area: HelpArea.enum.site,
+    nb: {
+      title: 'ShuttleKaos-haller',
+      intro:
+        'Hallene spillerne kan velge i ShuttleKaos. Spillerne legger til nye haller selv. Her godkjenner du dem og ser på rapporter.',
+      steps: [
+        'Åpne kontomenyen, trykk «Styresider» og velg «ShuttleKaos-haller» i linjen øverst. Et tall ved «ShuttleKaos-haller» viser hvor mange haller som må sjekkes.',
+        '«Må sjekkes» viser haller som venter på godkjenning og haller med åpne rapporter. «Alle» viser alle hallene. «Deaktivert eller skjult» viser dem spillerne ikke kan velge.',
+        'En hall en spiller har lagt til, har merket «Venter». Trykk på adressen for å se stedet på kartet. Trykk «Godkjenn» for å la alle bruke hallen, eller «Avvis» for å skjule den.',
+        'En rapportert hall viser de åpne rapportene: årsaken, notatet, hvem som rapporterte og når.',
+        'Trenger du ikke å endre noe, trykk «Lukk rapportene». Du kan skrive et notat som lagres sammen med rapportene. Hallen blir som den er.',
+        'For å stoppe bruken av en hall trykker du «Deaktiver». Velg en årsak («Utrygg», «Stengt» eller «Annet») og bekreft med «Deaktiver».',
+        'For å ta en hall ut av listen uten å avlyse noe trykker du «Skjul».',
+        'For å ta i bruk en skjult eller deaktivert hall igjen trykker du «Aktiver igjen».',
+      ],
+      tips: [
+        'Når du deaktiverer en hall, avlyses de kommende øktene der, og spillerne får beskjed. Vinduet viser hvor mange økter det gjelder før du bekrefter.',
+        'Fram til du godkjenner en hall, er det bare spilleren som la den til, som kan bruke den.',
+        'Når du lukker rapportene, skjuler eller deaktiverer en hall, får de som rapporterte beskjed.',
+        'Ved hver hall står det hvem som la den til, når, og hvor mange kommende økter den har.',
+        'Søkefeltet vises når det er 8 haller eller flere.',
+      ],
+    },
+    en: {
+      title: 'ShuttleKaos halls',
+      intro:
+        'The halls players can pick in ShuttleKaos. Players add new halls themselves. Here you approve them and look at reports.',
+      steps: [
+        'Open the account menu, click “Board pages” and pick “ShuttleKaos halls” in the bar at the top. A number next to “ShuttleKaos halls” shows how many halls need review.',
+        '“Needs review” lists halls that wait for approval and halls with open reports. “All” shows every hall. “Disabled or hidden” shows the ones players can’t pick.',
+        'A hall a player added has the badge “Waiting”. Click the address to see the place on the map. Click “Approve” to let everyone use the hall, or “Reject” to hide it.',
+        'A reported hall shows its open reports: the reason, the note, who reported it and when.',
+        'If nothing needs to change, click “Dismiss reports”. You can write a note that is saved with the reports. The hall stays as it is.',
+        'To stop a hall from being used, click “Disable”. Pick a reason (“Unsafe”, “Closed” or “Other”) and confirm with “Disable”.',
+        'To take a hall out of the list without canceling anything, click “Hide”.',
+        'To bring back a hidden or disabled hall, click “Enable again”.',
+      ],
+      tips: [
+        'Disabling a hall cancels the upcoming sessions there and tells the players. The window shows how many sessions that is before you confirm.',
+        'Until you approve a hall, only the player who added it can use it.',
+        'When you dismiss the reports, hide or disable a hall, the people who reported it get a notice.',
+        'Each hall shows who added it, when, and how many upcoming sessions it has.',
+        'The search field shows up when there are 8 halls or more.',
+      ],
+    },
+  },
   [TopicId.enum.boardAccess]: {
     area: HelpArea.enum.site,
     nb: {
@@ -1045,7 +953,7 @@ export const HELP_TOPICS: Record<TopicId, HelpTopic> = {
       ],
       tips: [
         'Du kan ikke fjerne deg selv. Be en annen administrator gjøre det. Det må alltid være minst én administrator.',
-        'Den som fjernes, beholder kontoen og medlemskapene sine.',
+        'Den som fjernes, beholder kontoen sin.',
         'Studio har sin egen innlogging. En ny administrator må også inviteres i Sanity for å redigere innholdet.',
         'Under hver administrator står det når de fikk tilgang og hvem som ga den. Administratorer fra før dette ble lagt til, har ingen slik linje.',
         'Administrator og styret er ikke det samme. Administratorer kan åpne styresidene. Hvem som er i styret, står i «Board members» i Studio.',
@@ -1062,7 +970,7 @@ export const HELP_TOPICS: Record<TopicId, HelpTopic> = {
       ],
       tips: [
         'You can’t remove yourself. Ask another admin to do it. There must always be at least one admin.',
-        'People you remove keep their account and memberships.',
+        'People you remove keep their account.',
         'The Studio has its own login. A new admin must also be invited in Sanity to edit the content.',
         'Under each admin you see when they got access and who gave it. Admins from before this was added have no such line.',
         'Admin and board are not the same. Admins can open the board pages. Who is on the board is set in “Board members” in the Studio.',

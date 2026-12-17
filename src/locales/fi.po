@@ -16,6 +16,16 @@ msgstr "”Haluamme, että mahdollisimman moni nauttii sulkapallosta!”"
 msgid "{0, plural, one {# admin} other {# admins}}"
 msgstr "{0, plural, one {# ylläpitäjä} other {# ylläpitäjää}}"
 
+#. placeholder {0}: Math.max(MIN_RANKED_MATCHES - matches, 1)
+#: src/pages/shuttlekaos/profile/RatingTile.tsx
+msgid "{0, plural, one {# more match to get a rating} other {# more matches to get a rating}}"
+msgstr "{0, plural, one {Vielä # ottelu, niin saat vahvuusluvun} other {Vielä # ottelua, niin saat vahvuusluvun}}"
+
+#. placeholder {0}: hall.reports.length
+#: src/pages/board/halls/HallList.tsx
+msgid "{0, plural, one {# open report} other {# open reports}}"
+msgstr "{0, plural, one {# avoin ilmoitus} other {# avointa ilmoitusta}}"
+
 #. placeholder {0}: hits.length
 #: src/pages/news/NewsPage.tsx
 msgid "{0, plural, one {# post matches} other {# posts match}}"
@@ -26,17 +36,17 @@ msgstr "{0, plural, one {# julkaisu vastaa hakua} other {# julkaisua vastaa haku
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# julkaisu} other {# julkaisua}}"
 
-#. placeholder {0}: requests.length
-#: src/pages/board/MembersPage.tsx
-msgid "{0, plural, one {# request} other {# requests}}"
-msgstr "{0, plural, one {# hakemus} other {# hakemusta}}"
-
 #. placeholder {0}: guess.rounds
 #: src/pages/shuttlekaos/SettingsSummary.tsx
 msgid "{0, plural, one {# round} other {# rounds}}, about {perRound} each"
 msgstr "{0, plural, one {# kierros} other {# kierrosta}}, noin {perRound} kukin"
 
-#. Heading for your latest match results
+#. placeholder {0}: hall.upcomingSessions
+#: src/pages/board/halls/HallList.tsx
+msgid "{0, plural, one {# upcoming session} other {# upcoming sessions}}"
+msgstr "{0, plural, one {# tuleva sessio} other {# tulevaa sessiota}}"
+
+#. Heading for a player's latest match results
 #. placeholder {0}: matches.length
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "{0, plural, one {Last match} other {Last # matches}}"
@@ -58,37 +68,39 @@ msgstr "{0, plural, one {Kumppanimme} other {Kumppanimme}}"
 msgid "{0} + {1} per visit"
 msgstr "{0} + {1} / kerta"
 
-#. Badge: amount this person still owes
-#. placeholder {0}: kr(unpaidNok)
-#: src/pages/board/PeopleList.tsx
-msgid "{0} not paid"
-msgstr "{0} maksamatta"
-
 #. placeholder {0}: kr(p.perVisit)
 #: src/pages/membership/MembershipPage.tsx
 msgid "{0} per visit"
 msgstr "{0} / kerta"
 
-#: src/pages/board/NewSeasonModal.tsx
-msgid "{added, plural, one {Copy # membership} other {Copy # memberships}}"
-msgstr "{added, plural, one {Kopioi # jäsenyys} other {Kopioi # jäsenyyttä}}"
+#. Notification to board members. hallName is the name of a sports hall
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{actor} added {hallName}. It's waiting for approval."
+msgstr "{actor} lisäsi uuden hallin. {hallName} odottaa hyväksyntää."
 
-#: src/pages/board/MarkPaidModal.tsx
-msgid "{count, plural, one {# membership} other {# memberships}}, <0>{total}</0> in total."
-msgstr "{count, plural, one {# jäsenyys} other {# jäsenyyttä}}, yhteensä <0>{total}</0>."
+#. Notification. title is the name of a session
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{actor} added you to {title}"
+msgstr "{actor} lisäsi sinut sessioon {title}"
 
-#: src/components/auth/RequestCountBadge.tsx
-msgid "{count, plural, one {# open request} other {# open requests}}"
-msgstr "{count, plural, one {# avoin hakemus} other {# avointa hakemusta}}"
+#. Notification about a session with no name
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{actor} added you to a session"
+msgstr "{actor} lisäsi sinut sessioon"
 
-#: src/pages/board/BulkActions.tsx
-msgid "{count, plural, one {Copy # email} other {Copy # emails}}"
-msgstr "{count, plural, one {Kopioi # sähköpostiosoite} other {Kopioi # sähköpostiosoitetta}}"
+#. Notification to board members. hallName is the name of a sports hall
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{actor} reported {hallName}"
+msgstr "{actor} teki ilmoituksen: {hallName}"
 
-#. How many memberships are picked, and what they cost together
-#: src/pages/board/BulkActions.tsx
-msgid "{count} selected · {total}"
-msgstr "{count} valittu · {total}"
+#. Notification about a friend request
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{actor} wants to be friends"
+msgstr "{actor} haluaa kaveriksesi"
+
+#: src/pages/board/halls/HallCountBadge.tsx
+msgid "{count, plural, one {# hall to review} other {# halls to review}}"
+msgstr "{count, plural, one {# halli tarkistettavana} other {# hallia tarkistettavana}}"
 
 #: src/pages/shuttlekaos/SettingsSummary.tsx
 msgid "{courts, plural, one {# court} other {# courts}}"
@@ -107,6 +119,10 @@ msgstr "Pelatut parit: {covered}/{total}"
 msgid "{done} of {rounds} rounds played"
 msgstr "Pelatut kierrokset: {done}/{rounds}"
 
+#: src/pages/shuttlekaos/SettingsForm.tsx
+msgid "{every, plural, one {week} other {weeks}}"
+msgstr "{every, plural, one {viikko} other {viikkoa}}"
+
 #: src/components/events/EventCard.tsx
 msgid "{filled} of {needed} spots filled"
 msgstr "{filled}/{needed} paikkaa täytetty"
@@ -119,13 +135,32 @@ msgstr "Sähköpostiosoite kopioitu leikepöydälle: {firstName}"
 msgid "{firstName}'s phone number was copied to the clipboard"
 msgstr "Puhelinnumero kopioitu leikepöydälle: {firstName}"
 
+#. Notification to the player who added a sports hall. hallName is the name of the hall
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{hallName} is approved. Everyone can pick it now."
+msgstr "{hallName} on hyväksytty. Nyt kaikki voivat valita sen."
+
 #: src/pages/study/notfound/ideas/KeepItUp.tsx
 msgid "{hits, plural, one {# hit} other {# hits}}: {callout}"
 msgstr "{hits, plural, one {# lyönti} other {# lyöntiä}}: {callout}"
 
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "{incoming, plural, one {# friend request} other {# friend requests}}"
+msgstr "{incoming, plural, one {# kaveripyyntö} other {# kaveripyyntöä}}"
+
 #: src/pages/shuttlekaos/PlaySession.tsx
 msgid "{left, plural, one {# court still needs a score.} other {# courts still need a score.}}"
 msgstr "{left, plural, one {# kentältä puuttuu vielä tulos.} other {# kentältä puuttuu vielä tulos.}}"
+
+#. Under a player's rating: ranked matches played and won this year
+#: src/pages/shuttlekaos/profile/RatingTile.tsx
+msgid "{matches, plural, one {# match, {won} won} other {# matches, {won} won}}"
+msgstr "{matches, plural, one {# ottelu, voitettu {won}} other {# ottelua, voitettu {won}}}"
+
+#. Rankings row: matches played this year
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "{matches, plural, one {# match} other {# matches}}"
+msgstr "{matches, plural, one {# ottelu} other {# ottelua}}"
 
 #: src/pages/training/TrainingPage.tsx
 msgid "{name} in your calendar"
@@ -135,17 +170,25 @@ msgstr "{name} kalenteriisi"
 msgid "{name} is already an admin."
 msgstr "{name} on jo ylläpitäjä."
 
-#: src/pages/board/MembershipList.tsx
-msgid "{name} is in!"
-msgstr "{name} on mukana!"
+#: src/pages/board/halls/HallList.tsx
+msgid "{name} is approved"
+msgstr "{name} on hyväksytty"
+
+#: src/pages/board/halls/HallList.tsx
+msgid "{name} is back in the list"
+msgstr "{name} on taas listalla"
+
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "{name} is disabled"
+msgstr "{name} on poistettu käytöstä"
+
+#: src/pages/board/halls/HallList.tsx
+msgid "{name} is hidden"
+msgstr "{name} on piilotettu"
 
 #: src/pages/shuttlekaos/LinkPlayers.tsx
 msgid "{name} is linked."
 msgstr "{name} on yhdistetty."
-
-#: src/pages/board/MarkPaidModal.tsx
-msgid "{name} is marked as paid"
-msgstr "{name} on merkitty maksaneeksi"
 
 #: src/pages/board/access/RemoveAdminModal.tsx
 msgid "{name} is no longer an admin"
@@ -167,10 +210,6 @@ msgstr "{name} pelaa toisessa sessiossa."
 msgid "{name} is unlinked."
 msgstr "{name} on irrotettu."
 
-#: src/pages/board/MarkPaidModal.tsx
-msgid "{name} paid <0>{total}</0>."
-msgstr "{name} maksoi <0>{total}</0>."
-
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "{name}'s session"
 msgstr "{name}n sessio"
@@ -183,25 +222,27 @@ msgstr "{needed, plural, one {Tarvitaan # talkoolainen} other {Tarvitaan # talko
 msgid "{needed} players fill {courts, plural, one {# court} other {# courts}}. Extra players take turns resting."
 msgstr "{needed} pelaajaa täyttää {courts, plural, one {# kentän} other {# kenttää}}. Ylimääräiset pelaajat lepäävät vuorotellen."
 
-#: src/pages/board/BulkActions.tsx
-msgid "{noAccount, plural, one {# person without an account is not included.} other {# people without an account are not included.}}"
-msgstr "{noAccount, plural, one {# henkilö ilman tiliä ei ole mukana.} other {# henkilöä ilman tiliä ei ole mukana.}}"
-
-#: src/pages/board/NewSeasonModal.tsx
-msgid "{oneOff, plural, one {# drop-in or trial is not copied.} other {# drop-ins and trials are not copied.}}"
-msgstr "{oneOff, plural, one {# drop-in- tai kokeilujäsenyys jää kopioimatta.} other {# drop-in- ja kokeilujäsenyyttä jää kopioimatta.}}"
-
 #. Open spots on a volunteer team, e.g. 2 open
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "{open} open"
 msgstr "{open} vapaana"
+
+#. Notification. title is the name of a session
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{organizer} deleted {title}"
+msgstr "{organizer} poisti session {title}"
+
+#. Notification about a session with no name
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{organizer} deleted a session"
+msgstr "{organizer} poisti session"
 
 #. Shift has more volunteers than spots, e.g. 1 over
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "{over} over"
 msgstr "{over} liikaa"
 
-#. Matches you played on the same side as this partner
+#. Matches the player played on the same side as this partner
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "{played, plural, one {# match together} other {# matches together}}"
 msgstr "{played, plural, one {# ottelu yhdessä} other {# ottelua yhdessä}}"
@@ -237,19 +278,6 @@ msgstr "{pointsFor} tehty · {pointsAgainst} päästetty"
 msgid "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}"
 msgstr "{rank, selectordinal, other {#.}}"
 
-#: src/components/auth/UserMenu.tsx
-msgid "{requestCount, plural, one {# open membership request} other {# open membership requests}}"
-msgstr "{requestCount, plural, one {# avoin jäsenyyshakemus} other {# avointa jäsenyyshakemusta}}"
-
-#: src/pages/board/MembersPage.tsx
-msgid "{requestCount} open"
-msgstr "{requestCount} käsittelemättä"
-
-#. Badge: membership requests from this person, waiting for the board
-#: src/pages/board/PeopleList.tsx
-msgid "{requested} requested"
-msgstr "{requested} odottaa"
-
 #. A match result and its score, e.g. Won 21–15
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "{result} {score}"
@@ -268,6 +296,15 @@ msgstr "{sessions, plural, one {# sessio pelattu} other {# sessiota pelattu}}"
 msgid "{share} of all views"
 msgstr "{share} kaikista katseluista"
 
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
+msgid "{shortName} keeps their stats private."
+msgstr "{shortName} pitää tilastonsa yksityisinä."
+
+#. On a player profile: this player sent you a friend request
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "{shortName} wants to be friends."
+msgstr "{shortName} haluaa kaveriksesi."
+
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "{shown} is on the shift"
 msgstr "{shown} lisättiin vuoroon"
@@ -275,10 +312,6 @@ msgstr "{shown} lisättiin vuoroon"
 #: src/pages/shuttlekaos/ScoreSheet.tsx
 msgid "{sideName}, game {gameNumber}"
 msgstr "{sideName}, erä {gameNumber}"
-
-#: src/pages/board/NewSeasonModal.tsx
-msgid "{skipped, plural, one {# already has the same plan this season and is skipped.} other {# already have the same plan this season and are skipped.}}"
-msgstr "{skipped, plural, one {# henkilöllä on jo sama jäsenyys tällä kaudella, joten hänet ohitetaan.} other {# henkilöllä on jo sama jäsenyys tällä kaudella, joten heidät ohitetaan.}}"
 
 #. How many spots of a volunteer shift are taken, e.g. 2 of 3
 #. placeholder {0}: shift.spots
@@ -304,15 +337,38 @@ msgstr "{taken}/{spots} paikkaa varattu"
 msgid "{title} disappears from your history. The organizer keeps the scores."
 msgstr "{title} katoaa historiastasi. Järjestäjä säilyttää tulokset."
 
+#. Notification. title is the name of a session
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{title} has a new time or place"
+msgstr "{title}: uusi aika tai paikka"
+
+#. Notification. title is the name of a session
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "{title} was canceled"
+msgstr "{title} on peruttu"
+
 #: src/pages/shuttlekaos/PlayerPicker.tsx
 msgid "{trimmed} is already playing."
 msgstr "{trimmed} on jo mukana."
 
-#: src/pages/board/MembersOverview.tsx
-msgid "{unpaidCount} not paid"
-msgstr "{unpaidCount} maksamatta"
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "{unread, plural, one {# new notification} other {# new notifications}}"
+msgstr "{unread, plural, one {# uusi ilmoitus} other {# uutta ilmoitusta}}"
 
-#. Stats tile detail: share of sessions you won, e.g. 22% of sessions
+#: src/components/notifications/NotificationBell.tsx
+msgid "{unread, plural, one {Notifications, # unread} other {Notifications, # unread}}"
+msgstr "{unread, plural, one {Ilmoitukset, # lukematon} other {Ilmoitukset, # lukematonta}}"
+
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "{upcoming, plural, one {This cancels # upcoming session here and tells the players.} other {This cancels # upcoming sessions here and tells the players.}}"
+msgstr "{upcoming, plural, one {Tämä peruu # tulevan session tässä hallissa ja kertoo siitä pelaajille.} other {Tämä peruu # tulevaa sessiota tässä hallissa ja kertoo siitä pelaajille.}}"
+
+#. Rankings row: share of matches won, e.g. 58% won
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "{winRate} won"
+msgstr "{winRate} voitettu"
+
+#. Stats tile detail: share of sessions the player won, e.g. 22% of sessions
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "{winShare} of sessions"
 msgstr "{winShare} sessioista"
@@ -326,6 +382,11 @@ msgstr "{won}/{played}"
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "{won} of {played} won"
 msgstr "{won}/{played} voitettu"
+
+#. Label above a player's rating for one calendar year, e.g. 2026 rating
+#: src/pages/shuttlekaos/profile/RatingTile.tsx
+msgid "{year} rating"
+msgstr "Vahvuusluku {year}"
 
 #: src/components/training/TrainingSchedule.tsx
 msgid "+{count} more"
@@ -413,10 +474,6 @@ msgstr "P"
 msgid "A bit off-center"
 msgstr "Vähän sivuun"
 
-#: src/pages/board/MembershipForm.tsx
-msgid "A child, or someone without an account."
-msgstr "Lapsi tai joku, jolla ei ole tiliä."
-
 #: src/data/photos.ts
 msgid "A coach leading a group session at Bygdøhus"
 msgstr "Valmentaja vetää ryhmäharjoitusta Bygdøhusissa"
@@ -456,6 +513,16 @@ msgstr "Maila, sulkapallo ja puhelin penkillä sulkapallohallissa auringonlaskun
 #: src/pages/shuttlekaos/labels.ts
 msgid "A score can't go past the target."
 msgstr "Pisteet eivät voi ylittää tavoitetta."
+
+#. Notification about a session with no name
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "A session has a new time or place"
+msgstr "Sessiolla on uusi aika tai paikka"
+
+#. Notification about a session with no name
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "A session was canceled"
+msgstr "Sessio on peruttu"
 
 #: src/pages/shuttlekaos/labels.ts
 msgid "A set rotation. You play with and against as many people as possible."
@@ -517,17 +584,23 @@ msgstr "Noin {total}"
 msgid "About the club"
 msgstr "Tietoa seurasta"
 
+#. Button: accept a friend request
+#. Button: accept a friend request
+#. Button: say yes to a friend request
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/pages/shuttlekaos/notifications/actions.tsx
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "Accept"
+msgstr "Hyväksy"
+
 #. Badge on a player that is linked to a ShuttleKaos account
 #. Badge on a player that is linked to a ShuttleKaos account
-#. Table column: the user account linked to the membership
 #: src/components/auth/UserMenu.tsx
-#: src/pages/board/MembershipList.tsx
 #: src/pages/shuttlekaos/LinkPlayers.tsx
 #: src/pages/shuttlekaos/PlayerPicker.tsx
 msgid "Account"
 msgstr "Tili"
 
-#: src/pages/board/MembershipForm.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Account email"
 msgstr "Tilin sähköposti"
@@ -546,23 +619,14 @@ msgstr "Tilinumero: {0}"
 msgid "Action"
 msgstr "Toiminto"
 
-#: src/pages/board/MembershipList.tsx
-#: src/pages/board/PeopleList.tsx
-msgid "Actions"
-msgstr "Toiminnot"
-
-#. Button: add a membership for this person
-#. Short button label on phones: add a membership
-#: src/pages/board/MembersPage.tsx
-#: src/pages/board/PeopleList.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 #: src/pages/shuttlekaos/PlayerPicker.tsx
 msgid "Add"
 msgstr "Lisää"
 
-#: src/pages/board/PeopleList.tsx
-msgid "Add a membership for {name}"
-msgstr "Lisää jäsenyys: {name}"
+#: src/pages/shuttlekaos/LocationPicker.tsx
+msgid "Add a hall"
+msgstr "Lisää halli"
 
 #: src/pages/shuttlekaos/PlayerPicker.tsx
 msgid "Add a name"
@@ -593,10 +657,10 @@ msgstr "Lisää vähintään {min} pelaajaa."
 msgid "Add Bygdø BK to your Home Screen"
 msgstr "Lisää Bygdø BK Koti-valikkoon"
 
-#: src/pages/board/MembershipForm.tsx
-#: src/pages/board/MembersPage.tsx
-msgid "Add membership"
-msgstr "Lisää jäsenyys"
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "Add friend"
+msgstr "Lisää kaveri"
 
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Add people now, or let them join with the link once the session exists."
@@ -623,6 +687,10 @@ msgstr "Lisää tapahtumalle vuoroja Sanityssa, niin ne näkyvät täällä."
 msgid "Add ShuttleKaos to your Home Screen"
 msgstr "Lisää ShuttleKaos kotivalikkoon"
 
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Add this hall"
+msgstr "Lisää tämä halli"
+
 #: src/components/events/CalendarButton.tsx
 #: src/pages/training/TrainingPage.tsx
 msgid "Add to calendar"
@@ -633,19 +701,29 @@ msgstr "Lisää kalenteriin"
 msgid "Add to Home screen"
 msgstr "Lisää aloitusnäytölle"
 
-#: src/pages/board/NewSeasonModal.tsx
-msgid "Added {count, plural, one {# membership} other {# memberships}} to {toLabel}"
-msgstr "{count, plural, one {# jäsenyys lisätty} other {# jäsenyyttä lisätty}} kaudelle {toLabel}"
+#. When a sports hall was added to the list
+#: src/pages/board/halls/HallList.tsx
+msgid "Added {day}"
+msgstr "Lisätty {day}"
+
+#. Who added this sports hall, and when
+#: src/pages/board/halls/HallList.tsx
+msgid "Added by {createdByName} · {day}"
+msgstr "Lisännyt {createdByName} · {day}"
 
 #. Who put this person on the shift. {who} is a name or 'the board'
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "Added by {who}"
 msgstr "Lisännyt {who}"
 
-#. Who added this membership. {who} is a name or 'the board'
-#: src/pages/board/MembershipList.tsx
-msgid "Added by {who} · {day}"
-msgstr "Lisännyt {who} · {day}"
+#. Switch: notify me when an organizer adds me to a ShuttleKaos session
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Added to a session"
+msgstr "Lisätty sessioon"
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Added. You can use it now; others see it once the club approves it."
+msgstr "Lisätty. Voit käyttää sitä heti. Muut näkevät sen, kun seura on hyväksynyt sen."
 
 #. User role: can edit the site
 #: src/components/auth/ProfileCard.tsx
@@ -666,6 +744,10 @@ msgstr "Ylläpitäjät"
 msgid "Admins can open the board pages and edit the website."
 msgstr "Ylläpitäjät voivat avata hallituksen sivut ja muokata sivustoa."
 
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "Africa"
+msgstr "Afrikka"
+
 #. placeholder {0}: kr(dropin.membership)
 #: src/pages/home/components/StartCards.tsx
 msgid "after the {0} membership"
@@ -678,12 +760,17 @@ msgstr "7–12-vuotiaat kokeilevat puolen kauden hintaan {0}"
 
 #. Events filter option that shows upcoming and past events
 #. Filter option: show every round
-#. People filter: everyone
-#: src/pages/board/MembersPage.tsx
+#. Who sees my ShuttleKaos ranking and stats: every logged-in player
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 #: src/pages/events/EventsPage.tsx
 #: src/pages/news/NewsPage.tsx
 #: src/pages/shuttlekaos/MatchGrid.tsx
 #: src/pages/study/notfound/NotFoundGallery.tsx
+msgid "All"
+msgstr "Kaikki"
+
+#: src/pages/board/halls/HallsPage.tsx
+msgctxt "Hall filter: every hall"
 msgid "All"
 msgstr "Kaikki"
 
@@ -718,11 +805,6 @@ msgstr "Kaikki uutiset"
 msgid "All players"
 msgstr "Kaikki pelaajat"
 
-#. Season filter option
-#: src/pages/board/MembersPage.tsx
-msgid "All seasons"
-msgstr "Kaikki kaudet"
-
 #. Year picker while searching, since search covers every year
 #: src/pages/news/NewsPage.tsx
 msgid "All years"
@@ -736,10 +818,6 @@ msgstr "Oletko jo jäsen?"
 msgid "Already on this shift."
 msgstr "On jo tässä vuorossa."
 
-#: src/pages/join/JoinPage.tsx
-msgid "Already requested. The board will get back to you."
-msgstr "Hakemus on jo lähetetty. Hallitus palaa asiaan."
-
 #. Name of a social game format from padel. Usually not translated
 #: src/pages/shuttlekaos/labels.ts
 msgid "Americano"
@@ -749,22 +827,23 @@ msgstr "Americano"
 msgid "Americano and Mexicano, without the paper and pens."
 msgstr "Americano ja Mexicano ilman kyniä ja papereita."
 
-#: src/pages/board/MembershipForm.tsx
-msgid "An account holder"
-msgstr "Tilin haltija"
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "Antarctica"
+msgstr "Etelämanner"
 
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Any of the picked levels can join."
 msgstr "Kaikkien valittujen tasojen pelaajat voivat liittyä."
 
-#: src/pages/board/MembershipList.tsx
+#. Button: let everyone use a sports hall a player added
+#: src/pages/board/halls/HallList.tsx
 msgid "Approve"
 msgstr "Hyväksy"
 
-#. Who said yes to a membership request. {who} is a name or 'the board'
-#: src/pages/board/MembershipList.tsx
-msgid "Approved by {who} · {day}"
-msgstr "Hyväksynyt {who} · {day}"
+#. Badge: everyone can pick this sports hall
+#: src/pages/board/halls/HallList.tsx
+msgid "Approved"
+msgstr "Hyväksytty"
 
 #: src/pages/news/NewsPage.tsx
 msgid "Archive"
@@ -775,6 +854,10 @@ msgstr "Arkisto"
 msgid "As of {asOf}"
 msgstr "Tilanne {asOf}"
 
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "Asia"
+msgstr "Aasia"
+
 #: src/pages/training/TrainingPage.tsx
 msgid "Ask about a spot"
 msgstr "Kysy paikkaa"
@@ -783,15 +866,14 @@ msgstr "Kysy paikkaa"
 msgid "Ask for the code"
 msgstr "Kysy koodia"
 
-#: src/pages/shuttlekaos/LocationPicker.tsx
-msgid "Ask the board to add it"
-msgstr "Pyydä hallitusta lisäämään se"
-
-#. Your average place in sessions
+#. A player's average place in sessions
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Average place"
 msgstr "Keskimääräinen sija"
 
+#. Button: go back to the search results
+#: src/pages/shuttlekaos/BrandHeader.tsx
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
 #: src/pages/shuttlekaos/SetupSteps.tsx
 msgid "Back"
 msgstr "Takaisin"
@@ -815,16 +897,15 @@ msgstr "Takaisin ShuttleKaosiin"
 msgid "Back to the front page"
 msgstr "Takaisin etusivulle"
 
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Back to the list"
+msgstr "Takaisin listaan"
+
 #: src/components/styles/classic/ClassicHero.tsx
 #: src/components/styles/court/CourtHero.tsx
 #: src/components/styles/flight/FlightHero.tsx
 msgid "Badminton for everyone at Bygdøhus"
 msgstr "Sulkapalloa kaikille Bygdøhusissa"
-
-#. Payment method
-#: src/pages/board/format.ts
-msgid "Bank transfer"
-msgstr "Tilisiirto"
 
 #: src/pages/home/components/StartCards.tsx
 msgid "Beginners play with a coach"
@@ -846,7 +927,7 @@ msgstr "Paras kolmesta"
 msgid "Best of 3 to {points}"
 msgstr "Paras kolmesta, {points} pisteeseen"
 
-#. Your best place, e.g. Best: 1st
+#. A player's best place, e.g. Best: 1st
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Best: <0/>"
 msgstr "Paras: <0/>"
@@ -903,11 +984,6 @@ msgstr "BWF:n standardi: 15 (21 ennen vuotta 2027)"
 msgid "By {organizer}"
 msgstr "Järjestäjä: {organizer}"
 
-#. Heading above a table that splits the numbers per membership plan
-#: src/pages/board/MembersOverview.tsx
-msgid "By plan"
-msgstr "Jäsenyystyypeittäin"
-
 #. Role under the author name of a news post
 #: src/data/news.ts
 #: src/pages/news/NewsPage.tsx
@@ -946,9 +1022,17 @@ msgstr "Päätös pysyy: sivua ei vieläkään löydy"
 msgid "Can I try before I join?"
 msgstr "Voiko kokeilla ennen liittymistä?"
 
+#. Button: take me off a session someone added me to
+#: src/pages/shuttlekaos/notifications/actions.tsx
+msgid "Can't come"
+msgstr "En pääse"
+
+#: src/pages/shuttlekaos/LocationPicker.tsx
+msgid "Can't find it?"
+msgstr "Eikö löydy?"
+
 #: src/access/queries.ts
 #: src/components/auth/errors.ts
-#: src/memberships/queries.ts
 #: src/pages/board/LoadError.tsx
 #: src/shuttlekaos/queries.ts
 #: src/volunteers/queries.ts
@@ -961,10 +1045,8 @@ msgstr "Palvelimeen ei saada yhteyttä. Tarkista verkkoyhteys."
 #: src/components/auth/NameModal.tsx
 #: src/components/events/ShiftBoard.tsx
 #: src/components/ui/ConfirmActions.tsx
-#: src/pages/board/MarkPaidModal.tsx
-#: src/pages/board/MembershipForm.tsx
-#: src/pages/board/NewSeasonModal.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
+#: src/pages/shuttlekaos/halls/ReportHall.tsx
 #: src/pages/shuttlekaos/LinkPlayers.tsx
 #: src/pages/shuttlekaos/OpenSession.tsx
 #: src/pages/shuttlekaos/PlaySession.tsx
@@ -972,19 +1054,19 @@ msgstr "Palvelimeen ei saada yhteyttä. Tarkista verkkoyhteys."
 msgid "Cancel"
 msgstr "Peruuta"
 
-#: src/components/auth/MyMemberships.tsx
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
 msgid "Cancel request"
 msgstr "Peru hakemus"
 
-#. Payment method: paid with a bank card
-#: src/pages/board/format.ts
-msgid "Card"
-msgstr "Kortti"
-
-#. Payment method
-#: src/pages/board/format.ts
-msgid "Cash"
-msgstr "Käteinen"
+#. Session status: the session was called off
+#. Session status: the session was called off
+#. Session status: the session was called off
+#: src/pages/shuttlekaos/halls/CanceledSession.tsx
+#: src/pages/shuttlekaos/HallScreen.tsx
+#: src/pages/shuttlekaos/home/SessionCards.tsx
+msgid "Canceled"
+msgstr "Peruttu"
 
 #: src/pages/news/NewsPage.tsx
 msgid "Category"
@@ -1045,8 +1127,6 @@ msgstr "Klassinen"
 msgid "Classic games. The first side to reach the target wins."
 msgstr "Perinteiset erät. Se, joka ehtii ensin tavoitteeseen, voittaa."
 
-#. Button: unselect all picked memberships
-#: src/pages/board/BulkActions.tsx
 #: src/pages/shuttlekaos/NumberSheet.tsx
 msgid "Clear"
 msgstr "Poista valinnat"
@@ -1059,22 +1139,18 @@ msgstr "Poista {name}"
 msgid "Clear all"
 msgstr "Tyhjennä kaikki"
 
-#: src/pages/board/MembersPage.tsx
-msgid "Clear filters"
-msgstr "Tyhjennä suodattimet"
-
 #: src/pages/shuttlekaos/ScoreSheet.tsx
 msgid "Clear score"
 msgstr "Tyhjennä tulos"
 
 #: src/components/ui/SearchInput.tsx
+#: src/pages/board/halls/HallsPage.tsx
 #: src/pages/news/NewsPage.tsx
 msgid "Clear search"
 msgstr "Tyhjennä haku"
 
 #: src/components/calendar/CalendarFeed.tsx
 #: src/components/ui/ResponsiveModal.tsx
-#: src/pages/board/NewSeasonModal.tsx
 #: src/pages/board/volunteers/PrintShiftPlan.tsx
 #: src/pages/shuttlekaos/RoundDone.tsx
 #: src/pages/shuttlekaos/SessionChat.tsx
@@ -1093,13 +1169,27 @@ msgstr "Sulje kielivalikko"
 msgid "Close menu"
 msgstr "Sulje valikko"
 
+#: src/components/notifications/NotificationBell.tsx
+msgid "Close notifications"
+msgstr "Sulje ilmoitukset"
+
 #: src/components/layout/ThemeSwitch.tsx
 msgid "Close theme menu"
 msgstr "Sulje teemavalikko"
 
+#. Why a sports hall was disabled
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "Closed"
+msgstr "Suljettu"
+
 #: src/components/events/EventDetails.tsx
 msgid "Closed {deadline}"
 msgstr "Sulkeutui {deadline}"
+
+#. Why a sports hall was reported
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "Closed or gone"
+msgstr "Suljettu tai ei enää olemassa"
 
 #. Badge when the sign-up deadline is within 3 days
 #: src/components/events/EventDetails.tsx
@@ -1168,6 +1258,10 @@ msgstr "Viesti yhteydenottolomakkeelta: {name}"
 msgid "Contact form: {topic} (from {name})"
 msgstr "Yhteydenottolomake: {topic} (lähettäjä {name})"
 
+#: src/pages/join/JoinPage.tsx
+msgid "Contact the board"
+msgstr "Ota yhteyttä hallitukseen"
+
 #: src/pages/club/ClubPage.tsx
 msgid "Contact us"
 msgstr "Ota yhteyttä"
@@ -1186,6 +1280,10 @@ msgstr "Keskitetty"
 msgid "Continue"
 msgstr "Jatka"
 
+#: src/pages/join/JoinPage.tsx
+msgid "Continue to sign-up"
+msgstr "Jatka ilmoittautumiseen"
+
 #: src/components/auth/LoginModal.tsx
 msgid "Continue with Google"
 msgstr "Jatka Googlella"
@@ -1193,10 +1291,6 @@ msgstr "Jatka Googlella"
 #: src/components/auth/LoginModal.tsx
 msgid "Continue with Microsoft"
 msgstr "Jatka Microsoftilla"
-
-#: src/pages/board/BulkActions.tsx
-msgid "Copied! Paste them into Bcc"
-msgstr "Kopioitu! Liitä ne Piilokopio-kenttään"
 
 #. placeholder {0}: member.name
 #: src/pages/club/sections.tsx
@@ -1208,27 +1302,12 @@ msgstr "Kopioi sähköpostiosoite: {0}"
 msgid "Copy link"
 msgstr "Kopioi linkki"
 
-#. placeholder {0}: lastSeason.label
-#: src/pages/board/MembersPage.tsx
-msgid "Copy members from {0}"
-msgstr "Kopioi jäsenet kaudelta {0}"
-
 #. placeholder {0}: member.name
 #: src/pages/club/sections.tsx
 msgid "Copy phone number for {0}"
 msgstr "Kopioi puhelinnumero: {0}"
 
-#. placeholder {0}: lastSeason.label
-#: src/pages/board/MembersPage.tsx
-msgid "Copy the members from {0} to get the new season going."
-msgstr "Kopioi jäsenet kaudelta {0}, niin uusi kausi pääsee alkuun."
-
-#: src/pages/board/NewSeasonModal.tsx
-msgid "Copy the members from {fromLabel} to {toLabel}?"
-msgstr "Kopioidaanko jäsenet kaudelta {fromLabel} kaudelle {toLabel}?"
-
 #: src/components/ui/CopyLinkButton.tsx
-#: src/pages/board/BulkActions.tsx
 msgid "Could not copy"
 msgstr "Kopiointi ei onnistunut"
 
@@ -1249,10 +1328,6 @@ msgstr "Sijaintiasi ei löytynyt. Yritä uudelleen."
 msgid "Couldn't load open sessions"
 msgstr "Avoimia sessioita ei voitu ladata"
 
-#: src/pages/board/NewSeasonModal.tsx
-msgid "Couldn't load season {fromLabel}"
-msgstr "Kautta {fromLabel} ei voitu ladata"
-
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Couldn't load that session"
 msgstr "Sitä sessiota ei voitu ladata"
@@ -1261,13 +1336,22 @@ msgstr "Sitä sessiota ei voitu ladata"
 msgid "Couldn't load the admins"
 msgstr "Ylläpitäjiä ei voitu ladata"
 
+#: src/pages/board/halls/HallsPage.tsx
+msgid "Couldn't load the halls"
+msgstr "Halleja ei voitu ladata"
+
 #: src/pages/shuttlekaos/LocationPicker.tsx
 msgid "Couldn't load the halls. Try again."
 msgstr "Hallien lataus epäonnistui. Yritä uudelleen."
 
-#: src/pages/board/MembersPage.tsx
-msgid "Couldn't load the memberships"
-msgstr "Jäsenyyksiä ei voitu ladata"
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
+msgid "Couldn't load the rankings"
+msgstr "Rankingeja ei voitu ladata"
+
+#: src/pages/shuttlekaos/profile/RatingTile.tsx
+msgid "Couldn't load the rating"
+msgstr "Vahvuuslukua ei voitu ladata"
 
 #: src/components/events/ShiftBoard.tsx
 msgid "Couldn't load the spots"
@@ -1281,13 +1365,17 @@ msgstr "Kävijämääriä ei voitu ladata"
 msgid "Couldn't load the volunteers"
 msgstr "Talkoolaisia ei voitu ladata"
 
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
+msgid "Couldn't load this player"
+msgstr "Tätä pelaajaa ei voitu ladata"
+
 #: src/pages/shuttlekaos/Fallbacks.tsx
 msgid "Couldn't load this session"
 msgstr "Tätä sessiota ei voitu ladata"
 
-#: src/pages/membership/MyMembershipPage.tsx
-msgid "Couldn't load your membership"
-msgstr "Jäsenyyttäsi ei voitu ladata"
+#: src/components/notifications/NotificationBell.tsx
+msgid "Couldn't load your notifications"
+msgstr "Ilmoituksiasi ei voitu ladata"
 
 #: src/pages/shuttlekaos/home/PlayPage.tsx
 #: src/pages/shuttlekaos/home/SessionCards.tsx
@@ -1309,10 +1397,6 @@ msgstr "Sähköpostia ei voitu tarkistaa. Yritä uudelleen."
 #: src/components/auth/avatar.ts
 msgid "Couldn't remove your photo. Try again."
 msgstr "Kuvan poisto ei onnistunut. Yritä uudelleen."
-
-#: src/memberships/queries.ts
-msgid "Couldn't save the membership. Try again."
-msgstr "Jäsenyyden tallennus ei onnistunut. Yritä uudelleen."
 
 #: src/volunteers/queries.ts
 msgid "Couldn't save the shift. Try again."
@@ -1410,43 +1494,14 @@ msgstr "Päivä ja kellonaika"
 msgid "Day"
 msgstr "Päivä"
 
-#. Button: say no to a membership request
-#. Button: say no to a membership request
-#: src/pages/board/DeclineRequestModal.tsx
-#: src/pages/board/MembershipList.tsx
+#. Button: decline a friend request
+#. Button: decline a friend request
+#. Button: say no to a friend request
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/pages/shuttlekaos/notifications/actions.tsx
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
 msgid "Decline"
 msgstr "Hylkää"
-
-#: src/pages/board/DeclineRequestModal.tsx
-msgid "Decline request?"
-msgstr "Hylätäänkö hakemus?"
-
-#: src/pages/board/DeclineRequestModal.tsx
-msgid "Decline the request from <0>{name}</0>? It moves to <1>Show declined</1>, where you can undo it."
-msgstr "Hylätäänkö hakijan <0>{name}</0> hakemus? Se siirtyy kohtaan <1>Näytä hylätyt</1>, jossa voit perua hylkäyksen."
-
-#. Badge: the board said no to this membership request
-#: src/pages/board/MembershipList.tsx
-msgid "Declined"
-msgstr "Hylätty"
-
-#. Who said no to a membership request. {who} is a name or 'the board'
-#: src/pages/board/MembershipList.tsx
-msgid "Declined by {who} · {day}"
-msgstr "Hylännyt {who} · {day}"
-
-#: src/pages/board/DeleteMembershipModal.tsx
-#: src/pages/board/MembershipList.tsx
-msgid "Delete"
-msgstr "Poista"
-
-#: src/pages/board/MembershipList.tsx
-msgid "Delete {name}"
-msgstr "Poista {name}"
-
-#: src/pages/board/DeleteMembershipModal.tsx
-msgid "Delete membership?"
-msgstr "Poistetaanko jäsenyys?"
 
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Delete message"
@@ -1458,10 +1513,6 @@ msgstr "Poista viesti"
 msgid "Delete session"
 msgstr "Poista sessio"
 
-#: src/pages/board/DeleteMembershipModal.tsx
-msgid "Delete the membership for <0>{name}</0> in season {season}? You can't undo this."
-msgstr "Poistetaanko jäsenyys <0>{name}</0> kaudelta {season}? Tätä ei voi perua."
-
 #: src/pages/shuttlekaos/home/ActionModal.tsx
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Delete this session?"
@@ -1470,6 +1521,11 @@ msgstr "Poistetaanko tämä sessio?"
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Details"
 msgstr "Tiedot"
+
+#. Button in the final standings: opens the match details of a player or pair
+#: src/pages/shuttlekaos/StandingsTable.tsx
+msgid "Details for {label}"
+msgstr "Ottelutiedot: {label}"
 
 #. Column heading: phone, tablet or computer
 #: src/pages/board/visitors/VisitorsPage.tsx
@@ -1484,9 +1540,39 @@ msgstr "Laitteet"
 msgid "Did you play?"
 msgstr "Pelasitko?"
 
+#. Button: stop a sports hall from being used
+#. Button: stop a sports hall from being used
+#: src/pages/board/halls/HallDialogs.tsx
+#: src/pages/board/halls/HallList.tsx
+msgid "Disable"
+msgstr "Poista käytöstä"
+
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "Disable this hall?"
+msgstr "Poistetaanko halli käytöstä?"
+
+#. Badge: this sports hall can not be used for sessions
+#: src/pages/board/halls/HallList.tsx
+msgid "Disabled"
+msgstr "Pois käytöstä"
+
+#. Hall filter
+#: src/pages/board/halls/HallsPage.tsx
+msgid "Disabled or hidden"
+msgstr "Pois käytöstä tai piilotettu"
+
 #: src/pages/membership/MembershipPage.tsx
 msgid "Discounts and help"
 msgstr "Alennukset ja apu"
+
+#: src/pages/board/halls/HallDialogs.tsx
+#: src/pages/board/halls/HallList.tsx
+msgid "Dismiss reports"
+msgstr "Kuittaa ilmoitukset"
+
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "Dismiss the reports?"
+msgstr "Kuitataanko ilmoitukset?"
 
 #. A court whose score is entered
 #. Badge on a tournament that has already taken place
@@ -1521,15 +1607,8 @@ msgstr "Nelinpeli. Uusi pari joka kierroksella."
 msgid "Down {steps}"
 msgstr "Alas {steps}"
 
-#. Button: save the memberships as a file for Excel
-#: src/pages/board/MembersOverview.tsx
-msgid "Download spreadsheet"
-msgstr "Lataa taulukko"
-
 #. Shown briefly after the calendar file was downloaded
-#. Shown briefly after the file was downloaded
 #: src/components/events/CalendarButton.tsx
-#: src/pages/board/MembersOverview.tsx
 msgid "Downloaded"
 msgstr "Ladattu"
 
@@ -1583,6 +1662,11 @@ msgstr "Drop-in: {0} / kerta"
 msgid "Drop-in: Vipps {0} to {1}"
 msgstr "Drop-in: Vipps {0} numeroon {1}"
 
+#. Why a sports hall was reported: it is in the list twice
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "Duplicate"
+msgstr "Listalla kahdesti"
+
 #: src/pages/board/volunteers/PrintShiftPlan.tsx
 msgid "Each day starts on a new page."
 msgstr "Jokainen päivä alkaa uudelta sivulta."
@@ -1590,18 +1674,6 @@ msgstr "Jokainen päivä alkaa uudelta sivulta."
 #: src/pages/shuttlekaos/labels.ts
 msgid "Each round matches players with similar scores. Games get closer as you go."
 msgstr "Joka kierros parittaa pelaajat pisteiden mukaan. Ottelut tasoittuvat matkan varrella."
-
-#: src/pages/board/MembershipList.tsx
-msgid "Edit"
-msgstr "Muokkaa"
-
-#: src/pages/board/MembershipList.tsx
-msgid "Edit {name}"
-msgstr "Muokkaa: {name}"
-
-#: src/pages/board/MembershipForm.tsx
-msgid "Edit membership"
-msgstr "Muokkaa jäsenyyttä"
 
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Edit note"
@@ -1630,7 +1702,6 @@ msgstr "Eliitti. 500+ rankingpistettä, Norjan huippua."
 
 #: src/components/auth/LoginModal.tsx
 #: src/pages/board/access/AddAdminForm.tsx
-#: src/pages/board/membersCsv.ts
 #: src/pages/contact/ContactSection.tsx
 msgid "Email"
 msgstr "Sähköposti"
@@ -1643,14 +1714,10 @@ msgstr "Sähköpostikirjautuminen ei ole vielä käytössä."
 msgid "Empty line? Write your name on it."
 msgstr "Tyhjä rivi? Kirjoita nimesi siihen."
 
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/MembershipForm.tsx
-msgid "End"
-msgstr "Loppu"
-
-#: src/pages/board/MembershipForm.tsx
-msgid "End can't be before start"
-msgstr "Loppu ei voi olla ennen alkua"
+#. Button: let players use a hidden or disabled sports hall again
+#: src/pages/board/halls/HallList.tsx
+msgid "Enable again"
+msgstr "Ota takaisin käyttöön"
 
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "End session"
@@ -1668,17 +1735,12 @@ msgstr "Lopetetaanko sessio?"
 msgid "Enter a name"
 msgstr "Anna nimi"
 
-#: src/pages/board/MembershipForm.tsx
-msgid "Enter a price"
-msgstr "Anna hinta"
-
 #: src/pages/shuttlekaos/labels.ts
 msgid "Enter a score for every game."
 msgstr "Syötä tulos jokaiseen erään."
 
 #: src/components/auth/LoginModal.tsx
 #: src/pages/board/access/AddAdminForm.tsx
-#: src/pages/board/MembershipForm.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 #: src/pages/contact/ContactSection.tsx
 msgid "Enter a valid email address"
@@ -1692,21 +1754,9 @@ msgstr "Syötä toisen puolen pisteet. Toinen täyttyy itsestään."
 msgid "Enter score"
 msgstr "Syötä tulos"
 
-#: src/pages/board/MembershipForm.tsx
-msgid "Enter the account's email"
-msgstr "Anna tilin sähköposti"
-
 #: src/pages/shuttlekaos/ScoreSheet.tsx
 msgid "Enter the losing score. The winner gets the target."
 msgstr "Syötä hävinneen pisteet. Voittaja saa tavoitepisteet."
-
-#: src/pages/board/MembershipForm.tsx
-msgid "Enter the player's name"
-msgstr "Anna pelaajan nimi"
-
-#: src/pages/join/JoinPage.tsx
-msgid "Enter your child’s name"
-msgstr "Anna lapsesi nimi"
 
 #: src/pages/contact/ContactSection.tsx
 msgid "Enter your name"
@@ -1717,6 +1767,10 @@ msgstr "Anna nimesi"
 #: src/components/layout/SiteHeader.tsx
 msgid "Est. {0}"
 msgstr "Perustettu {0}"
+
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "Europe"
+msgstr "Eurooppa"
 
 #. News category
 #: src/data/news.ts
@@ -1732,14 +1786,18 @@ msgstr "Tapahtuma"
 msgid "Events"
 msgstr "Tapahtumat"
 
-#. Session repeat option
-#: src/pages/shuttlekaos/labels.ts
-msgid "Every 2 weeks"
-msgstr "Joka toinen viikko"
+#. Label above a number of weeks between repeats
+#: src/pages/shuttlekaos/SettingsForm.tsx
+msgid "Every"
+msgstr "Kuinka usein"
 
 #: src/pages/shuttlekaos/LocationPicker.tsx
 msgid "Every hall has its own rules. Some only let in members of the club that rents it, others charge a fee. Only pick a hall you know how to get into."
 msgstr "Jokaisella hallilla on omat sääntönsä. Osa päästää sisään vain hallia vuokraavan seuran jäsenet, osa perii maksun. Valitse vain halli, johon tiedät miten pääsee."
+
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Every logged-in player can see you in rankings and open your stats."
+msgstr "Kaikki kirjautuneet pelaajat näkevät sinut rankingeissa ja voivat avata tilastosi."
 
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "Every spot is filled. Nice work!"
@@ -1750,10 +1808,6 @@ msgstr "Kaikki paikat on täytetty. Hienoa!"
 msgid "Everyone"
 msgstr "Kaikki kaikkia vastaan"
 
-#: src/pages/board/NewSeasonModal.tsx
-msgid "Everyone from {fromLabel} is already in {toLabel}."
-msgstr "Kaikki kaudelta {fromLabel} ovat jo kaudella {toLabel}."
-
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Everyone gets the final standings."
 msgstr "Kaikki näkevät lopputilanteen."
@@ -1761,10 +1815,6 @@ msgstr "Kaikki näkevät lopputilanteen."
 #: src/pages/shuttlekaos/PairPicker.tsx
 msgid "Everyone has a partner."
 msgstr "Kaikilla on pari."
-
-#: src/pages/board/MembersOverview.tsx
-msgid "Everyone has paid!"
-msgstr "Kaikki ovat maksaneet!"
 
 #. Rounds until everyone has played together, e.g. Everyone together, ~9 rounds
 #: src/pages/shuttlekaos/SettingsSummary.tsx
@@ -1782,11 +1832,6 @@ msgstr "Poistu keskittymistilasta"
 #: src/pages/shuttlekaos/HallScreen.tsx
 msgid "Exit full screen"
 msgstr "Poistu koko näytöstä"
-
-#. Table column: kroner the memberships should bring in
-#: src/pages/board/MembersOverview.tsx
-msgid "Expected"
-msgstr "Odotettu"
 
 #. Tooltip on the flask icon next to ShuttleKaos in menus
 #: src/components/layout/ExperimentalMark.tsx
@@ -1806,7 +1851,7 @@ msgstr "Virhe"
 msgid "Fault!"
 msgstr "Virhe!"
 
-#: src/pages/shuttlekaos/StatsPage.tsx
+#: src/pages/shuttlekaos/MyStats.tsx
 msgid "Favorite partners"
 msgstr "Suosikkiparit"
 
@@ -1824,14 +1869,13 @@ msgstr "Täytä lomake"
 msgid "Final standings"
 msgstr "Lopputilanne"
 
-#. Button that looks up an account by email
-#: src/pages/board/MembershipForm.tsx
-msgid "Find"
-msgstr "Hae"
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+msgid "Find players"
+msgstr "Etsi pelaajia"
 
 #: src/pages/join/JoinPage.tsx
-msgid "Find the plan that fits you and send a request. The board takes it from there."
-msgstr "Löydä sinulle sopiva jäsenyystyyppi ja lähetä hakemus. Hallitus hoitaa loput."
+msgid "Find the plan that fits you, then sign up in the club's member system."
+msgstr "Löydä sinulle sopiva jäsenyys ja liity sitten seuran jäsenjärjestelmässä."
 
 #: src/components/layout/MobileMenu.tsx
 msgid "Find us"
@@ -1905,12 +1949,7 @@ msgstr "Alatunnisteen merkki"
 msgid "Footer menu"
 msgstr "Alatunnisteen valikko"
 
-#. Label: who the membership is for
-#: src/pages/board/MembershipForm.tsx
-msgid "For"
-msgstr "Kenelle"
-
-#. Heading for your places in your latest sessions
+#. Heading for a player's places in their latest sessions
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Form"
 msgstr "Vire"
@@ -1927,9 +1966,30 @@ msgstr "Pelimuoto"
 msgid "Frame shot!"
 msgstr "Suoraan kehykseen!"
 
-#: src/components/auth/MyMemberships.tsx
-msgid "From {from}"
-msgstr "Voimassa {from} alkaen"
+#. Small tag next to a player in the rankings who is your friend
+#. Tag on a search result: this player is one of your ShuttleKaos friends
+#: src/pages/shuttlekaos/PlayerPicker.tsx
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "Friend"
+msgstr "Kaveri"
+
+#. Switch: notify me about new and accepted friend requests
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Friend requests"
+msgstr "Kaveripyynnöt"
+
+#. Badge on a player profile: you and this player are friends
+#. Heading: the list of your ShuttleKaos friends
+#. Rankings level: you and your friends
+#. Row in the account menu that opens the list of your ShuttleKaos friends
+#. Shown next to a player who is already your friend
+#. Who sees my ShuttleKaos ranking and stats: only my friends
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "Friends"
+msgstr "Kaverit"
 
 #: src/pages/board/visitors/VisitorsPage.tsx
 msgid "From other sites"
@@ -2000,10 +2060,19 @@ msgstr "Ota yhteyttä"
 msgid "Get under it and hit it as it drops. Swing on the move to steer."
 msgstr "Mene pallon alle ja lyö, kun se putoaa. Lyö liikkeessä, niin ohjaat palloa."
 
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Give the hall a name."
+msgstr "Anna hallille nimi."
+
 #. Color palette name, a soft blue-green
 #: src/components/layout/VariantPanel.tsx
 msgid "Glacier"
 msgstr "Jäätikkö"
+
+#. Playful nudge under 'Nothing new' in the empty notification list
+#: src/components/notifications/NotificationBell.tsx
+msgid "Go play!"
+msgstr "Kentälle siitä!"
 
 #: src/pages/training/TrainingPage.tsx
 msgid "Go to season {currentLabel}"
@@ -2044,6 +2113,18 @@ msgstr "Ryhmät"
 msgid "Half price on Beginners your first season"
 msgstr "Aloittelijat puoleen hintaan ensimmäisenä kautena"
 
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Hall name"
+msgstr "Hallin nimi"
+
+#: src/pages/board/halls/HallsPage.tsx
+msgid "Hall name or address"
+msgstr "Hallin nimi tai osoite"
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Hall name or street address"
+msgstr "Hallin nimi tai katuosoite"
+
 #: src/pages/study/notfound/ideas/Scoreboard.tsx
 msgid "Hall scoreboard"
 msgstr "Hallin tulostaulu"
@@ -2052,6 +2133,11 @@ msgstr "Hallin tulostaulu"
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Hall screen"
 msgstr "Hallinäyttö"
+
+#. Switch: notify me about halls I added and reports I sent
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Halls and reports"
+msgstr "Hallit ja tekemäni ilmoitukset"
 
 #: src/pages/club/sections.tsx
 msgid "Has something happened in the club that isn’t okay? You can report it to the Norwegian sports federation, outside the club."
@@ -2075,7 +2161,6 @@ msgid "Hi! I have a question about paying for my membership."
 msgstr "Hei! Minulla on kysymys jäsenyyteni maksamisesta."
 
 #: src/pages/membership/MembershipPage.tsx
-#: src/pages/membership/MyMembershipPage.tsx
 msgid "Hi! I'd like to change or end my membership."
 msgstr "Hei! Haluaisin muuttaa tai lopettaa jäsenyyteni."
 
@@ -2091,17 +2176,19 @@ msgstr "Hei! Haluaisin liittyä kesken kauden. Paljonko se maksaisi?"
 msgid "Hi! Let me know when a spot opens up in a group."
 msgstr "Hei! Kertokaa minulle, kun ryhmään vapautuu paikka."
 
-#: src/pages/shuttlekaos/LocationPicker.tsx
-msgid "Hi! Please add this hall to ShuttleKaos: "
-msgstr "Hei! Voisitteko lisätä tämän hallin ShuttleKaosiin: "
-
 #: src/data/contact.ts
 msgid "Hi! We'd like to hear more about sponsoring the club."
 msgstr "Hei! Haluaisimme kuulla lisää seuran sponsoroinnista."
 
-#: src/pages/board/PeopleList.tsx
-msgid "Hide memberships for {name}"
-msgstr "Piilota jäsenyydet: {name}"
+#. Badge: this sports hall is not shown to players
+#: src/pages/board/halls/HallList.tsx
+msgid "Hidden"
+msgstr "Piilotettu"
+
+#. Button: take a sports hall out of the list players pick from
+#: src/pages/board/halls/HallList.tsx
+msgid "Hide"
+msgstr "Piilota"
 
 #: src/pages/board/visitors/ViewsChart.tsx
 msgid "Hide the numbers"
@@ -2231,10 +2318,6 @@ msgstr "Pidä pallo ilmassa"
 msgid "Keep playing"
 msgstr "Jatka pelaamista"
 
-#: src/pages/board/MembershipForm.tsx
-msgid "Keep the note to {NOTE_MAX} characters"
-msgstr "Muistiinpanossa saa olla enintään {NOTE_MAX} merkkiä"
-
 #: src/pages/study/notfound/ideas/KeepItUp.tsx
 msgid "Keep-it-up game. Move the racket with the arrow keys and press Space or Enter to hit the shuttle when it falls to the racket."
 msgstr "Pidä pallo ilmassa -peli. Liikuta mailaa nuolinäppäimillä ja lyö palloa välilyönnillä tai Enterillä, kun se putoaa mailalle."
@@ -2276,15 +2359,10 @@ msgstr "Suuri"
 msgid "Last 5"
 msgstr "Viimeiset 5"
 
-#. Under your places in your latest sessions
+#. Under a player's places in their latest sessions
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Last 5, newest on the right"
 msgstr "Viimeiset 5, uusin oikealla"
-
-#. Who last edited this membership. {who} is a name or 'the board'
-#: src/pages/board/MembershipList.tsx
-msgid "Last changed by {who} · {day}"
-msgstr "Viimeksi muuttanut {who} · {day}"
 
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Last date"
@@ -2337,7 +2415,9 @@ msgstr "Jätä tämä tyhjäksi"
 msgid "Leave this session?"
 msgstr "Poistutaanko tästä sessiosta?"
 
+#. Label for the rankings level picker (friends, region, country…)
 #: src/pages/shuttlekaos/PublicSessions.tsx
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Level"
 msgstr "Taso"
@@ -2404,10 +2484,6 @@ msgstr "Yhdistä pelaajia"
 msgid "Link your account to your name, and the result shows up in your history."
 msgstr "Yhdistä tilisi nimeesi, niin tulos näkyy historiassasi."
 
-#: src/pages/board/MembershipForm.tsx
-msgid "Linked account email"
-msgstr "Linkitetyn tilin sähköposti"
-
 #: src/pages/shuttlekaos/LinkPlayers.tsx
 msgid "Linked. The session is in your history now."
 msgstr "Yhdistetty. Sessio on nyt historiassasi."
@@ -2460,7 +2536,6 @@ msgstr "Sijainti on pois päältä. Salli se selaimessa tai valitse halli listal
 
 #: src/components/auth/LoginModal.tsx
 #: src/components/auth/UserMenu.tsx
-#: src/pages/membership/MyMembershipPage.tsx
 #: src/pages/shuttlekaos/LoginPrompt.tsx
 msgid "Log in"
 msgstr "Kirjaudu sisään"
@@ -2477,17 +2552,17 @@ msgstr "Kirjaudu ja liity"
 msgid "Log in to join. Watching works without an account."
 msgstr "Kirjaudu sisään liittyäksesi. Seuraaminen onnistuu ilman tiliä."
 
-#: src/pages/membership/MyMembershipPage.tsx
-msgid "Log in to see your membership and your requests."
-msgstr "Kirjaudu sisään, niin näet jäsenyytesi ja hakemuksesi."
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
+msgid "Log in to see players."
+msgstr "Kirjaudu sisään, niin näet pelaajat."
+
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
+msgid "Log in to see the rankings."
+msgstr "Kirjaudu sisään, niin näet rankingit."
 
 #: src/pages/shuttlekaos/StatsPage.tsx
 msgid "Log in to see your stats from the sessions you played."
 msgstr "Kirjaudu sisään, niin näet tilastosi pelaamistasi sessioista."
-
-#: src/pages/join/JoinPage.tsx
-msgid "Log in to send your request"
-msgstr "Kirjaudu sisään ja lähetä hakemus"
 
 #: src/components/auth/UserMenu.tsx
 msgid "Log in to sign up for volunteer shifts. Board members can edit the site."
@@ -2513,14 +2588,6 @@ msgstr "Olet kirjautunut: {email}, mutta profiilisi ei latautunut."
 msgid "Login was canceled."
 msgstr "Kirjautuminen peruttiin."
 
-#: src/pages/board/NewSeasonModal.tsx
-msgid "Looking at season {fromLabel}…"
-msgstr "Katsotaan kautta {fromLabel}…"
-
-#: src/pages/board/MembershipForm.tsx
-msgid "Looking for the account…"
-msgstr "Etsitään tiliä…"
-
 #: src/pages/shuttlekaos/labels.ts
 msgid "Lost"
 msgstr "Tappiot"
@@ -2530,30 +2597,11 @@ msgstr "Tappiot"
 msgid "Main menu"
 msgstr "Päävalikko"
 
-#: src/pages/board/BulkActions.tsx
-#: src/pages/board/MarkPaidModal.tsx
-msgid "Mark {count} as paid"
-msgstr "Merkitse {count} maksetuksi"
-
-#: src/pages/board/MarkPaidModal.tsx
-#: src/pages/board/MembershipList.tsx
-msgid "Mark as paid"
-msgstr "Merkitse maksetuksi"
-
-#: src/pages/board/MarkPaidModal.tsx
-msgid "Marked {done, plural, one {# membership} other {# memberships}} as paid"
-msgstr "{done, plural, one {# jäsenyys merkitty maksetuksi} other {# jäsenyyttä merkitty maksetuksi}}"
-
-#. Who marked this membership as paid. {who} is a name or 'the board'
-#: src/pages/board/MembershipList.tsx
-msgid "Marked paid by {who}"
-msgstr "Merkinnyt maksetuksi {who}"
-
 #: src/pages/shuttlekaos/StandingsTable.tsx
 msgid "Matches"
 msgstr "Ottelut"
 
-#. Stats tile: share of matches you won
+#. Stats tile: share of matches the player won
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Matches won"
 msgstr "Voitetut ottelut"
@@ -2571,21 +2619,10 @@ msgstr "Minä"
 msgid "Meeting"
 msgstr "Kokous"
 
-#. Badge: has a club membership this season
-#: src/components/auth/ProfileCard.tsx
-msgid "Member"
-msgstr "Jäsen"
-
-#. Payment method: paid on the external membership website
-#: src/pages/board/format.ts
-msgid "Member site"
-msgstr "Jäsensivusto"
-
-#. Tab: everyone with an account or a membership
-#: src/pages/board/MembersOverview.tsx
-#: src/pages/board/MembersPage.tsx
-msgid "Members"
-msgstr "Jäsenet"
+#: src/components/auth/UserMenu.tsx
+#: src/pages/board/BoardNav.tsx
+msgid "Member admin"
+msgstr "Jäsenhallinta"
 
 #: src/pages/membership/MembershipPage.tsx
 msgid "Members also get a deal at {onlyDealName}. <0>See the member deal</0>"
@@ -2598,35 +2635,16 @@ msgstr "Jäsenet saavat etuja myös kumppaneiltamme. <0>Katso jäsenedut</0>"
 #. Main menu
 #: src/components/layout/nav.ts
 #: src/pages/membership/MembershipPage.tsx
-#: src/pages/membership/MyMembershipPage.tsx
 msgid "Membership"
 msgstr "Jäsenyys"
-
-#: src/pages/board/MembershipForm.tsx
-msgid "Membership added"
-msgstr "Jäsenyys lisätty"
 
 #: src/pages/membership/MembershipPage.tsx
 msgid "Membership and prices"
 msgstr "Jäsenyys ja hinnat"
 
-#: src/pages/board/DeleteMembershipModal.tsx
-msgid "Membership for {name} deleted"
-msgstr "Jäsenyys poistettu: {name}"
-
-#: src/pages/board/MembershipForm.tsx
-msgid "Membership saved"
-msgstr "Jäsenyys tallennettu"
-
-#. Sticky title of the board page that lists memberships
-#. Table column: the person's memberships this season
-#: src/components/layout/PageTitle.tsx
-#: src/pages/board/BoardNav.tsx
-#: src/pages/board/MembersOverview.tsx
-#: src/pages/board/MembersPage.tsx
-#: src/pages/board/PeopleList.tsx
-msgid "Memberships"
-msgstr "Jäsenyydet"
+#: src/components/auth/UserMenu.tsx
+msgid "Memberships and payments live in the club's member system. It has its own login."
+msgstr "Jäsenyydet ja maksut ovat seuran jäsenjärjestelmässä. Siihen kirjaudutaan erikseen."
 
 #: src/components/layout/VariantPanel.tsx
 msgid "Menu"
@@ -2659,10 +2677,6 @@ msgstr "Ei ihan napakymppi"
 msgid "Missed!"
 msgstr "Ohi!"
 
-#: src/pages/shuttlekaos/LocationPicker.tsx
-msgid "Missing a hall?"
-msgstr "Puuttuuko halli?"
-
 #. Table column: calendar month
 #: src/components/training/TrainingSchedule.tsx
 #: src/pages/board/visitors/ViewsChart.tsx
@@ -2682,34 +2696,23 @@ msgstr "Lisää uutisia"
 msgid "More stats"
 msgstr "Lisää tilastoja"
 
-#: src/pages/board/MembersPage.tsx
-msgid "More ways to add"
-msgstr "Muut lisäystavat"
-
 #: src/pages/join/JoinPage.tsx
 msgid "My child"
 msgstr "Lapseni"
 
-#: src/components/layout/PageTitle.tsx
+#: src/components/auth/UserMenu.tsx
 #: src/components/layout/SiteFooter.tsx
 #: src/pages/board/visitors/pageNames.ts
 #: src/pages/home/components/StartCards.tsx
 #: src/pages/membership/MembershipPage.tsx
-#: src/pages/membership/MyMembershipPage.tsx
 msgid "My membership"
 msgstr "Oma jäsenyys"
 
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/MembershipList.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 #: src/pages/contact/ContactSection.tsx
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Name"
 msgstr "Nimi"
-
-#: src/pages/board/MembersPage.tsx
-msgid "Name or email"
-msgstr "Nimi tai sähköposti"
 
 #: src/pages/board/access/AddAdminForm.tsx
 msgid "name@example.com"
@@ -2719,6 +2722,16 @@ msgstr "nimi@esimerkki.fi"
 #: src/pages/shuttlekaos/PublicSessions.tsx
 msgid "Nearest first"
 msgstr "Lähin ensin"
+
+#. Hall filter: halls waiting for approval and halls with open reports
+#: src/pages/board/halls/HallsPage.tsx
+msgid "Needs review"
+msgstr "Tarkistettavat"
+
+#. Marks a notification the player has not seen before
+#: src/components/notifications/NotificationItem.tsx
+msgid "New"
+msgstr "Uusi"
 
 #: src/components/auth/errors.ts
 msgid "New accounts are closed right now."
@@ -2798,16 +2811,10 @@ msgstr "Seuraavaksi: <0>{0}</0>, päivä tulossa pian"
 msgid "Next: {nextName}"
 msgstr "Seuraava: {nextName}"
 
-#: src/pages/board/MembershipList.tsx
-#: src/pages/board/PeopleList.tsx
-msgid "No account"
-msgstr "Ei tiliä"
-
 #: src/pages/shuttlekaos/LinkPlayers.tsx
 msgid "No account found. People only show up if they allow it in their account menu."
 msgstr "Tiliä ei löytynyt. Ihmiset näkyvät vain, jos he sallivat sen tilivalikossaan."
 
-#: src/pages/board/MembershipForm.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "No account with that email"
 msgstr "Tällä sähköpostilla ei ole tiliä"
@@ -2815,10 +2822,6 @@ msgstr "Tällä sähköpostilla ei ole tiliä"
 #: src/access/queries.ts
 msgid "No account with this email yet. Ask them to log in once first."
 msgstr "Tällä sähköpostilla ei ole vielä tiliä. Pyydä häntä kirjautumaan ensin kerran sisään."
-
-#: src/pages/board/MembersPage.tsx
-msgid "No accounts or memberships yet"
-msgstr "Ei vielä tilejä tai jäsenyyksiä"
 
 #: src/pages/training/TrainingPage.tsx
 msgid "No breaks this season."
@@ -2836,6 +2839,10 @@ msgstr "Ei muutosta"
 msgid "No coach"
 msgstr "Ei valmentajaa"
 
+#: src/pages/board/halls/HallsPage.tsx
+msgid "No disabled or hidden halls"
+msgstr "Ei käytöstä poistettuja tai piilotettuja halleja"
+
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "No doubles partners yet."
 msgstr "Ei vielä nelinpelipareja."
@@ -2852,40 +2859,26 @@ msgstr "Yksikään tapahtuma ei vastaa suodatinta"
 msgid "No events with shifts yet"
 msgstr "Ei vielä tapahtumia, joissa on vuoroja"
 
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+msgid "No friends yet. Search above, or tap a player's name in a session."
+msgstr "Ei vielä kavereita. Hae yltä tai napauta pelaajan nimeä sessiossa."
+
 #: src/pages/shuttlekaos/LocationPicker.tsx
 msgid "No hall from the list is close to you. Pick one here."
 msgstr "Lähelläsi ei ole listan hallia. Valitse halli tästä."
 
+#: src/pages/board/halls/HallsPage.tsx
 #: src/pages/shuttlekaos/LocationPicker.tsx
 msgid "No hall matches \"{trimmed}\"."
 msgstr "Mikään halli ei vastaa hakua ”{trimmed}”."
 
+#: src/pages/board/halls/HallsPage.tsx
+msgid "No halls yet"
+msgstr "Ei vielä halleja"
+
 #: src/pages/shuttlekaos/LocationPicker.tsx
 msgid "No location. Add one so people know where to go."
 msgstr "Ei paikkaa. Lisää paikka, niin muut tietävät minne tulla."
-
-#. Badge: this person has no membership in the chosen season
-#. People filter: account without a membership
-#: src/pages/board/MembersPage.tsx
-#: src/pages/board/PeopleList.tsx
-msgid "No membership"
-msgstr "Ei jäsenyyttä"
-
-#: src/pages/membership/MyMembershipPage.tsx
-msgid "No membership yet. Pick a plan and send a request!"
-msgstr "Ei vielä jäsenyyttä. Valitse jäsenyystyyppi ja lähetä hakemus!"
-
-#: src/pages/board/MembersPage.tsx
-msgid "No memberships in {seasonLabel} yet"
-msgstr "Kaudella {seasonLabel} ei ole vielä jäsenyyksiä"
-
-#: src/pages/board/MembersPage.tsx
-msgid "No memberships this season yet"
-msgstr "Tällä kaudella ei ole vielä jäsenyyksiä"
-
-#: src/pages/board/MembersPage.tsx
-msgid "No memberships yet"
-msgstr "Ei vielä jäsenyyksiä"
 
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "No messages yet"
@@ -2899,17 +2892,22 @@ msgstr "Uusia päiviä ei lisätä. Jo suunnitellut päivät jäävät. Poista n
 msgid "No new dates will be added."
 msgstr "Uusia päiviä ei lisätä."
 
-#: src/pages/board/MembersPage.tsx
-msgid "No one matches"
-msgstr "Ei osumia"
-
-#: src/pages/board/MembersPage.tsx
-msgid "No open requests. All caught up!"
-msgstr "Ei avoimia hakemuksia. Kaikki käsitelty!"
+#. Who sees my ShuttleKaos ranking and stats: nobody but me
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "No one"
+msgstr "Ei kukaan"
 
 #: src/components/auth/LoginModal.tsx
 msgid "No password needed."
 msgstr "Salasanaa ei tarvita."
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "No places found. Try the street address."
+msgstr "Paikkoja ei löytynyt. Kokeile katuosoitetta."
+
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+msgid "No players found."
+msgstr "Pelaajia ei löytynyt."
 
 #: src/pages/shuttlekaos/HallScreen.tsx
 #: src/pages/shuttlekaos/PlayerPicker.tsx
@@ -2928,9 +2926,18 @@ msgstr "Mikään julkaisu ei vastaa hakua"
 msgid "No prices here yet. <0>Ask the board</0>"
 msgstr "Ei vielä hintoja. <0>Kysy hallitukselta</0>"
 
-#: src/pages/board/MembersPage.tsx
-msgid "No requests match"
-msgstr "Mikään hakemus ei vastaa hakua"
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
+msgid "No public sessions yet"
+msgstr "Ei vielä julkisia sessioita"
+
+#: src/pages/shuttlekaos/profile/RatingTile.tsx
+msgid "No ranked matches in {year}"
+msgstr "Ei rankingotteluita vuonna {year}"
+
+#. Title when there are no rankings to show
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
+msgid "No rankings yet"
+msgstr "Ei vielä rankingeja"
 
 #. A match that has no valid score
 #: src/pages/shuttlekaos/MatchGrid.tsx
@@ -2966,6 +2973,14 @@ msgstr "Ei harjoituksia: {range}."
 msgid "No training: {reason}"
 msgstr "Ei harjoituksia: {reason}"
 
+#: src/pages/board/halls/HallList.tsx
+msgid "No upcoming sessions"
+msgstr "Ei tulevia sessioita"
+
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "No upcoming sessions here."
+msgstr "Täällä ei ole tulevia sessioita."
+
 #: src/pages/board/visitors/VisitorsPage.tsx
 msgid "No visits counted yet"
 msgstr "Käyntejä ei ole vielä laskettu"
@@ -2982,6 +2997,10 @@ msgstr "Tämän jälkeen kukaan ei voi liittyä."
 msgid "Nobody can join after this. Round 1 gets drawn right away."
 msgstr "Tämän jälkeen kukaan ei voi liittyä. Kierros 1 arvotaan heti."
 
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "Nobody is ranked here yet."
+msgstr "Tällä listalla ei ole vielä ketään."
+
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "Nobody yet."
 msgstr "Ei vielä ketään."
@@ -2991,9 +3010,9 @@ msgstr "Ei vielä ketään."
 msgid "None"
 msgstr "Ei mitään"
 
-#: src/pages/board/MarkPaidModal.tsx
-msgid "Not marked as paid: {missedNames}"
-msgstr "Ei merkitty maksetuksi: {missedNames}"
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "North America"
+msgstr "Pohjois-Amerikka"
 
 #. Hides the banner that suggests adding ShuttleKaos to the Home screen
 #: src/components/auth/NameModal.tsx
@@ -3001,14 +3020,10 @@ msgstr "Ei merkitty maksetuksi: {missedNames}"
 msgid "Not now"
 msgstr "Ei nyt"
 
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/MembershipList.tsx
-msgid "Not paid"
-msgstr "Maksamatta"
-
-#: src/components/auth/MyMemberships.tsx
-msgid "Not paid yet"
-msgstr "Ei vielä maksettu"
+#. A player has too few matches this year to get a rating
+#: src/pages/shuttlekaos/profile/RatingTile.tsx
+msgid "Not ranked yet"
+msgstr "Ei vielä rankingissa"
 
 #: src/pages/membership/MembershipPage.tsx
 msgid "Not sure? Start as a beginner."
@@ -3019,11 +3034,14 @@ msgstr "Epävarma? Aloita aloittelijana."
 msgid "Not yet"
 msgstr "Ei vielä"
 
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/MembershipForm.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Note"
 msgstr "Muistiinpano"
+
+#: src/pages/board/halls/HallDialogs.tsx
+#: src/pages/shuttlekaos/halls/ReportHall.tsx
+msgid "Note (optional)"
+msgstr "Muistiinpano (valinnainen)"
 
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Note for {name}"
@@ -3037,10 +3055,28 @@ msgstr "Muistiinpano tallennettu: {name}"
 msgid "Nothing matches these filters."
 msgstr "Mikään ei vastaa suodattimia."
 
+#. Shown when the player has no notifications
+#: src/components/notifications/NotificationBell.tsx
+msgid "Nothing new"
+msgstr "Ei mitään uutta"
+
 #: src/pages/events/EventsPage.tsx
 #: src/pages/home/HomePage.tsx
 msgid "Nothing planned yet. New events show up here."
 msgstr "Ei vielä suunniteltua. Uudet tapahtumat näkyvät täällä."
+
+#: src/pages/board/halls/HallsPage.tsx
+msgid "Nothing to review. All caught up!"
+msgstr "Ei tarkistettavaa. Kaikki käsitelty!"
+
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+#: src/components/notifications/NotificationBell.tsx
+msgid "Notifications"
+msgstr "Ilmoitukset"
+
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Notifications are kept for 30 days."
+msgstr "Ilmoitukset säilytetään 30 päivää."
 
 #. Session start option: start right away
 #: src/pages/shuttlekaos/labels.ts
@@ -3052,10 +3088,9 @@ msgstr "Nyt"
 msgid "Now on"
 msgstr "Käynnissä"
 
-#. Below the kroner received, e.g. of kr 112 800
-#: src/pages/board/MembersOverview.tsx
-msgid "of {expected}"
-msgstr "/ {expected}"
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "Oceania"
+msgstr "Oseania"
 
 #: src/pages/shuttlekaos/ScoreBox.tsx
 msgid "OK"
@@ -3077,6 +3112,11 @@ msgstr "Vanhempi juttu"
 #: src/pages/news/components/YearPager.tsx
 msgid "Older posts: {older}"
 msgstr "Vanhemmat jutut: {older}"
+
+#. Label above the weekdays a session repeats on
+#: src/pages/shuttlekaos/SettingsForm.tsx
+msgid "On"
+msgstr "Päivät"
 
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "On a shift that's gone"
@@ -3125,10 +3165,6 @@ msgstr "Toisen puolen on päästävä tavoitteeseen."
 msgid "Only admins can change board access."
 msgstr "Vain ylläpitäjät voivat muuttaa käyttöoikeuksia."
 
-#: src/memberships/queries.ts
-msgid "Only admins can change memberships."
-msgstr "Vain ylläpitäjät voivat muuttaa jäsenyyksiä."
-
 #: src/pages/shuttlekaos/labels.ts
 msgid "Only one side can reach the target."
 msgstr "Vain toinen puoli voi päästä tavoitteeseen."
@@ -3153,6 +3189,24 @@ msgstr "Vain hallitus näkee tämän."
 msgid "Only the organizer can do that."
 msgstr "Vain järjestäjä voi tehdä sen."
 
+#. Note on your own player profile
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "Only you see your rating and stats."
+msgstr "Vain sinä näet vahvuuslukusi ja tilastosi."
+
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "Only your friends see you here."
+msgstr "Vain kaverisi näkevät sinut täällä."
+
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Only your friends see you in rankings and your stats."
+msgstr "Vain kaverisi näkevät sinut rankingeissa ja voivat avata tilastosi."
+
+#. Note on your own player profile
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "Only your friends see your rating and stats."
+msgstr "Vain kaverisi näkevät vahvuuslukusi ja tilastosi."
+
 #. The shuttle hit the racket frame, not the strings
 #: src/pages/study/notfound/ideas/KeepItUp.tsx
 msgid "Oops, rim shot!"
@@ -3167,6 +3221,7 @@ msgid "Open in calendar app"
 msgstr "Avaa kalenterisovelluksessa"
 
 #: src/components/ui/AddressLink.tsx
+#: src/pages/board/halls/HallList.tsx
 #: src/pages/training/TrainingPage.tsx
 msgid "Open in maps"
 msgstr "Avaa kartalla"
@@ -3202,10 +3257,6 @@ msgstr "Ilmoittautuminen auki"
 #: src/pages/shuttlekaos/AddToHome.tsx
 msgid "Opens full screen, straight to your sessions."
 msgstr "Avautuu koko näytölle, suoraan sessioihisi."
-
-#: src/pages/board/MembershipForm.tsx
-msgid "Optional. Usually a parent's account."
-msgstr "Valinnainen. Yleensä vanhemman tili."
 
 #. Table heading for the options menu
 #: src/pages/shuttlekaos/home/SessionCards.tsx
@@ -3245,28 +3296,28 @@ msgstr "Org.nro {0}"
 msgid "Organizer"
 msgstr "Järjestäjä"
 
-#: src/components/auth/UserMenu.tsx
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 msgid "Organizers can find you by name when they set up a session."
 msgstr "Järjestäjät löytävät sinut nimellä, kun he luovat session."
-
-#. Payment method that is none of the listed ones
-#: src/pages/board/format.ts
-msgid "Other"
-msgstr "Muu"
 
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgctxt "ShuttleKaos points: pick your own number"
 msgid "Other"
 msgstr "Muu"
 
+#: src/pages/shuttlekaos/halls/labels.ts
+msgctxt "Why a sports hall was disabled"
+msgid "Other"
+msgstr "Muu syy"
+
 #. Heading: websites that linked visitors to us
 #: src/pages/board/visitors/VisitorsPage.tsx
 msgid "Other sites"
 msgstr "Muut sivustot"
 
-#: src/components/auth/UserMenu.tsx
-msgid "Others can add me to ShuttleKaos"
-msgstr "Muut voivat lisätä minut ShuttleKaosiin"
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Others can add me"
+msgstr "Muut voivat lisätä minut"
 
 #: src/pages/events/EventsPage.tsx
 msgid "Our tournaments at Bygdøhus run on volunteers. Grab a shift!"
@@ -3284,11 +3335,6 @@ msgstr "Ulkona!"
 #: src/components/layout/VariantPanel.tsx
 msgid "Outline"
 msgstr "Ääriviiva"
-
-#. Tab: the season's membership numbers at a glance
-#: src/pages/board/MembersPage.tsx
-msgid "Overview"
-msgstr "Yleiskatsaus"
 
 #. Short column heading for matches played
 #: src/pages/shuttlekaos/StandingsTable.tsx
@@ -3311,32 +3357,6 @@ msgstr "Sivua ei löydy, mutta ralli jatkuu"
 #: src/pages/board/visitors/VisitorsPage.tsx
 msgid "Page views"
 msgstr "Sivunkatselut"
-
-#. Badge: all of this person's memberships are paid
-#. People filter: everyone has paid
-#. Switch: the membership is paid
-#. Table column: whether and when the membership was paid
-#: src/components/auth/MyMemberships.tsx
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/MembershipForm.tsx
-#: src/pages/board/MembershipList.tsx
-#: src/pages/board/MembersOverview.tsx
-#: src/pages/board/MembersPage.tsx
-#: src/pages/board/PeopleList.tsx
-msgid "Paid"
-msgstr "Maksettu"
-
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/PaymentFields.tsx
-msgid "Paid on"
-msgstr "Maksupäivä"
-
-#. Label for the payment method, like Vipps or cash
-#. Label for the payment method, like Vipps or cash
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/PaymentFields.tsx
-msgid "Paid with"
-msgstr "Maksutapa"
 
 #: src/pages/shuttlekaos/StandingsTable.tsx
 msgid "Pair"
@@ -3389,16 +3409,9 @@ msgstr "Maksa"
 msgid "People can sign up now. You start it when everyone's there."
 msgstr "Pelaajat voivat ilmoittautua nyt. Sinä aloitat, kun kaikki ovat paikalla."
 
-#. Table column: from and to date of the membership
-#: src/pages/board/MembershipList.tsx
 #: src/pages/board/visitors/VisitorsPage.tsx
 msgid "Period"
 msgstr "Jakso"
-
-#. Table column: a person, with their account email
-#: src/pages/board/PeopleList.tsx
-msgid "Person"
-msgstr "Henkilö"
 
 #. Visitor numbers: views from mobile phones
 #: src/pages/board/visitors/VisitorsPage.tsx
@@ -3432,53 +3445,33 @@ msgstr "Valitse vapaa vuoro alta ja napauta Ilmoittaudu."
 msgid "Pick a free shift below. Log in first, it takes a minute."
 msgstr "Valitse vapaa vuoro alta. Kirjaudu ensin sisään, se käy nopeasti."
 
-#: src/pages/board/MembershipForm.tsx
-msgid "Pick a plan"
-msgstr "Valitse jäsenyystyyppi"
-
 #: src/pages/join/JoinPage.tsx
 msgid "Pick a plan above to see the price."
 msgstr "Valitse jäsenyys yltä, niin näet hinnan."
 
-#: src/pages/board/MembersPage.tsx
-msgid "Pick a season to copy last season's members"
-msgstr "Valitse kausi, niin voit kopioida edellisen kauden jäsenet"
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "Pick a reason"
+msgstr "Valitse syy"
 
 #: src/pages/news/NewsPostPage.tsx
 msgid "Pick a shift"
 msgstr "Valitse vuoro"
 
-#: src/pages/board/MembershipForm.tsx
-msgid "Pick a start date"
-msgstr "Valitse alkupäivä"
-
 #: src/pages/shuttlekaos/home/HowItWorks.tsx
 msgid "Pick Americano or Mexicano and how many courts. That's it."
 msgstr "Valitse Americano tai Mexicano ja kenttien määrä. Siinä kaikki."
-
-#: src/pages/board/MembershipForm.tsx
-msgid "Pick an end date"
-msgstr "Valitse loppupäivä"
 
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Pick how many rounds to play."
 msgstr "Valitse pelattavien kierrosten määrä."
 
-#: src/pages/board/format.ts
-msgid "Pick how they paid"
-msgstr "Valitse maksutapa"
-
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Pick none for all levels."
 msgstr "Älä valitse mitään, niin kaikki tasot käyvät."
 
-#: src/pages/board/PaymentFields.tsx
-msgid "Pick one"
-msgstr "Valitse"
-
-#: src/pages/board/format.ts
-msgid "Pick the day they paid"
-msgstr "Valitse maksupäivä"
+#: src/pages/join/JoinPage.tsx
+msgid "Pick the same membership there."
+msgstr "Valitse sama jäsenyys siellä."
 
 #: src/pages/join/JoinPage.tsx
 msgid "Pick who is joining above."
@@ -3487,16 +3480,6 @@ msgstr "Valitse yltä, kuka liittyy."
 #: src/components/styles/court/CourtHero.tsx
 msgid "Pick your group on the court"
 msgstr "Valitse ryhmäsi kentältä"
-
-#. Label: the membership plan, like Adults or Junior
-#. Table column: the membership plan, like Adults or Junior
-#. Table column: the membership plan, like Adults or Junior
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/MembershipForm.tsx
-#: src/pages/board/MembershipList.tsx
-#: src/pages/board/MembersOverview.tsx
-msgid "Plan"
-msgstr "Jäsenyystyyppi"
 
 #: src/components/styles/court/CourtHero.tsx
 msgid "Play"
@@ -3534,12 +3517,14 @@ msgstr "Katso uusinta uudelleen"
 msgid "Played"
 msgstr "Pelatut ottelut"
 
+#. Browser tab title for a player profile
+#. Page title of a player profile
 #: src/pages/shuttlekaos/MatchGrid.tsx
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
 #: src/pages/shuttlekaos/StandingsTable.tsx
 msgid "Player"
 msgstr "Pelaaja"
 
-#: src/pages/board/MembershipForm.tsx
 #: src/pages/shuttlekaos/PlayerPicker.tsx
 msgid "Player name"
 msgstr "Pelaajan nimi"
@@ -3552,6 +3537,10 @@ msgstr "Pelaajan nimi"
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Players"
 msgstr "Pelaajat"
+
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "Players can't pick <0>{name}</0> for new sessions while it is disabled."
+msgstr "Pelaajat eivät voi valita hallia <0>{name}</0> uusiin sessioihin, kun se on pois käytöstä."
 
 #: src/components/auth/NameModal.tsx
 msgid "Players see your first name. Your last name only shows when two people share a first name."
@@ -3589,7 +3578,7 @@ msgstr "Kling! Osui kehykseen"
 msgid "Pock!"
 msgstr "Poks!"
 
-#. Stats tile: sessions where you finished in the top 3
+#. Stats tile: sessions where the player finished in the top 3
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Podiums"
 msgstr "Palkintosijat"
@@ -3628,16 +3617,6 @@ msgstr "Pisteet erävoittoon"
 #: src/components/training/TrainingSchedule.tsx
 msgid "Previous"
 msgstr "Edellinen"
-
-#: src/pages/board/MembershipForm.tsx
-#: src/pages/board/MembershipList.tsx
-msgid "Price"
-msgstr "Hinta"
-
-#. Spreadsheet column: price in Norwegian kroner
-#: src/pages/board/membersCsv.ts
-msgid "Price (kr)"
-msgstr "Hinta (NOK)"
 
 #: src/pages/training/TrainingPage.tsx
 msgid "Prices and joining"
@@ -3689,6 +3668,11 @@ msgstr "Julkiset sessiot"
 #: src/pages/shuttlekaos/home/LobbyPage.tsx
 msgid "Public sessions anyone can join. Jump in or watch the scores live."
 msgstr "Julkiset sessiot, joihin kuka tahansa voi liittyä. Hyppää mukaan tai seuraa tuloksia livenä."
+
+#. Note above a player's stats: they only count sessions that are public
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
+msgid "Public sessions only"
+msgstr "Vain julkiset sessiot"
 
 #: src/pages/shuttlekaos/home/QuietCourt.tsx
 msgid "Public sessions show up here the moment someone opens one."
@@ -3746,6 +3730,29 @@ msgstr "Ralli käynnissä"
 msgid "Rank"
 msgstr "Sija"
 
+#. Browser tab title for the ShuttleKaos rankings
+#. Page title: player rankings by rating
+#. ShuttleKaos tab: player rankings by rating
+#: src/pages/shuttlekaos/home/HomeShell.tsx
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
+msgid "Rankings"
+msgstr "Ranking"
+
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
+msgid "Rankings show up once public sessions with a hall have been played."
+msgstr "Rankingit näkyvät, kun on pelattu julkisia sessioita, joille on valittu halli."
+
+#. Label of the rating tile on a player profile
+#. Read out before a player's rating number
+#: src/pages/shuttlekaos/profile/RatingTile.tsx
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "Rating"
+msgstr "Vahvuusluku"
+
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "Ratings count public sessions in {year}. Play {MIN_RANKED_MATCHES} matches to get on the list."
+msgstr "Vahvuusluvut lasketaan vuoden {year} julkisista sessioista. Pelaa {MIN_RANKED_MATCHES} ottelua, niin pääset listalle."
+
 #: src/pages/club/sections.tsx
 msgid "Read about privacy"
 msgstr "Lue tietosuojasta"
@@ -3754,10 +3761,14 @@ msgstr "Lue tietosuojasta"
 msgid "Ready for chaos?"
 msgstr "Valmiina kaaokseen?"
 
-#. Money paid in so far for memberships
-#: src/pages/board/MembersOverview.tsx
-msgid "Received"
-msgstr "Saatu"
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "Reason"
+msgstr "Syy"
+
+#. Rankings level: one region, picked in the list next to it
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
+msgid "Region"
+msgstr "Alue"
 
 #: src/components/events/EventDetails.tsx
 msgid "Registration closed"
@@ -3768,12 +3779,19 @@ msgstr "Ilmoittautuminen on päättynyt"
 msgid "Regular"
 msgstr "Normaali"
 
+#. Button: say no to a sports hall a player added
+#: src/pages/board/halls/HallList.tsx
+msgid "Reject"
+msgstr "Hylkää"
+
 #: src/pages/news/NewsPostPage.tsx
 msgid "Related event"
 msgstr "Tapahtuma"
 
+#. Button: remove this player from your friends
 #. Button: take away someone's admin access
 #. Button: take away someone's admin access
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
 #: src/pages/board/access/AccessPage.tsx
 #: src/pages/board/access/RemoveAdminModal.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
@@ -3788,13 +3806,30 @@ msgstr "Poista {name}"
 msgid "Remove {name} as admin"
 msgstr "Poista {name} ylläpitäjistä"
 
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+msgid "Remove {name} from your friends"
+msgstr "Poista {name} kavereistasi"
+
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+msgid "Remove {name} from your friends?"
+msgstr "Poistetaanko {name} kavereistasi?"
+
 #: src/pages/shuttlekaos/PlayerPicker.tsx
 msgid "Remove {playerName}"
 msgstr "Poista {playerName}"
 
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "Remove {shortName} as a friend?"
+msgstr "Poistetaanko {shortName} kavereistasi?"
+
 #: src/pages/board/access/RemoveAdminModal.tsx
 msgid "Remove admin?"
 msgstr "Poistetaanko ylläpitäjä?"
+
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "Remove friend"
+msgstr "Poista kaveri"
 
 #: src/pages/shuttlekaos/LocationPicker.tsx
 msgid "Remove location"
@@ -3823,25 +3858,40 @@ msgstr "Poistetaanko sinut?"
 msgid "Repeat"
 msgstr "Toista"
 
-#. weekday is a day name, e.g. Thursday
+#. Session repeat option: happens again on set weekdays
 #: src/pages/shuttlekaos/labels.ts
-msgid "Repeats every {weekday}"
-msgstr "Toistuu joka {weekday}"
+msgid "Repeats"
+msgstr "Toistuu"
 
-#. weekday is a day name, e.g. Thursday. date is the last date
+#. weekdays lists day names, e.g. Tuesday and Thursday
 #: src/pages/shuttlekaos/labels.ts
-msgid "Repeats every {weekday} until {date}"
-msgstr "Toistuu joka {weekday} {date} asti"
+msgid "Repeats every {weekdays}"
+msgstr "Toistuu joka {weekdays}"
 
-#. weekday is a day name, e.g. Thursday
+#. weekdays lists day names, e.g. Tuesday and Thursday. date is the last date
 #: src/pages/shuttlekaos/labels.ts
-msgid "Repeats every other {weekday}"
-msgstr "Toistuu joka toinen {weekday}"
+msgid "Repeats every {weekdays} until {date}"
+msgstr "Toistuu joka {weekdays} {date} asti"
 
-#. weekday is a day name, e.g. Thursday. date is the last date
+#. weeks is 3 to 8. weekdays lists day names, e.g. Tuesday and Thursday
 #: src/pages/shuttlekaos/labels.ts
-msgid "Repeats every other {weekday} until {date}"
-msgstr "Toistuu joka toinen {weekday} {date} asti"
+msgid "Repeats every {weeks} weeks on {weekdays}"
+msgstr "Toistuu {weeks} viikon välein, {weekdays}"
+
+#. weeks is 3 to 8. weekdays lists day names, e.g. Tuesday and Thursday. date is the last date
+#: src/pages/shuttlekaos/labels.ts
+msgid "Repeats every {weeks} weeks on {weekdays} until {date}"
+msgstr "Toistuu {weeks} viikon välein, {weekdays}, {date} asti"
+
+#. Every second week. weekdays lists day names, e.g. Tuesday and Thursday
+#: src/pages/shuttlekaos/labels.ts
+msgid "Repeats every other {weekdays}"
+msgstr "Toistuu joka toinen {weekdays}"
+
+#. Every second week. weekdays lists day names, e.g. Tuesday and Thursday. date is the last date
+#: src/pages/shuttlekaos/labels.ts
+msgid "Repeats every other {weekdays} until {date}"
+msgstr "Toistuu joka toinen {weekdays} {date} asti"
 
 #: src/pages/study/notfound/ideas/CourtOut.tsx
 msgid "Replay"
@@ -3855,38 +3905,37 @@ msgstr "Rajatuomion uusinta: sulkapallo lentää verkon yli ja putoaa juuri taka
 msgid "Report a concern"
 msgstr "Ilmoita huolesta"
 
+#: src/pages/shuttlekaos/halls/ReportHall.tsx
+msgid "Report this hall"
+msgstr "Ilmoita tästä hallista"
+
 #: src/pages/club/sections.tsx
 msgid "Report to the sports federation"
 msgstr "Ilmoita urheiluliitolle"
 
-#: src/pages/membership/MyMembershipPage.tsx
-msgid "Request a membership"
-msgstr "Hae jäsenyyttä"
+#. When a sports hall was reported
+#: src/pages/board/halls/HallList.tsx
+msgid "Reported {day}"
+msgstr "Ilmoitettu {day}"
 
-#: src/pages/board/DeclineRequestModal.tsx
-msgid "Request from {name} declined"
-msgstr "Hakemus hylätty: {name}"
+#. Who reported a sports hall, and when
+#: src/pages/board/halls/HallList.tsx
+msgid "Reported by {reporterName} · {day}"
+msgstr "Ilmoittanut {reporterName} · {day}"
 
-#: src/pages/join/JoinPage.tsx
-msgid "Request sent!"
-msgstr "Hakemus lähetetty!"
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "Reports on {name} dismissed"
+msgstr "Ilmoitukset kuitattu: {name}"
 
-#. Badge: membership request waiting for the board
-#. Badge: membership request waiting for the board
-#. People filter: has a membership request
-#: src/components/auth/MyMemberships.tsx
-#: src/pages/board/MembershipList.tsx
-#: src/pages/board/MembersPage.tsx
-msgid "Requested"
-msgstr "Odottaa"
+#. Shown next to a player you already sent a friend request to
+#. State on a player profile: you asked this player to be friends and they have not answered
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "Request sent"
+msgstr "Pyyntö lähetetty"
 
-#. A member asked for this membership. {who} is a name or 'the board'
-#: src/pages/board/MembershipList.tsx
-msgid "Requested by {who} · {day}"
-msgstr "Hakenut {who} · {day}"
-
-#. Tab: membership requests sent from the join page
-#: src/pages/board/MembersPage.tsx
+#. Heading: friend requests other players sent you
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
 msgid "Requests"
 msgstr "Hakemukset"
 
@@ -3980,12 +4029,7 @@ msgstr "Turvallinen urheilu"
 msgid "Same partner all session."
 msgstr "Sama pari koko session ajan."
 
-#: src/pages/board/NewSeasonModal.tsx
-msgid "Same people and plans, at today's prices. They start as not paid. Period: {period}."
-msgstr "Samat henkilöt ja jäsenyydet tämän päivän hinnoin. Ne ovat aluksi maksamatta. Jakso: {period}."
-
 #: src/components/auth/NameModal.tsx
-#: src/pages/board/MembershipForm.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 #: src/pages/shuttlekaos/OpenSession.tsx
 msgid "Save"
@@ -3999,9 +4043,18 @@ msgstr "Tallenna kuva"
 msgid "Save score"
 msgstr "Tallenna tulos"
 
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "Saved with the reports, for the club's own records."
+msgstr "Tallennetaan ilmoitusten yhteyteen seuran omaan käyttöön."
+
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Say hi to the group."
 msgstr "Sano hei porukalle."
+
+#. Next to a QR code that opens a canceled session
+#: src/pages/shuttlekaos/labels.ts
+msgid "Scan for the details"
+msgstr "Skannaa ja katso tiedot"
 
 #. Next to a QR code that opens the final standings
 #: src/pages/shuttlekaos/labels.ts
@@ -4039,13 +4092,18 @@ msgstr "Tulostaulu"
 msgid "Scoring"
 msgstr "Pisteenlasku"
 
-#: src/pages/board/MembersPage.tsx
+#: src/pages/board/halls/HallsPage.tsx
 msgid "Search"
 msgstr "Haku"
 
 #: src/pages/shuttlekaos/LinkPlayers.tsx
 msgid "Search accounts"
 msgstr "Hae tilejä"
+
+#. Credit line under the place search. OpenStreetMap is a name
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Search by OpenStreetMap"
+msgstr "Haku: OpenStreetMap"
 
 #: src/pages/shuttlekaos/LocationPicker.tsx
 msgid "Search halls"
@@ -4059,7 +4117,11 @@ msgstr "Hae uutisia"
 msgid "Search results"
 msgstr "Hakutulokset"
 
-#: src/pages/board/MembersPage.tsx
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+#: src/pages/shuttlekaos/LocationPicker.tsx
+msgid "Search the map"
+msgstr "Hae kartalta"
+
 #: src/pages/training/TrainingPage.tsx
 msgid "Season"
 msgstr "Kausi"
@@ -4081,47 +4143,36 @@ msgstr "Näytä kaikki"
 msgid "See groups and times"
 msgstr "Katso ryhmät ja ajat"
 
-#: src/pages/join/JoinPage.tsx
-msgid "See my membership"
-msgstr "Näytä oma jäsenyys"
-
 #: src/pages/news/NewsPostPage.tsx
 msgid "See the event"
 msgstr "Katso tapahtuma"
+
+#. Link on a player's rating tile: opens the Rankings tab
+#: src/pages/shuttlekaos/profile/RatingTile.tsx
+msgid "See the rankings"
+msgstr "Katso ranking"
+
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
+msgid "See who tops the list among your friends, in your region and beyond."
+msgstr "Katso, kuka on kärjessä kavereidesi joukossa, alueellasi ja kauempana."
 
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "See who's on each shift, and who we still need."
 msgstr "Katso, kuka on missäkin vuorossa ja ketä vielä tarvitaan."
 
-#. Table column with checkboxes to pick memberships
-#: src/pages/board/MembershipList.tsx
-msgid "Select"
-msgstr "Valitse"
-
-#: src/pages/board/MembershipList.tsx
-msgid "Select {name}"
-msgstr "Valitse {name}"
-
-#: src/pages/board/PeopleList.tsx
-msgid "Select all {count} unpaid"
-msgstr "Valitse kaikki maksamattomat ({count})"
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "See your full stats"
+msgstr "Katso kaikki tilastosi"
 
 #: src/components/training/TrainingSchedule.tsx
 msgid "Select month"
 msgstr "Valitse kuukausi"
 
-#: src/pages/board/PeopleList.tsx
-msgid "Select unpaid memberships for {name}"
-msgstr "Valitse henkilön {name} maksamattomat jäsenyydet"
-
 #: src/components/training/TrainingSchedule.tsx
 msgid "Select year"
 msgstr "Valitse vuosi"
 
-#: src/pages/board/BulkActions.tsx
-msgid "Selected memberships"
-msgstr "Valitut jäsenyydet"
-
+#: src/pages/shuttlekaos/halls/ReportHall.tsx
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Send"
 msgstr "Lähetä"
@@ -4133,10 +4184,6 @@ msgstr "Lähetä uudelleen"
 #: src/components/auth/LoginModal.tsx
 msgid "Send me a link"
 msgstr "Lähetä minulle linkki"
-
-#: src/pages/join/JoinPage.tsx
-msgid "Send membership request"
-msgstr "Lähetä jäsenhakemus"
 
 #: src/pages/contact/ContactSection.tsx
 msgid "Send message"
@@ -4150,9 +4197,10 @@ msgstr "Lähetä linkki tai anna muiden skannata koodi. He liittyvät omalla puh
 msgid "Sending as"
 msgstr "Lähettäjä"
 
-#: src/components/auth/MyMemberships.tsx
-msgid "Sent {sent}"
-msgstr "Lähetetty {sent}"
+#. Heading: friend requests you sent that are not answered yet
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+msgid "Sent"
+msgstr "Lähetetyt"
 
 #: src/components/styles/flight/HowToJoin.tsx
 msgid "Serve"
@@ -4185,11 +4233,16 @@ msgstr "Session koodi"
 msgid "Session deleted."
 msgstr "Sessio poistettu."
 
+#. Switch: notify me when a session I am in gets a new time or is canceled
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Session moved or canceled"
+msgstr "Sessio siirretty tai peruttu"
+
 #: src/pages/shuttlekaos/OpenSession.tsx
 msgid "Session settings"
 msgstr "Session asetukset"
 
-#. Stats tile: finished sessions you played
+#. Stats tile: finished sessions the player played
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Sessions"
 msgstr "Sessiot"
@@ -4202,6 +4255,7 @@ msgstr "Valitse paikka"
 msgid "Set number"
 msgstr "Kiinteä määrä"
 
+#: src/pages/shuttlekaos/halls/CanceledSession.tsx
 #: src/pages/shuttlekaos/home/SessionCards.tsx
 #: src/pages/shuttlekaos/SessionMenu.tsx
 #: src/pages/shuttlekaos/SetupPage.tsx
@@ -4254,7 +4308,7 @@ msgstr "Vuorot tulevat myöhemmin"
 msgid "Shop at {name}"
 msgstr "Siirry kauppaan {name}"
 
-#: src/pages/board/MembersPage.tsx
+#: src/pages/board/halls/HallsPage.tsx
 #: src/pages/events/EventsPage.tsx
 msgid "Show"
 msgstr "Näytä"
@@ -4267,19 +4321,6 @@ msgstr "Näytä kaikki tapahtumat"
 msgid "Show all news"
 msgstr "Näytä kaikki uutiset"
 
-#. Filter chip: also list membership requests the board said no to
-#: src/pages/board/MembersPage.tsx
-msgid "Show declined"
-msgstr "Näytä hylätyt"
-
-#: src/pages/board/PeopleList.tsx
-msgid "Show memberships"
-msgstr "Näytä jäsenyydet"
-
-#: src/pages/board/PeopleList.tsx
-msgid "Show memberships for {name}"
-msgstr "Näytä jäsenyydet: {name}"
-
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Show QR code"
 msgstr "Näytä QR-koodi"
@@ -4291,11 +4332,6 @@ msgstr "Näytä luvut"
 #: src/pages/shuttlekaos/home/HowItWorks.tsx
 msgid "Show the QR or read out the code. Everyone joins from their phone."
 msgstr "Näytä QR tai lue koodi ääneen. Kaikki liittyvät omalla puhelimellaan."
-
-#. Button: list the members who have not paid yet
-#: src/pages/board/MembersOverview.tsx
-msgid "Show who"
-msgstr "Näytä ketkä"
 
 #. Design style with a flying shuttlecock
 #: src/components/layout/VariantPanel.tsx
@@ -4314,6 +4350,17 @@ msgstr "ShuttleKaos · Uusi sessio"
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "ShuttleKaos · Set up again"
 msgstr "ShuttleKaos · Luo uudelleen"
+
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+msgid "ShuttleKaos friends"
+msgstr "ShuttleKaos-kaverit"
+
+#. Board screen with the sports halls players can pick in ShuttleKaos
+#. Board screen with the sports halls players can pick in ShuttleKaos
+#: src/pages/board/BoardNav.tsx
+#: src/pages/board/halls/HallsPage.tsx
+msgid "ShuttleKaos halls"
+msgstr "ShuttleKaos-hallit"
 
 #: src/data/club.ts
 msgid "Shuttles are included at coached sessions."
@@ -4386,7 +4433,6 @@ msgstr "Illanvietto"
 msgid "Soft"
 msgstr "Pehmeä"
 
-#: src/memberships/queries.ts
 #: src/volunteers/queries.ts
 msgid "Some of these details don't add up. Check them and try again."
 msgstr "Jotkin tiedot eivät täsmää. Tarkista ne ja yritä uudelleen."
@@ -4400,17 +4446,14 @@ msgstr "Osa tämän kauden harjoituksista pidetään muualla:"
 msgid "Some settings don't add up. Check them again."
 msgstr "Jotkin asetukset eivät täsmää. Tarkista ne uudelleen."
 
-#: src/pages/board/MembershipForm.tsx
-msgid "Someone else"
-msgstr "Joku muu"
+#. Starts a sentence in place of a player name we do not know, e.g. Someone added you to a session
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "Someone"
+msgstr "Joku"
 
 #: src/shuttlekaos/queries.ts
 msgid "Someone else changed this session. Check it and try again."
 msgstr "Joku muu muutti sessiota. Tarkista se ja yritä uudelleen."
-
-#: src/pages/board/MarkPaidModal.tsx
-msgid "Someone else may already have marked them as paid or deleted them."
-msgstr "Joku muu on ehkä jo merkinnyt ne maksetuiksi tai poistanut ne."
 
 #: src/pages/shuttlekaos/BusyAlert.tsx
 msgid "Someone is busy elsewhere"
@@ -4420,10 +4463,18 @@ msgstr "Joku on kiinni muualla"
 msgid "Something in this session doesn't add up."
 msgstr "Jokin tässä sessiossa ei täsmää."
 
+#: src/components/auth/UserMenu.tsx
+msgid "something new in ShuttleKaos"
+msgstr "uutta ShuttleKaosissa"
+
 #: src/components/auth/errors.ts
 #: src/pages/board/LoadError.tsx
 msgid "Something went wrong. Try again."
 msgstr "Jokin meni pieleen. Yritä uudelleen."
+
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "South America"
+msgstr "Etelä-Amerikka"
 
 #: src/pages/shuttlekaos/PairPicker.tsx
 msgid "Split up {names}"
@@ -4440,8 +4491,6 @@ msgid "Standings"
 msgstr "Tilanne"
 
 #. How it works, step 1
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/MembershipForm.tsx
 #: src/pages/shuttlekaos/home/HowItWorks.tsx
 msgid "Start"
 msgstr "Alku"
@@ -4466,19 +4515,15 @@ msgstr "Aloita nyt"
 msgid "Start now?"
 msgstr "Aloitetaanko nyt?"
 
-#: src/pages/board/NewSeasonModal.tsx
-msgid "Start season {label}"
-msgstr "Aloita kausi {label}"
-
 #: src/pages/shuttlekaos/OpenSession.tsx
 msgid "Start when everyone's here."
 msgstr "Aloita, kun kaikki ovat paikalla."
 
-#. Table column: where a membership request stands, and who sent it
-#. Table column: whether the person has paid
-#: src/pages/board/membersCsv.ts
-#: src/pages/board/MembershipList.tsx
-#: src/pages/board/PeopleList.tsx
+#. ShuttleKaos tab: your results and history. Keep it to one short word
+#: src/pages/shuttlekaos/home/HomeShell.tsx
+msgid "Stats"
+msgstr "Tilastot"
+
 #: src/pages/shuttlekaos/PublicSessions.tsx
 msgid "Status"
 msgstr "Tila"
@@ -4586,6 +4631,16 @@ msgstr "Syötä uudelleen napauttamalla"
 msgid "Tap two players to pair them."
 msgstr "Napauta kahta pelaajaa, niin heistä tulee pari."
 
+#. Notification to a player who reported a sports hall. hallName is the name of the hall
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "Thanks for the report. {hallName} is now disabled."
+msgstr "Kiitos ilmoituksesta. {hallName} on nyt poistettu käytöstä."
+
+#. Notification to a player who reported a sports hall. hallName is the name of the hall
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "Thanks for the report. {hallName} was taken off the list."
+msgstr "Kiitos ilmoituksesta. {hallName} on poistettu listalta."
+
 #: src/pages/events/EventPage.tsx
 msgid "Thanks to everyone who helped."
 msgstr "Kiitos kaikille, jotka auttoivat."
@@ -4593,6 +4648,10 @@ msgstr "Kiitos kaikille, jotka auttoivat."
 #: src/pages/contact/ContactSection.tsx
 msgid "Thanks, {name}!"
 msgstr "Kiitos, {name}!"
+
+#: src/pages/shuttlekaos/halls/ReportHall.tsx
+msgid "Thanks. The club will take a look."
+msgstr "Kiitos. Seura tarkistaa asian."
 
 #: src/pages/contact/ContactSection.tsx
 msgid "That didn't go through"
@@ -4602,6 +4661,13 @@ msgstr "Viesti ei mennyt perille"
 msgid "That didn't work. Try again, or get a link by email."
 msgstr "Se ei toiminut. Yritä uudelleen tai pyydä linkki sähköpostiin."
 
+#: src/components/auth/shuttlekaos/friends.ts
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/pages/shuttlekaos/halls/labels.ts
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "That didn't work. Try again."
+msgstr "Se ei toiminut. Yritä uudelleen."
+
 #: src/components/auth/errors.ts
 msgid "That email won't work. Try another one."
 msgstr "Tämä sähköposti ei käy. Kokeile toista."
@@ -4609,10 +4675,6 @@ msgstr "Tämä sähköposti ei käy. Kokeile toista."
 #: src/components/auth/errors.ts
 msgid "That link has expired. Get a new one below."
 msgstr "Linkki on vanhentunut. Pyydä uusi alta."
-
-#: src/memberships/queries.ts
-msgid "That membership is gone. Someone may have deleted it."
-msgstr "Jäsenyyttä ei enää ole. Joku on ehkä poistanut sen."
 
 #: src/pages/study/notfound/ideas/CourtOut.tsx
 msgid "That one landed out"
@@ -4634,9 +4696,18 @@ msgstr "Se aika on jo mennyt. Valitse myöhäisempi."
 msgid "That was the last round. Time for the results!"
 msgstr "Se oli viimeinen kierros. Tulosten aika!"
 
-#: src/memberships/queries.ts
-msgid "That's a lot of open requests! Wait for the board to answer first."
-msgstr "Paljon avoimia hakemuksia! Odota ensin hallituksen vastausta."
+#: src/components/auth/shuttlekaos/friends.ts
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "That's a lot of friend requests for one day. Try again tomorrow."
+msgstr "Siinä on paljon kaveripyyntöjä yhdelle päivälle. Yritä uudelleen huomenna."
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "That's a lot of new halls for one day. Try again tomorrow."
+msgstr "Siinä on paljon uusia halleja yhdelle päivälle. Yritä uudelleen huomenna."
+
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "That's a lot of reports for one day. Try again tomorrow."
+msgstr "Siinä on paljon ilmoituksia yhdelle päivälle. Yritä uudelleen huomenna."
 
 #: src/shuttlekaos/queries.ts
 msgid "That's a lot of sessions for one day. Try again tomorrow."
@@ -4666,7 +4737,7 @@ msgstr "hallitus"
 #. Eyebrow above the page title: the club board
 #: src/data/news.ts
 #: src/pages/board/access/AccessPage.tsx
-#: src/pages/board/MembersPage.tsx
+#: src/pages/board/halls/HallsPage.tsx
 #: src/pages/board/visitors/VisitorsPage.tsx
 #: src/pages/board/volunteers/VolunteersPage.tsx
 #: src/pages/club/ClubPage.tsx
@@ -4681,10 +4752,6 @@ msgstr "Hallitus lisää mahdolliset alennukset ilmoittautumisen jälkeen."
 msgid "The board is still writing this page"
 msgstr "Hallitus kirjoittaa vielä tätä sivua"
 
-#: src/pages/join/JoinPage.tsx
-msgid "The board will confirm it and let you know about payment."
-msgstr "Hallitus vahvistaa sen ja kertoo maksusta."
-
 #. Main menu
 #: src/components/layout/nav.ts
 msgid "The club"
@@ -4694,9 +4761,38 @@ msgstr "Seura"
 msgid "The editor has its own login."
 msgstr "Muokkaustyökalulla on oma kirjautuminen."
 
+#. Used in place of the name of a sports hall we do not know
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "The hall"
+msgstr "Halli"
+
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "The hall can't be used right now."
+msgstr "Hallia ei voi käyttää juuri nyt."
+
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "The hall is closed."
+msgstr "Halli on suljettu."
+
 #: src/pages/study/notfound/ideas/index.ts
 msgid "The hall scoreboard reads 4–04, fault."
 msgstr "Hallin tulostaulussa lukee 4–04, virhe."
+
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "The hall was disabled as unsafe."
+msgstr "Halli poistettiin käytöstä, koska se ei ole turvallinen."
+
+#: src/pages/board/halls/HallsPage.tsx
+msgid "The halls players can pick in ShuttleKaos. Approve new ones and look at reports."
+msgstr "Hallit, jotka pelaajat voivat valita ShuttleKaosissa. Hyväksy uudet ja käy läpi ilmoitukset."
+
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
+msgid "The link may be wrong, or the account is gone."
+msgstr "Linkki voi olla väärä, tai tiliä ei enää ole."
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "The map search isn't answering. Try again."
+msgstr "Karttahaku ei vastaa. Yritä uudelleen."
 
 #: src/pages/shuttlekaos/labels.ts
 msgid "The match was already won. Drop the last game."
@@ -4714,6 +4810,11 @@ msgstr "Seuraavat 2 päivää ovat aina avoinna ilmoittautumiselle."
 msgid "The number of rounds follows the players."
 msgstr "Kierrosten määrä riippuu pelaajista."
 
+#. Starts a sentence in place of the organizer name, e.g. The organizer deleted a session
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "The organizer"
+msgstr "Järjestäjä"
+
 #: src/pages/shuttlekaos/Fallbacks.tsx
 msgid "The organizer may have deleted it. Start your own instead!"
 msgstr "Järjestäjä on ehkä poistanut sen. Aloita oma sen sijaan!"
@@ -4722,13 +4823,9 @@ msgstr "Järjestäjä on ehkä poistanut sen. Aloita oma sen sijaan!"
 msgid "The points don't add up to the match total."
 msgstr "Pisteet eivät täsmää ottelun kokonaismäärään."
 
-#: src/pages/board/MembershipForm.tsx
-msgid "The price can't be below 0"
-msgstr "Hinta ei voi olla alle 0"
-
-#: src/pages/board/MembershipList.tsx
-msgid "The request from {name} is open again"
-msgstr "Hakemus avattu uudelleen: {name}"
+#: src/pages/shuttlekaos/SessionMenu.tsx
+msgid "The session disappears from your history."
+msgstr "Sessio katoaa historiastasi."
 
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "The session disappears from your history. The organizer keeps the scores."
@@ -4759,13 +4856,13 @@ msgstr "Teema"
 msgid "Theme: {0}"
 msgstr "Teema: {0}"
 
-#: src/pages/board/NewSeasonModal.tsx
-msgid "There's no one in {fromLabel} to copy."
-msgstr "Kaudella {fromLabel} ei ole ketään kopioitavaa."
-
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "These people are on a shift that was removed in Sanity."
 msgstr "Nämä henkilöt ovat vuorossa, joka poistettiin Sanityssa."
+
+#: src/pages/board/halls/HallDialogs.tsx
+msgid "This closes the open reports on <0>{name}</0> and tells the people who sent them. The hall stays as it is."
+msgstr "Tämä sulkee avoimet ilmoitukset hallista <0>{name}</0> ja kertoo siitä ilmoittajille. Halli pysyy ennallaan."
 
 #: src/pages/events/EventPage.tsx
 msgid "This event is over"
@@ -4775,13 +4872,26 @@ msgstr "Tämä tapahtuma on ohi"
 msgid "This group has a waiting list. The board lets you know when there is a spot."
 msgstr "Tähän ryhmään on jonotuslista. Hallitus ilmoittaa, kun paikka vapautuu."
 
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "This hall is no longer listed."
+msgstr "Tämä halli ei ole enää listalla."
+
 #: src/pages/training/TrainingPage.tsx
 msgid "This is an earlier season. Times may have changed since."
 msgstr "Tämä on aiempi kausi. Ajat ovat voineet muuttua sen jälkeen."
 
+#. Note on your own player profile
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "This is how others see you."
+msgstr "Näin muut näkevät sinut."
+
 #: src/pages/shuttlekaos/LinkPlayers.tsx
 msgid "This is me"
 msgstr "Tämä olen minä"
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "This is the name everyone sees."
+msgstr "Tämän nimen kaikki näkevät."
 
 #: src/components/auth/errors.ts
 msgid "This login isn't switched on yet."
@@ -4790,6 +4900,10 @@ msgstr "Tämä kirjautumistapa ei ole vielä käytössä."
 #: src/pages/study/notfound/ideas/KeepItUp.tsx
 msgid "This page is out of play. Keep the shuttle up while you're here, or head back to the club."
 msgstr "Tämä sivu on pelin ulkopuolella. Pidä pallo ilmassa sillä aikaa, tai palaa seuran sivuille."
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "This place can't be used."
+msgstr "Tätä paikkaa ei voi käyttää."
 
 #: src/pages/shuttlekaos/home/ActionModal.tsx
 msgid "This removes {title} for everyone, including the players' history. This can't be undone."
@@ -4845,6 +4959,7 @@ msgid "Time slot"
 msgstr "Aikaväli"
 
 #: src/pages/shuttlekaos/Fallbacks.tsx
+#: src/pages/shuttlekaos/halls/CanceledSession.tsx
 msgid "To ShuttleKaos"
 msgstr "ShuttleKaosiin"
 
@@ -4868,7 +4983,12 @@ msgstr "Liikaa sähköposteja juuri nyt. Yritä myöhemmin uudelleen."
 msgid "Too many tries. Try again in a bit."
 msgstr "Liian monta yritystä. Yritä hetken päästä uudelleen."
 
-#. Stats tile detail: share of sessions you finished top 3, e.g. Top 3 in 48%
+#. Under the rankings list when it is cut off, e.g. Top 100 of 240 players
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "Top {shown} of {total} players"
+msgstr "{shown} parasta, yhteensä {total} pelaajaa"
+
+#. Stats tile detail: share of sessions the player finished top 3, e.g. Top 3 in 48%
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Top 3 in {podiumShare}"
 msgstr "Kolmen parhaan joukossa {podiumShare}"
@@ -4886,7 +5006,6 @@ msgstr "Suosituimmat sivut"
 msgid "Topic"
 msgstr "Aihe"
 
-#: src/pages/board/MembersOverview.tsx
 #: src/pages/membership/MembershipPage.tsx
 msgid "Total"
 msgstr "Yhteensä"
@@ -4900,8 +5019,8 @@ msgstr "Pisteet yhteensä"
 msgid "Total points per match"
 msgstr "Kokonaispisteet ottelussa"
 
-#. Heading for your stats tiles
-#: src/pages/shuttlekaos/StatsPage.tsx
+#. Heading for a player's stats tiles
+#: src/pages/shuttlekaos/MyStats.tsx
 msgid "Totals"
 msgstr "Yhteensä"
 
@@ -4967,11 +5086,14 @@ msgstr "Kokeile harjoituksia"
 msgid "Try a style"
 msgstr "Kokeile tyyliä"
 
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 #: src/components/auth/UserMenu.tsx
 #: src/components/events/ShiftBoard.tsx
 #: src/components/layout/RouteFallbacks.tsx
 #: src/pages/board/LoadError.tsx
 #: src/pages/contact/ContactSection.tsx
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
 msgid "Try again"
 msgstr "Yritä uudelleen"
 
@@ -4988,6 +5110,10 @@ msgstr "Kokeile toista luokkaa tai katso kaikki uutiset."
 msgid "Two players have the same name. Make them different."
 msgstr "Kahdella pelaajalla on sama nimi. Erota nimet toisistaan."
 
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "Type at least {MIN_PLACE_QUERY} letters to search."
+msgstr "Kirjoita vähintään {MIN_PLACE_QUERY} kirjainta, niin haku alkaa."
+
 #: src/pages/shuttlekaos/home/HowItWorks.tsx
 msgid "Type the score after each match. Standings update live for everyone."
 msgstr "Kirjaa tulos jokaisen ottelun jälkeen. Sarjataulukko päivittyy kaikille livenä."
@@ -4995,11 +5121,6 @@ msgstr "Kirjaa tulos jokaisen ottelun jälkeen. Sarjataulukko päivittyy kaikill
 #: src/pages/study/notfound/ideas/Scoreboard.tsx
 msgid "Umpire"
 msgstr "Tuomari"
-
-#. Button: undo declining a membership request
-#: src/pages/board/MembershipList.tsx
-msgid "Undo decline"
-msgstr "Peru hylkäys"
 
 #: src/pages/shuttlekaos/PlaySession.tsx
 msgid "Undo round"
@@ -5009,14 +5130,11 @@ msgstr "Peru kierros"
 msgid "Unlink {name}"
 msgstr "Irrota {name}"
 
-#. People filter: still owes money
-#: src/pages/board/MembersPage.tsx
-msgid "Unpaid"
-msgstr "Maksamatta"
-
-#: src/components/auth/MyMemberships.tsx
-msgid "Until {until}"
-msgstr "Voimassa {until} asti"
+#. Why a sports hall was reported or disabled
+#. Why a sports hall was reported or disabled
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "Unsafe"
+msgstr "Turvaton"
 
 #: src/pages/shuttlekaos/SettingsForm.tsx
 #: src/pages/shuttlekaos/SettingsSummary.tsx
@@ -5080,11 +5198,6 @@ msgstr "Katselut päivittäin"
 msgid "Views per month"
 msgstr "Katselut kuukausittain"
 
-#. Payment method: the Norwegian mobile payment app
-#: src/pages/board/format.ts
-msgid "Vipps"
-msgstr "Vipps"
-
 #: src/pages/membership/MembershipPage.tsx
 msgid "Vipps number {vipps}"
 msgstr "Vipps-numero {vipps}"
@@ -5128,6 +5241,16 @@ msgstr "V"
 msgid "Wait a few seconds and try again."
 msgstr "Odota muutama sekunti ja yritä uudelleen."
 
+#. Badge: a player added this sports hall and the board has not looked at it yet
+#: src/pages/board/halls/HallList.tsx
+msgid "Waiting"
+msgstr "Odottaa"
+
+#. Badge on a sports hall that a player added and the club has not approved yet
+#: src/pages/shuttlekaos/LocationPicker.tsx
+msgid "Waiting for approval"
+msgstr "Odottaa hyväksyntää"
+
 #. A training group takes new players only from a waiting list
 #: src/components/training/GroupStatusBadge.tsx
 msgid "Waiting list"
@@ -5146,10 +5269,6 @@ msgstr "Haluatko vuoron?"
 msgid "Want to back badminton at Bygdøhus? We’d love to hear from you."
 msgstr "Haluatko tukea sulkapalloa Bygdøhusissa? Kuulemme mielellämme sinusta."
 
-#: src/pages/membership/MyMembershipPage.tsx
-msgid "Want to change or end a membership? <0>Write to the board</0>."
-msgstr "Haluatko muuttaa tai lopettaa jäsenyyden? <0>Kirjoita hallitukselle</0>."
-
 #: src/pages/events/EventPage.tsx
 msgid "Want to help?"
 msgstr "Haluatko auttaa?"
@@ -5162,6 +5281,10 @@ msgstr "Haluatko sponsoroida seuraa?"
 msgid "Watch"
 msgstr "Seuraa"
 
+#: src/pages/shuttlekaos/profile/PlayerPage.tsx
+msgid "We can't find this player"
+msgstr "Pelaajaa ei löydy"
+
 #: src/components/auth/errors.ts
 msgid "We can't send email to that address yet."
 msgstr "Tähän osoitteeseen ei voi vielä lähettää sähköpostia."
@@ -5170,9 +5293,23 @@ msgstr "Tähän osoitteeseen ei voi vielä lähettää sähköpostia."
 msgid "We checked the replay: this page is past the baseline. It may have moved, or the link has a typo."
 msgstr "Katsoimme uusinnan: tämä sivu meni takarajan yli. Se on ehkä siirtynyt, tai linkissä on kirjoitusvirhe."
 
+#. Notification to a player who reported a sports hall. hallName is the name of the hall
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "We checked your report of {hallName}."
+msgstr "Tarkistimme ilmoituksesi: {hallName}."
+
+#. Notification to a player who reported a sports hall. The hall stays in use
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "We checked your report of {hallName}. The hall stays open."
+msgstr "Tarkistimme ilmoituksesi. {hallName} pysyy käytössä."
+
 #: src/components/layout/RouteFallbacks.tsx
 msgid "We could not load the page. Check your connection and try again."
 msgstr "Sivua ei voitu ladata. Tarkista verkkoyhteys ja yritä uudelleen."
+
+#: src/pages/shuttlekaos/halls/PlaceSearch.tsx
+msgid "We couldn't find that place again. Search once more."
+msgstr "Paikkaa ei enää löytynyt. Hae uudelleen."
 
 #: src/components/auth/avatar.ts
 msgid "We couldn't open that photo. Try another one."
@@ -5199,14 +5336,17 @@ msgstr "Viikko {0}"
 msgid "Weekday"
 msgstr "Viikonpäivä"
 
-#. Session repeat option
-#: src/pages/shuttlekaos/labels.ts
-msgid "Weekly"
-msgstr "Viikoittain"
+#: src/pages/shuttlekaos/SettingsForm.tsx
+msgid "Weekdays"
+msgstr "Viikonpäivät"
 
 #: src/pages/training/TrainingPage.tsx
 msgid "Weekly schedule"
 msgstr "Viikkoaikataulu"
+
+#: src/pages/shuttlekaos/SettingsForm.tsx
+msgid "Weeks between dates"
+msgstr "Viikkoja kertojen välillä"
 
 #. Greeting when we don't know your name
 #: src/pages/shuttlekaos/home/PlayPage.tsx
@@ -5225,6 +5365,10 @@ msgstr "Mitä ottaa mukaan"
 #: src/pages/club/sections.tsx
 msgid "What we store about you, why, and who helps us keep it."
 msgstr "Mitä tietoja sinusta tallennamme, miksi ja kuka auttaa meitä säilyttämään niitä."
+
+#: src/pages/shuttlekaos/halls/ReportHall.tsx
+msgid "What's wrong with {hall}?"
+msgstr "Mikä hallissa {hall} on vialla?"
 
 #: src/components/auth/NameModal.tsx
 msgid "What's your name?"
@@ -5251,13 +5395,13 @@ msgstr "Kuka heistä olet?"
 msgid "Who can join"
 msgstr "Kuka voi liittyä"
 
-#: src/pages/board/MembersPage.tsx
-msgid "Who has a membership, and who still needs to pay."
-msgstr "Kenellä on jäsenyys ja kenen pitää vielä maksaa."
-
 #: src/pages/join/JoinPage.tsx
 msgid "Who is joining?"
 msgstr "Kuka liittyy?"
+
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Who sees my ranking and stats"
+msgstr "Kuka näkee rankingini ja tilastoni"
 
 #: src/pages/board/volunteers/VolunteersPage.tsx
 msgid "Who to find"
@@ -5277,7 +5421,7 @@ msgstr "Leveys"
 msgid "Winner"
 msgstr "Voittaja"
 
-#. Stats tile: sessions you finished first
+#. Stats tile: sessions the player finished first
 #: src/pages/shuttlekaos/MyStats.tsx
 msgid "Wins"
 msgstr "Voitot"
@@ -5290,6 +5434,11 @@ msgstr "Valmentajan kanssa"
 #: src/pages/shuttlekaos/labels.ts
 msgid "Won"
 msgstr "Voitot"
+
+#. Rankings level: every player
+#: src/pages/shuttlekaos/rankings/levels.ts
+msgid "World"
+msgstr "Maailma"
 
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Write a message"
@@ -5309,9 +5458,16 @@ msgstr "Kirjoita vähintään lyhyt virke"
 msgid "Write to the board"
 msgstr "Kirjoita hallitukselle"
 
+#. Why a sports hall was reported
+#: src/pages/shuttlekaos/halls/labels.ts
+msgid "Wrong place on the map"
+msgstr "Väärä paikka kartalla"
+
+#. Label for the rankings year picker
 #: src/components/training/TrainingSchedule.tsx
 #: src/pages/events/EventsPage.tsx
 #: src/pages/news/NewsPage.tsx
+#: src/pages/shuttlekaos/rankings/RankingsPage.tsx
 msgid "Year"
 msgstr "Vuosi"
 
@@ -5327,13 +5483,15 @@ msgstr "Kyllä. Lapset voivat aloittaa kokeilujäsenyydellä, ja aikuiset voivat
 msgid "You"
 msgstr "Sinä"
 
-#: src/memberships/queries.ts
-msgid "You already asked for this one. The board will get back to you."
-msgstr "Olet jo hakenut tätä. Hallitus palaa asiaan."
+#. Notification. actor is a player name
+#: src/pages/shuttlekaos/notifications/kinds.ts
+msgid "You and {actor} are now friends"
+msgstr "{actor} on nyt kaverisi"
 
-#: src/pages/join/JoinPage.tsx
-msgid "You already have this one this season."
-msgstr "Sinulla on jo tämä jäsenyys tällä kaudella."
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+#: src/pages/shuttlekaos/profile/FriendControl.tsx
+msgid "You can add each other again later."
+msgstr "Voitte lisätä toisenne uudelleen myöhemmin."
 
 #: src/pages/club/sections.tsx
 msgid "You can also talk to a board member you trust."
@@ -5359,6 +5517,11 @@ msgstr "Autoit"
 msgid "You helped out"
 msgstr "Olit auttamassa"
 
+#. Shown after the player took themselves off a session
+#: src/pages/shuttlekaos/notifications/actions.tsx
+msgid "You left"
+msgstr "Poistuit"
+
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "You left the session."
 msgstr "Poistuit sessiosta."
@@ -5377,6 +5540,14 @@ msgstr "Sinä: #{rank}, {points} p"
 msgid "You're already playing in another session. Leave that one first."
 msgstr "Olet jo mukana toisessa sessiossa. Poistu siitä ensin."
 
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "You're hidden from rankings, and your stats are private."
+msgstr "Et näy rankingeissa, ja tilastosi ovat yksityiset."
+
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "You're hidden from rankings. You can change that in your account menu."
+msgstr "Et näy rankingeissa. Voit muuttaa sen tilivalikossa."
+
 #: src/components/events/ShiftBoard.tsx
 msgid "You're in"
 msgstr "Olet mukana"
@@ -5384,6 +5555,10 @@ msgstr "Olet mukana"
 #: src/pages/shuttlekaos/OpenSession.tsx
 msgid "You're in! The organizer starts when everyone's here."
 msgstr "Olet mukana! Järjestäjä aloittaa, kun kaikki ovat paikalla."
+
+#: src/pages/shuttlekaos/rankings/RankingList.tsx
+msgid "You're not on this list yet."
+msgstr "Et ole vielä tällä listalla."
 
 #: src/pages/shuttlekaos/home/ActionModal.tsx
 #: src/pages/shuttlekaos/SessionMenu.tsx
@@ -5402,21 +5577,13 @@ msgstr "Olet ainoa ylläpitäjä. Lisää ensin toinen ylläpitäjä."
 msgid "Your account"
 msgstr "Oma tili"
 
-#: src/pages/join/JoinPage.tsx
-msgid "Your child’s name"
-msgstr "Lapsesi nimi"
-
 #: src/pages/club/sections.tsx
 msgid "Your data"
 msgstr "Sinun tietosi"
 
-#: src/components/auth/MyMemberships.tsx
-msgid "Your memberships"
-msgstr "Omat jäsenyydet"
-
-#: src/pages/membership/MyMembershipPage.tsx
-msgid "Your memberships and requests, all in one spot."
-msgstr "Jäsenyytesi ja hakemuksesi samassa paikassa."
+#: src/components/auth/shuttlekaos/FriendsModal.tsx
+msgid "Your friends didn't load."
+msgstr "Kaverisi eivät latautuneet."
 
 #: src/pages/contact/ContactSection.tsx
 msgid "Your message is on its way to the board."
@@ -5430,9 +5597,11 @@ msgstr "Nimesi"
 msgid "Your pick"
 msgstr "Valintasi"
 
+#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+msgid "Your ShuttleKaos settings didn't load."
+msgstr "ShuttleKaos-asetuksesi eivät latautuneet."
+
 #. Browser tab title for your ShuttleKaos stats
-#. ShuttleKaos tab: your results and history
-#: src/pages/shuttlekaos/home/HomeShell.tsx
 #: src/pages/shuttlekaos/StatsPage.tsx
 msgid "Your stats"
 msgstr "Tilastosi"

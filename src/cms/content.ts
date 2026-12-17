@@ -106,6 +106,9 @@ const WebUrl = z.url({ protocol: /^https?$/ });
 
 const lenient = <T extends z.ZodType>(schema: T) => opt(schema).catch(undefined);
 
+const MemberSystem = z.object({ signupUrl: lenient(WebUrl), accountUrl: lenient(WebUrl), adminUrl: lenient(WebUrl) });
+const NO_MEMBER_SYSTEM = MemberSystem.parse({});
+
 const Venue = z.object({ name: z.string().min(1), address: opt(z.string().min(1)), mapUrl: lenient(WebUrl) });
 
 const Event = z
@@ -176,6 +179,9 @@ const Club = z.object({
   orgNr: lenient(z.string().min(1)),
   whistleblowingUrl: lenient(WebUrl),
   spondCode: lenient(z.string().regex(/^[A-Za-z0-9]{4,8}$/)),
+  memberSystem: MemberSystem.nullish()
+    .transform((m) => m ?? NO_MEMBER_SYSTEM)
+    .catch(NO_MEMBER_SYSTEM),
 });
 
 const NO_CLUB = Club.parse({});
