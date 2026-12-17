@@ -1,21 +1,54 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
-import { Anchor, Badge, Button, Group, Paper, Skeleton, Stack, Text } from '@mantine/core';
+import {
+  Anchor,
+  Badge,
+  Button,
+  FileButton,
+  Group,
+  Loader,
+  Paper,
+  Popover,
+  SegmentedControl,
+  Skeleton,
+  Text,
+} from '@mantine/core';
 import { memo, type FC } from 'react';
 
-import { ArrowCounterClockwise, Check, Clock, EyeSlash, Flag, MapPin, Prohibit, X } from '~/components/ui';
-import { formatWhen, notifyDone } from '~/pages/board/format';
-import { CANCEL_REASONS, hallErrorMessage, REPORT_REASONS } from '~/pages/shuttlekaos/halls/labels';
+import { ArrowCounterClockwise, Check, Clock, EyeSlash, Flag, MapPin, Plus, Prohibit, X } from '~/components/ui';
+import { formatWhen, notifyDone, notifyFailed } from '~/pages/board/format';
+import {
+  CANCEL_REASONS,
+  HALL_KINDS,
+  hallErrorMessage,
+  HallKind,
+  photoErrorMessage,
+  REPORT_REASONS,
+} from '~/pages/shuttlekaos/halls/labels';
 import { areaText, mapsUrl, refreshLocations } from '~/pages/shuttlekaos/locations';
-import { ReviewAction, useReviewLocation, type BoardLocation, type LocationReport } from '~/shuttlekaos/halls';
+import {
+  HALL_PHOTO_ACCEPT,
+  hallPhotoSrc,
+  MAX_HALL_PHOTOS,
+  useAddHallPhoto,
+  useRemoveHallPhoto,
+} from '~/shuttlekaos/hallPhotos';
+import {
+  ReviewAction,
+  useReviewLocation,
+  useSetIndoor,
+  type BoardLocation,
+  type BoardPhoto,
+  type LocationReport,
+} from '~/shuttlekaos/halls';
 import { LocationStatus } from '~/shuttlekaos/places';
 
 import { isOff } from './review';
 
 import classes from './HallsPage.module.css';
 
-const SKELETON_ROWS = [0, 1, 2];
+const SKELETON_CARDS = [0, 1, 2, 3, 4, 5];
 
 const STATUS_LABELS: Record<LocationStatus, MessageDescriptor> = {
   [LocationStatus.enum.approved]: msg({ message: 'Approved', comment: 'Badge: everyone can pick this sports hall' }),
@@ -92,6 +125,94 @@ const Report: FC<{ report: LocationReport }> = ({ report: { reason, note, report
   );
 };
 
+const HallPhoto: FC<{ photo: BoardPhoto; hallName: string }> = ({ photo, hallName }) => {
+  const { t } = useLingui();
+  const remove = useRemoveHallPhoto();
+  const src = hallPhotoSrc(photo);
+  const by = photo.addedByName ?? photo.credit;
+  return (
+    <li className={classes.photos__item}>
+      <a href={src} target="_blank" rel="noopener noreferrer" title={by ?? undefined}>
+        <img src={src} alt={t`Photo of ${hallName}`} loading="lazy" className={classes.photos__image} />
+      </a>
+      <Popover withArrow shadow="md" position="top">
+        <Popover.Target>
+          <Button size="compact-xs" variant="subtle" color="red" loading={remove.isPending}>
+            <Trans comment="Button under a hall photo on the board screen: delete the photo">Remove</Trans>
+          </Button>
+        </Popover.Target>
+        <Popover.Dropdown>
+          <Group gap="xs">
+            <Text size="sm">
+              <Trans>Remove this photo?</Trans>
+            </Text>
+            <Button
+              size="compact-sm"
+              color="red"
+              onClick={() => remove.mutate(photo.id, { onSuccess: () => void refreshLocations() })}
+            >
+              <Trans comment="Button under a hall photo on the board screen: delete the photo">Remove</Trans>
+            </Button>
+          </Group>
+        </Popover.Dropdown>
+      </Popover>
+    </li>
+  );
+};
+
+const AddPhoto: FC<{ hall: BoardLocation }> = ({ hall }) => {
+  const { t, i18n } = useLingui();
+  const add = useAddHallPhoto();
+
+  const upload = (file: File | null) => {
+    if (!file) return;
+    add.mutate(
+      { locationId: hall.id, file },
+      {
+        onSuccess: () => {
+          notifyDone(t`Photo added. Thanks!`);
+          void refreshLocations();
+        },
+        onError: (error) => notifyFailed(i18n._(photoErrorMessage(error))),
+      },
+    );
+  };
+
+  return (
+    <li className={classes.photos__item}>
+      <FileButton accept={HALL_PHOTO_ACCEPT} onChange={upload}>
+        {(props) => (
+          <button {...props} type="button" className={classes.photos__add} disabled={add.isPending}>
+            <span className={classes.photos__slot}>{add.isPending ? <Loader size="xs" /> : <Plus aria-hidden />}</span>
+            <Trans comment="Button: upload a photo of a sports hall">Add photo</Trans>
+          </button>
+        )}
+      </FileButton>
+    </li>
+  );
+};
+
+const KindSwitch: FC<{ hall: BoardLocation }> = ({ hall }) => {
+  const { t, i18n } = useLingui();
+  const setIndoor = useSetIndoor();
+  return (
+    <SegmentedControl
+      size="xs"
+      aria-label={t`Indoor or outdoor`}
+      className={classes.halls__kind}
+      disabled={setIndoor.isPending}
+      value={hall.isIndoor ? HallKind.enum.indoor : HallKind.enum.outdoor}
+      data={HallKind.options.map((value) => ({ value, label: i18n._(HALL_KINDS[value]) }))}
+      onChange={(value) =>
+        setIndoor.mutate(
+          { locationId: hall.id, indoor: value === HallKind.enum.indoor },
+          { onSuccess: () => void refreshLocations() },
+        )
+      }
+    />
+  );
+};
+
 type AskHandler = (hall: BoardLocation) => void;
 type ItemProps = { hall: BoardLocation; onDisable: AskHandler; onDismiss: AskHandler };
 
@@ -124,39 +245,42 @@ const HallItem = memo<ItemProps>(({ hall, onDisable, onDismiss }) => {
   const hide = () => run(ReviewAction.enum.hide, t`${name} is hidden`);
 
   return (
-    <li className={classes.halls__item}>
-      <div className={classes.halls__head}>
-        <div className={classes.halls__what}>
+    <Paper withBorder radius="md" component="li" className={classes.halls__item}>
+      <div className={classes.halls__what}>
+        <div className={classes.halls__head}>
           <Text fw={600} className={classes.halls__name}>
             {name}
           </Text>
-          <Anchor
-            href={mapsUrl(hall)}
-            target="_blank"
-            rel="noopener noreferrer"
-            size="sm"
-            className={classes.halls__map}
-          >
-            <MapPin aria-hidden />
-            {hall.address ?? <Trans>Open in maps</Trans>}
-          </Anchor>
-          {area && (
-            <Text size="sm" c="dimmed">
-              {area}
-            </Text>
-          )}
-          <Text size="xs" c="dimmed">
-            <Added hall={hall} />
-            {' · '}
-            {hall.upcomingSessions > 0 ? (
-              <Plural value={hall.upcomingSessions} one="# upcoming session" other="# upcoming sessions" />
-            ) : (
-              <Trans>No upcoming sessions</Trans>
-            )}
-          </Text>
+          <StatusBadge hall={hall} />
         </div>
-        <StatusBadge hall={hall} />
+        <Anchor href={mapsUrl(hall)} target="_blank" rel="noopener noreferrer" size="sm" className={classes.halls__map}>
+          <MapPin aria-hidden />
+          {hall.address ?? <Trans>Open in maps</Trans>}
+        </Anchor>
+        {area && (
+          <Text size="sm" c="dimmed">
+            {area}
+          </Text>
+        )}
+        <Text size="xs" c="dimmed">
+          <Added hall={hall} />
+          {' · '}
+          {hall.upcomingSessions > 0 ? (
+            <Plural value={hall.upcomingSessions} one="# upcoming session" other="# upcoming sessions" />
+          ) : (
+            <Trans>No upcoming sessions</Trans>
+          )}
+        </Text>
       </div>
+
+      <KindSwitch hall={hall} />
+
+      <ul className={classes.photos}>
+        {hall.photos.map((photo) => (
+          <HallPhoto key={photo.id} photo={photo} hallName={name} />
+        ))}
+        {hall.photos.length < MAX_HALL_PHOTOS && <AddPhoto hall={hall} />}
+      </ul>
 
       {hall.reports.length > 0 && (
         <div className={classes.reports}>
@@ -172,7 +296,7 @@ const HallItem = memo<ItemProps>(({ hall, onDisable, onDismiss }) => {
         </div>
       )}
 
-      <Group gap="xs">
+      <Group gap="xs" className={classes.halls__actions}>
         {pending && (
           <>
             <Button
@@ -251,24 +375,24 @@ const HallItem = memo<ItemProps>(({ hall, onDisable, onDismiss }) => {
           {i18n._(hallErrorMessage(review.error))}
         </Text>
       )}
-    </li>
+    </Paper>
   );
 });
 
 type ListProps = { halls: BoardLocation[]; onDisable: AskHandler; onDismiss: AskHandler };
 
 export const HallList: FC<ListProps> = ({ halls, onDisable, onDismiss }) => (
-  <Paper withBorder radius="md" component="ul" className={classes.halls}>
+  <ul className={classes.halls}>
     {halls.map((hall) => (
       <HallItem key={hall.id} hall={hall} onDisable={onDisable} onDismiss={onDismiss} />
     ))}
-  </Paper>
+  </ul>
 );
 
 export const HallListSkeleton: FC = () => (
-  <Stack gap="xs" aria-busy>
-    {SKELETON_ROWS.map((i) => (
-      <Skeleton key={i} height={112} radius="md" />
+  <div className={classes.halls} aria-busy>
+    {SKELETON_CARDS.map((i) => (
+      <Skeleton key={i} height={168} radius="md" />
     ))}
-  </Stack>
+  </div>
 );

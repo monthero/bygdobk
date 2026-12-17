@@ -1,6 +1,9 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
+import { z } from 'zod';
 
+import { UNREADABLE_PHOTO } from '~/components/auth/avatar';
+import { MAX_HALL_PHOTOS } from '~/shuttlekaos/hallPhotos';
 import { CancelReason, ReportReason } from '~/shuttlekaos/model';
 import { ShuttleKaosError, shuttleKaosProblemMessage } from '~/shuttlekaos/queries';
 import { ShuttleKaosProblem } from '~/shuttlekaos/store';
@@ -23,6 +26,18 @@ export const REPORT_REASONS: Record<ReportReason, MessageDescriptor> = {
     message: 'Duplicate',
     comment: 'Why a sports hall was reported: it is in the list twice',
   }),
+  [ReportReason.enum.photo]: msg({
+    message: 'A photo is wrong',
+    comment: 'Why a sports hall was reported: one of its photos shows something else or should not be there',
+  }),
+};
+
+export const HallKind = z.enum(['indoor', 'outdoor']);
+export type HallKind = z.infer<typeof HallKind>;
+
+export const HALL_KINDS: Record<HallKind, MessageDescriptor> = {
+  [HallKind.enum.indoor]: msg({ message: 'Indoor', comment: 'A place to play badminton that is inside a building' }),
+  [HallKind.enum.outdoor]: msg({ message: 'Outdoor', comment: 'A place to play badminton that is outside' }),
 };
 
 export const CANCEL_REASONS: Record<CancelReason, MessageDescriptor> = {
@@ -46,3 +61,12 @@ const HALL_FAILED = msg`That didn't work. Try again.`;
 
 export const hallErrorMessage = (error: unknown) =>
   (error instanceof ShuttleKaosError ? HALL_ERRORS[error.problem] : undefined) ?? HALL_FAILED;
+
+const PHOTO_ERRORS: Partial<Record<ShuttleKaosProblem, MessageDescriptor>> = {
+  [ShuttleKaosProblem.enum.invalid]: UNREADABLE_PHOTO,
+  [ShuttleKaosProblem.enum.full]: msg`This hall already has ${MAX_HALL_PHOTOS} photos.`,
+  [ShuttleKaosProblem.enum.tooMany]: msg`That's a lot of photos for one day. Try again tomorrow.`,
+};
+
+export const photoErrorMessage = (error: unknown) =>
+  (error instanceof ShuttleKaosError ? PHOTO_ERRORS[error.problem] : undefined) ?? hallErrorMessage(error);

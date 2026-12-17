@@ -69,6 +69,7 @@ const RPC_PROBLEMS: Record<string, ShuttleKaosProblem> = {
   P0002: ShuttleKaosProblem.enum.notFound,
   SKNOA: ShuttleKaosProblem.enum.notAllowed,
   PT429: ShuttleKaosProblem.enum.tooMany,
+  SKFUL: ShuttleKaosProblem.enum.full,
 };
 
 export class ShuttleKaosError extends Error {

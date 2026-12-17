@@ -107,6 +107,7 @@ const add = async (
   userId: string,
   picked: { osmId: string; name: string; lat: number; lng: number },
   name: string,
+  indoor: boolean,
 ) => {
   const found = await photon(picked.name, VERIFY_LIMIT, picked);
   const place = found.find((candidate) => candidate.osmId === picked.osmId);
@@ -120,6 +121,7 @@ const add = async (
     p_region: place.region,
     p_country: place.countryCode,
     p_osm_id: place.osmId,
+    p_indoor: indoor,
   });
   if (error) {
     const db = DbError.safeParse(error);
@@ -148,7 +150,7 @@ const handle = withSupabase({ auth: 'user', cors: 'disabled', errors: { detailed
   try {
     const request = parsed.data;
     if (request.action === PlaceAction.enum.search) return reply(200, await search(request.query));
-    return reply(200, await add(ctx.supabaseAdmin, userId, request.place, request.name));
+    return reply(200, await add(ctx.supabaseAdmin, userId, request.place, request.name, request.indoor));
   } catch (error) {
     if (error instanceof Rejection) return fail(error.problem);
     console.error('ShuttleKaos place action failed', error);

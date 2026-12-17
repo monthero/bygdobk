@@ -25,19 +25,21 @@ const LocationRow = z.object({
   lng: z.number(),
   sort_order: z.number(),
   status: LocationStatus,
+  is_indoor: z.boolean(),
 });
 
-export type ListedLocation = SessionLocation & { status: LocationStatus };
+export type ListedLocation = SessionLocation & { status: LocationStatus; indoor: boolean };
 
 type Searchable = Pick<SessionLocation, 'name' | 'address'>;
 
-const toLocation = ({ id, name, address, lat, lng, status }: z.infer<typeof LocationRow>): ListedLocation => ({
-  locationId: id,
-  name,
-  address,
-  lat,
-  lng,
-  status,
+const toLocation = (row: z.infer<typeof LocationRow>): ListedLocation => ({
+  locationId: row.id,
+  name: row.name,
+  address: row.address,
+  lat: row.lat,
+  lng: row.lng,
+  status: row.status,
+  indoor: row.is_indoor,
 });
 
 export const sessionLocation = ({ locationId, name, address, lat, lng }: SessionLocation): SessionLocation => ({
@@ -52,7 +54,7 @@ const fetchLocations = async () => {
   const supabase = await getSupabase();
   const { data, error } = await supabase
     .from('shuttlekaos_locations')
-    .select('id, name, address, lat, lng, sort_order, status')
+    .select('id, name, address, lat, lng, sort_order, status, is_indoor')
     .order('sort_order');
   if (error) throw error;
   return z

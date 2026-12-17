@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { queryClient } from '~/cms/queryClient';
 import { useAuth, type User } from '~/stores/auth';
 import { getSupabase, type Supabase } from '~/supabase/client';
+import { encodeBitmap, PHOTO_EXTENSIONS, shrinkBitmap } from '~/utils/photos';
 
 import { profileKey } from './hooks';
 
@@ -18,14 +19,6 @@ const CACHE_SECONDS = '31536000';
 
 export const AVATAR_ACCEPT = 'image/*';
 export const AVATAR_IMAGE_PROPS = { referrerPolicy: 'no-referrer' } as const;
-
-const AvatarType = z.enum(['image/webp', 'image/jpeg']);
-type AvatarType = z.infer<typeof AvatarType>;
-
-const EXTENSIONS: Record<AvatarType, string> = {
-  [AvatarType.enum['image/webp']]: 'webp',
-  [AvatarType.enum['image/jpeg']]: 'jpg',
-};
 
 export type CropArea = { x: number; y: number; width: number; height: number };
 
@@ -65,43 +58,6 @@ export const avatarFileError = (file: File) => {
 
 export const UNREADABLE_PHOTO = MESSAGES[AvatarProblem.enum.unreadable];
 
-const createSquare = () => {
-  if (typeof OffscreenCanvas !== 'undefined') {
-    const canvas = new OffscreenCanvas(SIZE, SIZE);
-    return {
-      context: canvas.getContext('2d'),
-      toBlob: (type: AvatarType) => canvas.convertToBlob({ type, quality: QUALITY }),
-    };
-  }
-  const canvas = document.createElement('canvas');
-  canvas.width = SIZE;
-  canvas.height = SIZE;
-  return {
-    context: canvas.getContext('2d'),
-    toBlob: (type: AvatarType) => new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, QUALITY)),
-  };
-};
-
-const halve = (bitmap: ImageBitmap) =>
-  createImageBitmap(bitmap, {
-    resizeWidth: Math.round(bitmap.width * 0.5),
-    resizeHeight: Math.round(bitmap.height * 0.5),
-    resizeQuality: 'high',
-  });
-
-// One big drawImage step aliases badly in some browsers, so shrink in halves first.
-const shrink = async (bitmap: ImageBitmap) => {
-  let current = bitmap;
-  while (current.width > SIZE * 2) {
-    const next = await halve(current);
-    const stuck = next.width >= current.width;
-    current.close();
-    current = next;
-    if (stuck) break;
-  }
-  return current;
-};
-
 const readCrop = async (file: File, area: CropArea) => {
   let bitmap: ImageBitmap | undefined;
   try {
@@ -110,7 +66,7 @@ const readCrop = async (file: File, area: CropArea) => {
     const y = clamp(area.y, 0, bitmap.height - 1);
     const width = clamp(area.width, 1, bitmap.width - x);
     const height = clamp(area.height, 1, bitmap.height - y);
-    return await shrink(await createImageBitmap(bitmap, x, y, width, height));
+    return await shrinkBitmap(await createImageBitmap(bitmap, x, y, width, height), SIZE);
   } catch {
     throw new AvatarError(AvatarProblem.enum.unreadable);
   } finally {
@@ -120,20 +76,10 @@ const readCrop = async (file: File, area: CropArea) => {
 
 const cropImage = async (file: File, area: CropArea) => {
   const crop = await readCrop(file, area);
-  const { context, toBlob } = createSquare();
-  if (!context) throw new AvatarError(AvatarProblem.enum.unreadable);
-  context.imageSmoothingQuality = 'high';
-  context.drawImage(crop, 0, 0, SIZE, SIZE);
+  const encoded = await encodeBitmap(crop, { width: SIZE, height: SIZE, quality: QUALITY });
   crop.close();
-  const webp = await toBlob(AvatarType.enum['image/webp']);
-  if (webp?.type === AvatarType.enum['image/webp']) return { blob: webp, type: AvatarType.enum['image/webp'] };
-  // Safari can't encode webp and hands back a png instead.
-  context.globalCompositeOperation = 'destination-over';
-  context.fillStyle = '#fff';
-  context.fillRect(0, 0, SIZE, SIZE);
-  const jpeg = await toBlob(AvatarType.enum['image/jpeg']);
-  if (!jpeg) throw new AvatarError(AvatarProblem.enum.unreadable);
-  return { blob: jpeg, type: AvatarType.enum['image/jpeg'] };
+  if (!encoded) throw new AvatarError(AvatarProblem.enum.unreadable);
+  return encoded;
 };
 
 type Bucket = ReturnType<Supabase['storage']['from']>;
@@ -163,7 +109,7 @@ const changeAvatar = async ({ file, area }: ChangeAvatar) => {
   if (problem) throw new AvatarError(problem);
   const { userId, avatarUrl: previous } = currentUser();
   const { blob, type } = await cropImage(file, area);
-  const path = `${userId}/${crypto.randomUUID()}.${EXTENSIONS[type]}`;
+  const path = `${userId}/${crypto.randomUUID()}.${PHOTO_EXTENSIONS[type]}`;
   const supabase = await getSupabase();
   const bucket = supabase.storage.from(BUCKET);
   const upload = await bucket.upload(path, blob, { contentType: type, cacheControl: CACHE_SECONDS });

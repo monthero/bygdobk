@@ -38,6 +38,16 @@ const LocationReport = z.object({
 });
 export type LocationReport = z.infer<typeof LocationReport>;
 
+const BoardPhoto = z.object({
+  id: z.uuid(),
+  path: z.string().nullable(),
+  url: z.string().nullable(),
+  credit: z.string().nullable(),
+  sourceUrl: z.string().nullable(),
+  addedByName: z.string().nullable(),
+});
+export type BoardPhoto = z.infer<typeof BoardPhoto>;
+
 const BoardLocation = z.object({
   id: z.uuid(),
   name: z.string(),
@@ -47,6 +57,8 @@ const BoardLocation = z.object({
   region: z.string().nullable(),
   countryCode: z.string().nullable(),
   status: LocationStatus,
+  isIndoor: z.boolean(),
+  photos: z.array(BoardPhoto),
   statusReason: CancelReason.nullable(),
   createdAt: z.string(),
   createdByName: z.string().nullable(),
@@ -69,7 +81,8 @@ export class PlacesError extends Error {
 
 type PlacesKey = readonly [typeof PLACES_KEY, string];
 type BoardLocationsKey = readonly [typeof BOARD_LOCATIONS_KEY, string | undefined];
-type AddVariables = { place: Place; name: string };
+type AddVariables = { place: Place; name: string; indoor: boolean };
+type IndoorVariables = { locationId: string; indoor: boolean };
 type ReportVariables = { locationId: string; reason: ReportReason; note: string };
 type ReviewVariables = { locationId: string; action: ReviewAction; reason?: CancelReason; note?: string };
 
@@ -90,12 +103,13 @@ const callPlaces = async (request: PlacesRequest): Promise<unknown> => {
 const searchPlaces = async (query: string) =>
   PlaceSearchReply.parse(await callPlaces({ action: PlaceAction.enum.search, query })).places;
 
-const addPlace = async ({ place, name }: AddVariables) =>
+const addPlace = async ({ place, name, indoor }: AddVariables) =>
   PlaceAddReply.parse(
     await callPlaces({
       action: PlaceAction.enum.add,
       place: { osmId: place.osmId, name: place.name, lat: place.lat, lng: place.lng },
       name,
+      indoor,
     }),
   ).location;
 
@@ -116,6 +130,10 @@ const reviewLocation = async ({ locationId, action, reason, note }: ReviewVariab
     p_reason: reason ?? null,
     p_note: note ?? null,
   });
+};
+
+const setIndoor = async ({ locationId, indoor }: IndoorVariables) => {
+  await callRpc('set_shuttlekaos_location_indoor', { p_location: locationId, p_indoor: indoor });
 };
 
 export const usePlaceSearch = <T = Place[]>(query: string, options?: QueryOptions<Place[], T, PlacesKey>) => {
@@ -152,3 +170,6 @@ export const useReviewLocation = (options?: MutationOptions<void, ReviewVariable
     onSettled: refreshBoardLocations,
     ...options,
   });
+
+export const useSetIndoor = (options?: MutationOptions<void, IndoorVariables>) =>
+  useMutation({ mutationFn: setIndoor, onSettled: refreshBoardLocations, ...options });

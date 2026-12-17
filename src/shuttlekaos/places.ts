@@ -37,6 +37,7 @@ export const PlacesRequest = z.discriminatedUnion('action', [
     action: z.literal(PlaceAction.enum.add),
     place: Place.pick({ osmId: true, name: true, lat: true, lng: true }),
     name: z.string().trim().min(1).max(80),
+    indoor: z.boolean().default(true),
   }),
 ]);
 export type PlacesRequest = z.infer<typeof PlacesRequest>;

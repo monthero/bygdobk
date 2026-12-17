@@ -20,6 +20,7 @@ import { Check, Crosshair, Info, MagnifyingGlass, MapPin, ResponsiveModal, X } f
 import type { SessionLocation } from '~/shuttlekaos/model';
 import { LocationStatus } from '~/shuttlekaos/places';
 
+import { HallCover, HallPhotosButton, OutdoorBadge } from './halls/HallPhotos';
 import { PlaceSearch } from './halls/PlaceSearch';
 import {
   filterLocations,
@@ -126,10 +127,11 @@ const LocationModal: FC<ModalProps> = ({ opened, value, notice, onClose, onPick 
                     aria-pressed={selected}
                     onClick={() => pick(sessionLocation(location))}
                   >
-                    <MapPin className={classes.rowIcon} aria-hidden />
+                    <HallCover locationId={location.locationId} className={classes.rowIcon} />
                     <span className={classes.rowText}>
                       <span className={classes.rowName}>{location.name}</span>
                       {location.address && <span className={classes.rowAddress}>{location.address}</span>}
+                      <OutdoorBadge locationId={location.locationId} />
                       {location.status === LocationStatus.enum.pending && <PendingBadge />}
                     </span>
                     {selected && <Check className={classes.rowCheck} aria-hidden />}
@@ -201,8 +203,10 @@ export const LocationPicker: FC<Props> = ({ value, onChange }) => {
           <span className={classes.rowText}>
             <span className={classes.rowName}>{value.name}</span>
             {value.address && <span className={classes.rowAddress}>{value.address}</span>}
+            <OutdoorBadge locationId={value.locationId} />
             {waiting && <PendingBadge />}
           </span>
+          <HallPhotosButton hall={value} />
           <ActionIcon
             variant="subtle"
             color="gray"

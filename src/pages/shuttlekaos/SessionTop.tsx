@@ -4,6 +4,7 @@ import { Fragment, type FC, type ReactNode } from 'react';
 import type { SessionLocation } from '~/shuttlekaos/model';
 
 import { BackButton } from './BrandHeader';
+import { HallPhotosButton, OutdoorBadge } from './halls/HallPhotos';
 import { ReportHall } from './halls/ReportHall';
 import { BRAND } from './labels';
 import { LocationLink } from './LocationPicker';
@@ -59,6 +60,8 @@ export const SessionTop: FC<Props> = ({
               ·
             </span>
             <LocationLink location={location} />
+            <OutdoorBadge locationId={location.locationId} />
+            <HallPhotosButton hall={location} />
             {reportable && <ReportHall location={location} />}
           </>
         )}

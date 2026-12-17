@@ -18,7 +18,7 @@ export type SessionStatus = z.infer<typeof SessionStatus>;
 export const CancelReason = z.enum(['unsafe', 'closed', 'other']);
 export type CancelReason = z.infer<typeof CancelReason>;
 
-export const ReportReason = z.enum(['unsafe', 'closed', 'wrong_place', 'duplicate']);
+export const ReportReason = z.enum(['unsafe', 'closed', 'wrong_place', 'duplicate', 'photo']);
 export type ReportReason = z.infer<typeof ReportReason>;
 
 export const ReportOutcome = z.enum(['disabled', 'hidden', 'dismissed']);

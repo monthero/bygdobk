@@ -97,7 +97,7 @@ export const HallsPage: FC = () => {
       </PageToolbar>
 
       <Container py={32}>
-        <Stack gap="md" maw={820}>
+        <Stack gap="md">
           {searchable && <SearchInput {...search} hiddenFrom="sm" />}
           {halls.isPending && <HallListSkeleton />}
           {halls.isError && (

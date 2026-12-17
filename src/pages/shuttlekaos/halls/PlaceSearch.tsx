@@ -1,7 +1,18 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Anchor, Button, Group, Loader, Stack, Text, TextInput, UnstyledButton } from '@mantine/core';
+import {
+  Anchor,
+  Button,
+  Group,
+  Input,
+  Loader,
+  SegmentedControl,
+  Stack,
+  Text,
+  TextInput,
+  UnstyledButton,
+} from '@mantine/core';
 import { useDebouncedValue } from '@mantine/hooks';
 import { useState, type FC } from 'react';
 
@@ -12,7 +23,7 @@ import type { SessionLocation } from '~/shuttlekaos/model';
 import { LocationStatus, MIN_PLACE_QUERY, PlacesProblem, type Place } from '~/shuttlekaos/places';
 
 import { areaText, refreshLocations, sessionLocation } from '../locations';
-import { HALL_NAME_MAX } from './labels';
+import { HALL_KINDS, HALL_NAME_MAX, HallKind } from './labels';
 
 import classes from '../LocationPicker.module.css';
 
@@ -37,6 +48,7 @@ type AddProps = { place: Place; onBack: () => void; onAdded: (location: SessionL
 const AddPlace: FC<AddProps> = ({ place, onBack, onAdded }) => {
   const { t, i18n } = useLingui();
   const [name, setName] = useState(place.name);
+  const [kind, setKind] = useState<HallKind>(HallKind.enum.indoor);
   const add = useAddPlace();
   const trimmed = name.trim();
   const area = areaText(place);
@@ -44,7 +56,7 @@ const AddPlace: FC<AddProps> = ({ place, onBack, onAdded }) => {
   const submit = () => {
     if (!trimmed || add.isPending) return;
     add.mutate(
-      { place, name: trimmed },
+      { place, name: trimmed, indoor: kind === HallKind.enum.indoor },
       {
         onSuccess: (location) => {
           void refreshLocations();
@@ -70,6 +82,14 @@ const AddPlace: FC<AddProps> = ({ place, onBack, onAdded }) => {
         onChange={(e) => setName(e.currentTarget.value)}
         onKeyDown={(e) => e.key === 'Enter' && submit()}
       />
+      <Input.Wrapper label={t`Where do you play there?`}>
+        <SegmentedControl
+          fullWidth
+          value={kind}
+          data={HallKind.options.map((value) => ({ value, label: i18n._(HALL_KINDS[value]) }))}
+          onChange={(value) => setKind(HallKind.parse(value))}
+        />
+      </Input.Wrapper>
       <div className={classes.place}>
         <MapPin className={classes.rowIcon} aria-hidden />
         <span className={classes.placeText}>
