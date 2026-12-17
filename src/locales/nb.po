@@ -88,6 +88,11 @@ msgstr "{actor} la deg til i {title}"
 msgid "{actor} added you to a session"
 msgstr "{actor} la deg til i en økt"
 
+#. Notification. actor is the name of the person who replied
+#: src/components/comments/notifications.ts
+msgid "{actor} replied to your comment"
+msgstr "{actor} svarte på kommentaren din"
+
 #. Notification to board members. hallName is the name of a sports hall
 #: src/pages/shuttlekaos/notifications/kinds.ts
 msgid "{actor} reported {hallName}"
@@ -1032,6 +1037,7 @@ msgid "Can't find it?"
 msgstr "Finner du den ikke?"
 
 #: src/access/queries.ts
+#: src/comments/queries.ts
 #: src/components/auth/errors.ts
 #: src/pages/board/LoadError.tsx
 #: src/shuttlekaos/queries.ts
@@ -1043,6 +1049,7 @@ msgstr "Får ikke kontakt med serveren. Sjekk tilkoblingen."
 #. Button that drops your own volunteer shift
 #: src/components/auth/AvatarCropper.tsx
 #: src/components/auth/NameModal.tsx
+#: src/components/comments/CommentItem.tsx
 #: src/components/events/ShiftBoard.tsx
 #: src/components/ui/ConfirmActions.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
@@ -1053,6 +1060,10 @@ msgstr "Får ikke kontakt med serveren. Sjekk tilkoblingen."
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Cancel"
 msgstr "Avbryt"
+
+#: src/components/comments/Comments.tsx
+msgid "Cancel reply"
+msgstr "Avbryt svar"
 
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
 #: src/pages/shuttlekaos/profile/FriendControl.tsx
@@ -1240,6 +1251,14 @@ msgstr "Kom på trening"
 msgid "Coming up"
 msgstr "Snart"
 
+#: src/components/comments/CommentItem.tsx
+msgid "Comment options"
+msgstr "Valg for kommentaren"
+
+#: src/components/comments/Comments.tsx
+msgid "Comments"
+msgstr "Kommentarer"
+
 #. Size of text and controls
 #: src/components/layout/VariantPanel.tsx
 msgid "Compact"
@@ -1336,6 +1355,10 @@ msgstr "Kunne ikke laste den økta"
 msgid "Couldn't load the admins"
 msgstr "Kunne ikke laste administratorene"
 
+#: src/components/comments/Comments.tsx
+msgid "Couldn't load the comments."
+msgstr "Fikk ikke lastet kommentarene."
+
 #: src/pages/board/halls/HallsPage.tsx
 msgid "Couldn't load the halls"
 msgstr "Kunne ikke laste hallene"
@@ -1415,6 +1438,7 @@ msgid "Couldn't save your photo. Try again."
 msgstr "Kunne ikke lagre bildet. Prøv igjen."
 
 #: src/access/queries.ts
+#: src/comments/queries.ts
 #: src/components/notifications/NotificationSettings.tsx
 #: src/shuttlekaos/queries.ts
 msgid "Couldn't save. Try again."
@@ -1504,6 +1528,10 @@ msgstr "Dag"
 msgid "Decline"
 msgstr "Avslå"
 
+#: src/components/comments/CommentItem.tsx
+msgid "Delete"
+msgstr "Slett"
+
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Delete message"
 msgstr "Slett melding"
@@ -1513,6 +1541,10 @@ msgstr "Slett melding"
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Delete session"
 msgstr "Slett økt"
+
+#: src/components/comments/CommentItem.tsx
+msgid "Delete this comment?"
+msgstr "Slette kommentaren?"
 
 #: src/pages/shuttlekaos/home/ActionModal.tsx
 #: src/pages/shuttlekaos/SessionMenu.tsx
@@ -1676,6 +1708,10 @@ msgstr "Hver dag starter på en ny side."
 msgid "Each round matches players with similar scores. Games get closer as you go."
 msgstr "Hver runde setter sammen spillere med omtrent like mange poeng. Kampene blir jevnere underveis."
 
+#: src/components/comments/CommentItem.tsx
+msgid "Edit"
+msgstr "Rediger"
+
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Edit note"
 msgstr "Rediger notat"
@@ -1692,9 +1728,18 @@ msgstr "Endre resultat"
 msgid "Edit site content"
 msgstr "Rediger innholdet på nettsiden"
 
+#: src/components/comments/CommentItem.tsx
+msgid "Edit your comment"
+msgstr "Rediger kommentaren din"
+
 #: src/components/auth/ProfileCard.tsx
 msgid "Edit your name"
 msgstr "Endre navnet ditt"
+
+#. Marker on a comment that was changed after posting
+#: src/components/comments/CommentItem.tsx
+msgid "edited"
+msgstr "redigert"
 
 #. Badminton level E, from NBF ranking points
 #: src/pages/shuttlekaos/labels.ts
@@ -2447,6 +2492,10 @@ msgstr "Klasser"
 msgid "Light"
 msgstr "Lys"
 
+#: src/components/comments/LikeButton.tsx
+msgid "Like"
+msgstr "Lik"
+
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Limit the number of players"
 msgstr "Begrens antall spillere"
@@ -2537,10 +2586,16 @@ msgstr "Posisjon er slått av. Tillat det i nettleseren, eller velg hallen fra l
 
 #: src/components/auth/LoginModal.tsx
 #: src/components/auth/UserMenu.tsx
+#: src/components/comments/Comments.tsx
 #: src/pages/shuttlekaos/LoginPrompt.tsx
 msgid "Log in"
 msgstr "Logg inn"
 
+#: src/components/comments/Comments.tsx
+msgid "Log in to comment, reply or like."
+msgstr "Logg inn for å kommentere, svare eller like."
+
+#: src/comments/queries.ts
 #: src/shuttlekaos/queries.ts
 msgid "Log in to do that."
 msgstr "Logg inn for å gjøre det."
@@ -2839,6 +2894,10 @@ msgstr "Ingen endring"
 #: src/pages/training/TrainingPage.tsx
 msgid "No coach"
 msgstr "Uten trener"
+
+#: src/components/comments/Comments.tsx
+msgid "No comments yet."
+msgstr "Ingen kommentarer ennå."
 
 #: src/pages/board/halls/HallsPage.tsx
 msgid "No disabled or hidden halls"
@@ -3615,6 +3674,14 @@ msgstr "Poeng tatt"
 msgid "Points to win a game"
 msgstr "Poeng for å vinne et sett"
 
+#: src/components/comments/Comments.tsx
+msgid "Post comment"
+msgstr "Publiser kommentar"
+
+#: src/components/comments/Comments.tsx
+msgid "Post reply"
+msgstr "Publiser svar"
+
 #: src/components/training/TrainingSchedule.tsx
 msgid "Previous"
 msgstr "Forrige"
@@ -3902,6 +3969,23 @@ msgstr "Reprise"
 msgid "Replay of a line call: the shuttle flies over the net and lands just past the baseline. The call is out."
 msgstr "Reprise av en linjeavgjørelse: fjærballen flyr over nettet og lander rett bak baklinjen. Den dømmes ute."
 
+#. Switch: notify me when someone replies to a comment I wrote on a news post or event
+#: src/components/comments/notifications.ts
+msgid "Replies to my comments"
+msgstr "Svar på kommentarene mine"
+
+#: src/components/comments/CommentItem.tsx
+msgid "Reply"
+msgstr "Svar"
+
+#: src/components/comments/CommentItem.tsx
+msgid "Reply to {name}. Show the comment."
+msgstr "Svar til {name}. Vis kommentaren."
+
+#: src/components/comments/Comments.tsx
+msgid "Replying to {replyName}"
+msgstr "Svarer {replyName}"
+
 #: src/components/layout/SiteFooter.tsx
 msgid "Report a concern"
 msgstr "Si fra om noe"
@@ -4031,6 +4115,7 @@ msgid "Same partner all session."
 msgstr "Samme makker hele økta."
 
 #: src/components/auth/NameModal.tsx
+#: src/components/comments/CommentItem.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 #: src/pages/shuttlekaos/OpenSession.tsx
 msgid "Save"
@@ -4654,6 +4739,10 @@ msgstr "Takk, {name}!"
 msgid "Thanks. The club will take a look."
 msgstr "Takk. Klubben tar en titt."
 
+#: src/comments/queries.ts
+msgid "That comment is gone. Someone may have deleted it."
+msgstr "Kommentaren er borte. Noen kan ha slettet den."
+
 #: src/pages/contact/ContactSection.tsx
 msgid "That didn't go through"
 msgstr "Det gikk ikke gjennom"
@@ -4696,6 +4785,10 @@ msgstr "Det tidspunktet har passert. Velg et senere."
 #: src/pages/shuttlekaos/PlaySession.tsx
 msgid "That was the last round. Time for the results!"
 msgstr "Det var siste runde. Tid for resultatene!"
+
+#: src/comments/queries.ts
+msgid "That's a lot of comments! Wait a minute and try again."
+msgstr "Det var mange kommentarer! Vent et minutt og prøv igjen."
 
 #: src/components/auth/shuttlekaos/friends.ts
 #: src/pages/shuttlekaos/profile/FriendControl.tsx
@@ -5090,6 +5183,7 @@ msgstr "Prøv en stil"
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
 #: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 #: src/components/auth/UserMenu.tsx
+#: src/components/comments/Comments.tsx
 #: src/components/events/ShiftBoard.tsx
 #: src/components/layout/RouteFallbacks.tsx
 #: src/pages/board/LoadError.tsx
@@ -5441,9 +5535,17 @@ msgstr "Vunnet"
 msgid "World"
 msgstr "Verden"
 
+#: src/components/comments/Comments.tsx
+msgid "Write a comment"
+msgstr "Skriv en kommentar"
+
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Write a message"
 msgstr "Skriv en melding"
+
+#: src/components/comments/Comments.tsx
+msgid "Write a reply"
+msgstr "Skriv et svar"
 
 #: src/pages/contact/ContactSection.tsx
 msgid "Write another message"
@@ -5452,6 +5554,10 @@ msgstr "Skriv en ny melding"
 #: src/pages/contact/ContactSection.tsx
 msgid "Write at least a short sentence"
 msgstr "Skriv minst en kort setning"
+
+#: src/comments/queries.ts
+msgid "Write something first, up to 1000 characters."
+msgstr "Skriv noe først, opptil 1000 tegn."
 
 #: src/pages/club/sections.tsx
 #: src/pages/events/EventPage.tsx
@@ -5578,6 +5684,10 @@ msgstr "Du er den eneste administratoren. Legg til en administrator til først."
 msgid "Your account"
 msgstr "Din konto"
 
+#: src/components/comments/Comments.tsx
+msgid "Your comment"
+msgstr "Kommentaren din"
+
 #: src/pages/club/sections.tsx
 msgid "Your data"
 msgstr "Dine data"
@@ -5597,6 +5707,10 @@ msgstr "Navnet ditt"
 #: src/pages/join/JoinPage.tsx
 msgid "Your pick"
 msgstr "Ditt valg"
+
+#: src/components/comments/Comments.tsx
+msgid "Your reply"
+msgstr "Svaret ditt"
 
 #: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 msgid "Your ShuttleKaos settings didn't load."

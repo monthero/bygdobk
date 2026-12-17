@@ -88,6 +88,11 @@ msgstr "{actor}把你加进了{title}"
 msgid "{actor} added you to a session"
 msgstr "{actor}把你加进了一个球局"
 
+#. Notification. actor is the name of the person who replied
+#: src/components/comments/notifications.ts
+msgid "{actor} replied to your comment"
+msgstr "{actor}回复了你的评论"
+
 #. Notification to board members. hallName is the name of a sports hall
 #: src/pages/shuttlekaos/notifications/kinds.ts
 msgid "{actor} reported {hallName}"
@@ -1032,6 +1037,7 @@ msgid "Can't find it?"
 msgstr "找不到？"
 
 #: src/access/queries.ts
+#: src/comments/queries.ts
 #: src/components/auth/errors.ts
 #: src/pages/board/LoadError.tsx
 #: src/shuttlekaos/queries.ts
@@ -1043,6 +1049,7 @@ msgstr "连不上服务器，请检查网络。"
 #. Button that drops your own volunteer shift
 #: src/components/auth/AvatarCropper.tsx
 #: src/components/auth/NameModal.tsx
+#: src/components/comments/CommentItem.tsx
 #: src/components/events/ShiftBoard.tsx
 #: src/components/ui/ConfirmActions.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
@@ -1053,6 +1060,10 @@ msgstr "连不上服务器，请检查网络。"
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Cancel"
 msgstr "取消"
+
+#: src/components/comments/Comments.tsx
+msgid "Cancel reply"
+msgstr "取消回复"
 
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
 #: src/pages/shuttlekaos/profile/FriendControl.tsx
@@ -1240,6 +1251,14 @@ msgstr "来参加训练"
 msgid "Coming up"
 msgstr "即将到来"
 
+#: src/components/comments/CommentItem.tsx
+msgid "Comment options"
+msgstr "评论选项"
+
+#: src/components/comments/Comments.tsx
+msgid "Comments"
+msgstr "评论"
+
 #. Size of text and controls
 #: src/components/layout/VariantPanel.tsx
 msgid "Compact"
@@ -1336,6 +1355,10 @@ msgstr "无法加载那个球局"
 msgid "Couldn't load the admins"
 msgstr "管理员名单加载失败"
 
+#: src/components/comments/Comments.tsx
+msgid "Couldn't load the comments."
+msgstr "评论加载失败。"
+
 #: src/pages/board/halls/HallsPage.tsx
 msgid "Couldn't load the halls"
 msgstr "无法加载场馆"
@@ -1415,6 +1438,7 @@ msgid "Couldn't save your photo. Try again."
 msgstr "照片保存失败，请再试一次。"
 
 #: src/access/queries.ts
+#: src/comments/queries.ts
 #: src/components/notifications/NotificationSettings.tsx
 #: src/shuttlekaos/queries.ts
 msgid "Couldn't save. Try again."
@@ -1504,6 +1528,10 @@ msgstr "星期"
 msgid "Decline"
 msgstr "拒绝"
 
+#: src/components/comments/CommentItem.tsx
+msgid "Delete"
+msgstr "删除"
+
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Delete message"
 msgstr "删除消息"
@@ -1513,6 +1541,10 @@ msgstr "删除消息"
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Delete session"
 msgstr "删除球局"
+
+#: src/components/comments/CommentItem.tsx
+msgid "Delete this comment?"
+msgstr "删除这条评论？"
 
 #: src/pages/shuttlekaos/home/ActionModal.tsx
 #: src/pages/shuttlekaos/SessionMenu.tsx
@@ -1676,6 +1708,10 @@ msgstr "每天从新的一页开始。"
 msgid "Each round matches players with similar scores. Games get closer as you go."
 msgstr "每轮把积分相近的球员排在一起，越打越胶着。"
 
+#: src/components/comments/CommentItem.tsx
+msgid "Edit"
+msgstr "编辑"
+
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Edit note"
 msgstr "编辑备注"
@@ -1692,9 +1728,18 @@ msgstr "修改比分"
 msgid "Edit site content"
 msgstr "编辑网站内容"
 
+#: src/components/comments/CommentItem.tsx
+msgid "Edit your comment"
+msgstr "编辑你的评论"
+
 #: src/components/auth/ProfileCard.tsx
 msgid "Edit your name"
 msgstr "修改名字"
+
+#. Marker on a comment that was changed after posting
+#: src/components/comments/CommentItem.tsx
+msgid "edited"
+msgstr "已编辑"
 
 #. Badminton level E, from NBF ranking points
 #: src/pages/shuttlekaos/labels.ts
@@ -2447,6 +2492,10 @@ msgstr "级别"
 msgid "Light"
 msgstr "浅色"
 
+#: src/components/comments/LikeButton.tsx
+msgid "Like"
+msgstr "赞"
+
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Limit the number of players"
 msgstr "限制人数"
@@ -2537,10 +2586,16 @@ msgstr "定位已关闭。请在浏览器中允许定位，或从列表中选择
 
 #: src/components/auth/LoginModal.tsx
 #: src/components/auth/UserMenu.tsx
+#: src/components/comments/Comments.tsx
 #: src/pages/shuttlekaos/LoginPrompt.tsx
 msgid "Log in"
 msgstr "登录"
 
+#: src/components/comments/Comments.tsx
+msgid "Log in to comment, reply or like."
+msgstr "登录后才能评论、回复或点赞。"
+
+#: src/comments/queries.ts
 #: src/shuttlekaos/queries.ts
 msgid "Log in to do that."
 msgstr "请先登录。"
@@ -2839,6 +2894,10 @@ msgstr "无变化"
 #: src/pages/training/TrainingPage.tsx
 msgid "No coach"
 msgstr "无教练"
+
+#: src/components/comments/Comments.tsx
+msgid "No comments yet."
+msgstr "还没有评论。"
 
 #: src/pages/board/halls/HallsPage.tsx
 msgid "No disabled or hidden halls"
@@ -3615,6 +3674,14 @@ msgstr "得分"
 msgid "Points to win a game"
 msgstr "每局获胜分"
 
+#: src/components/comments/Comments.tsx
+msgid "Post comment"
+msgstr "发表评论"
+
+#: src/components/comments/Comments.tsx
+msgid "Post reply"
+msgstr "发表回复"
+
 #: src/components/training/TrainingSchedule.tsx
 msgid "Previous"
 msgstr "上一个"
@@ -3902,6 +3969,23 @@ msgstr "回放"
 msgid "Replay of a line call: the shuttle flies over the net and lands just past the baseline. The call is out."
 msgstr "界线判罚回放：羽毛球飞过球网，落在底线外一点点。判出界。"
 
+#. Switch: notify me when someone replies to a comment I wrote on a news post or event
+#: src/components/comments/notifications.ts
+msgid "Replies to my comments"
+msgstr "有人回复我的评论"
+
+#: src/components/comments/CommentItem.tsx
+msgid "Reply"
+msgstr "回复"
+
+#: src/components/comments/CommentItem.tsx
+msgid "Reply to {name}. Show the comment."
+msgstr "回复 {name}。查看原评论。"
+
+#: src/components/comments/Comments.tsx
+msgid "Replying to {replyName}"
+msgstr "正在回复 {replyName}"
+
 #: src/components/layout/SiteFooter.tsx
 msgid "Report a concern"
 msgstr "反映问题"
@@ -4031,6 +4115,7 @@ msgid "Same partner all session."
 msgstr "整场固定搭档。"
 
 #: src/components/auth/NameModal.tsx
+#: src/components/comments/CommentItem.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 #: src/pages/shuttlekaos/OpenSession.tsx
 msgid "Save"
@@ -4654,6 +4739,10 @@ msgstr "谢谢你，{name}！"
 msgid "Thanks. The club will take a look."
 msgstr "谢谢，俱乐部会去看看。"
 
+#: src/comments/queries.ts
+msgid "That comment is gone. Someone may have deleted it."
+msgstr "这条评论已经不在了，可能被人删除了。"
+
 #: src/pages/contact/ContactSection.tsx
 msgid "That didn't go through"
 msgstr "没发出去"
@@ -4696,6 +4785,10 @@ msgstr "这个时间已过，请选更晚的时间。"
 #: src/pages/shuttlekaos/PlaySession.tsx
 msgid "That was the last round. Time for the results!"
 msgstr "最后一轮打完了，来看结果吧！"
+
+#: src/comments/queries.ts
+msgid "That's a lot of comments! Wait a minute and try again."
+msgstr "评论太多啦！请等一分钟再试。"
 
 #: src/components/auth/shuttlekaos/friends.ts
 #: src/pages/shuttlekaos/profile/FriendControl.tsx
@@ -5090,6 +5183,7 @@ msgstr "试试其他风格"
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
 #: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 #: src/components/auth/UserMenu.tsx
+#: src/components/comments/Comments.tsx
 #: src/components/events/ShiftBoard.tsx
 #: src/components/layout/RouteFallbacks.tsx
 #: src/pages/board/LoadError.tsx
@@ -5441,9 +5535,17 @@ msgstr "胜场"
 msgid "World"
 msgstr "全球"
 
+#: src/components/comments/Comments.tsx
+msgid "Write a comment"
+msgstr "写条评论"
+
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Write a message"
 msgstr "写条消息"
+
+#: src/components/comments/Comments.tsx
+msgid "Write a reply"
+msgstr "写条回复"
 
 #: src/pages/contact/ContactSection.tsx
 msgid "Write another message"
@@ -5452,6 +5554,10 @@ msgstr "再写一条消息"
 #: src/pages/contact/ContactSection.tsx
 msgid "Write at least a short sentence"
 msgstr "请至少写一句话"
+
+#: src/comments/queries.ts
+msgid "Write something first, up to 1000 characters."
+msgstr "先写点内容，最多 1000 个字符。"
 
 #: src/pages/club/sections.tsx
 #: src/pages/events/EventPage.tsx
@@ -5578,6 +5684,10 @@ msgstr "你是唯一的管理员。请先添加另一位管理员。"
 msgid "Your account"
 msgstr "你的账户"
 
+#: src/components/comments/Comments.tsx
+msgid "Your comment"
+msgstr "你的评论"
+
 #: src/pages/club/sections.tsx
 msgid "Your data"
 msgstr "你的数据"
@@ -5597,6 +5707,10 @@ msgstr "你的名字"
 #: src/pages/join/JoinPage.tsx
 msgid "Your pick"
 msgstr "你的选择"
+
+#: src/components/comments/Comments.tsx
+msgid "Your reply"
+msgstr "你的回复"
 
 #: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 msgid "Your ShuttleKaos settings didn't load."

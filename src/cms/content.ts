@@ -76,6 +76,7 @@ const NewsLink = z.object({
 });
 
 const NewsPost = z.object({
+  id: z.string().min(1),
   slug: z.string().min(1),
   date: IsoDay,
   kind: NewsKind,

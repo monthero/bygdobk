@@ -88,6 +88,11 @@ msgstr "{actor} lisäsi sinut sessioon {title}"
 msgid "{actor} added you to a session"
 msgstr "{actor} lisäsi sinut sessioon"
 
+#. Notification. actor is the name of the person who replied
+#: src/components/comments/notifications.ts
+msgid "{actor} replied to your comment"
+msgstr "{actor} vastasi kommenttiisi"
+
 #. Notification to board members. hallName is the name of a sports hall
 #: src/pages/shuttlekaos/notifications/kinds.ts
 msgid "{actor} reported {hallName}"
@@ -1032,6 +1037,7 @@ msgid "Can't find it?"
 msgstr "Eikö löydy?"
 
 #: src/access/queries.ts
+#: src/comments/queries.ts
 #: src/components/auth/errors.ts
 #: src/pages/board/LoadError.tsx
 #: src/shuttlekaos/queries.ts
@@ -1043,6 +1049,7 @@ msgstr "Palvelimeen ei saada yhteyttä. Tarkista verkkoyhteys."
 #. Button that drops your own volunteer shift
 #: src/components/auth/AvatarCropper.tsx
 #: src/components/auth/NameModal.tsx
+#: src/components/comments/CommentItem.tsx
 #: src/components/events/ShiftBoard.tsx
 #: src/components/ui/ConfirmActions.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
@@ -1053,6 +1060,10 @@ msgstr "Palvelimeen ei saada yhteyttä. Tarkista verkkoyhteys."
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Cancel"
 msgstr "Peruuta"
+
+#: src/components/comments/Comments.tsx
+msgid "Cancel reply"
+msgstr "Peru vastaus"
 
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
 #: src/pages/shuttlekaos/profile/FriendControl.tsx
@@ -1240,6 +1251,14 @@ msgstr "Tule harjoituksiin"
 msgid "Coming up"
 msgstr "Tulossa"
 
+#: src/components/comments/CommentItem.tsx
+msgid "Comment options"
+msgstr "Kommentin valinnat"
+
+#: src/components/comments/Comments.tsx
+msgid "Comments"
+msgstr "Kommentit"
+
 #. Size of text and controls
 #: src/components/layout/VariantPanel.tsx
 msgid "Compact"
@@ -1336,6 +1355,10 @@ msgstr "Sitä sessiota ei voitu ladata"
 msgid "Couldn't load the admins"
 msgstr "Ylläpitäjiä ei voitu ladata"
 
+#: src/components/comments/Comments.tsx
+msgid "Couldn't load the comments."
+msgstr "Kommenttien lataus epäonnistui."
+
 #: src/pages/board/halls/HallsPage.tsx
 msgid "Couldn't load the halls"
 msgstr "Halleja ei voitu ladata"
@@ -1415,6 +1438,7 @@ msgid "Couldn't save your photo. Try again."
 msgstr "Kuvan tallennus ei onnistunut. Yritä uudelleen."
 
 #: src/access/queries.ts
+#: src/comments/queries.ts
 #: src/components/notifications/NotificationSettings.tsx
 #: src/shuttlekaos/queries.ts
 msgid "Couldn't save. Try again."
@@ -1504,6 +1528,10 @@ msgstr "Päivä"
 msgid "Decline"
 msgstr "Hylkää"
 
+#: src/components/comments/CommentItem.tsx
+msgid "Delete"
+msgstr "Poista"
+
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Delete message"
 msgstr "Poista viesti"
@@ -1513,6 +1541,10 @@ msgstr "Poista viesti"
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Delete session"
 msgstr "Poista sessio"
+
+#: src/components/comments/CommentItem.tsx
+msgid "Delete this comment?"
+msgstr "Poistetaanko kommentti?"
 
 #: src/pages/shuttlekaos/home/ActionModal.tsx
 #: src/pages/shuttlekaos/SessionMenu.tsx
@@ -1676,6 +1708,10 @@ msgstr "Jokainen päivä alkaa uudelta sivulta."
 msgid "Each round matches players with similar scores. Games get closer as you go."
 msgstr "Joka kierros parittaa pelaajat pisteiden mukaan. Ottelut tasoittuvat matkan varrella."
 
+#: src/components/comments/CommentItem.tsx
+msgid "Edit"
+msgstr "Muokkaa"
+
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Edit note"
 msgstr "Muokkaa muistiinpanoa"
@@ -1692,9 +1728,18 @@ msgstr "Muokkaa tulosta"
 msgid "Edit site content"
 msgstr "Muokkaa sivuston sisältöä"
 
+#: src/components/comments/CommentItem.tsx
+msgid "Edit your comment"
+msgstr "Muokkaa kommenttiasi"
+
 #: src/components/auth/ProfileCard.tsx
 msgid "Edit your name"
 msgstr "Muokkaa nimeäsi"
+
+#. Marker on a comment that was changed after posting
+#: src/components/comments/CommentItem.tsx
+msgid "edited"
+msgstr "muokattu"
 
 #. Badminton level E, from NBF ranking points
 #: src/pages/shuttlekaos/labels.ts
@@ -2447,6 +2492,10 @@ msgstr "Tasot"
 msgid "Light"
 msgstr "Vaalea"
 
+#: src/components/comments/LikeButton.tsx
+msgid "Like"
+msgstr "Tykkää"
+
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Limit the number of players"
 msgstr "Rajoita pelaajien määrää"
@@ -2537,10 +2586,16 @@ msgstr "Sijainti on pois päältä. Salli se selaimessa tai valitse halli listal
 
 #: src/components/auth/LoginModal.tsx
 #: src/components/auth/UserMenu.tsx
+#: src/components/comments/Comments.tsx
 #: src/pages/shuttlekaos/LoginPrompt.tsx
 msgid "Log in"
 msgstr "Kirjaudu sisään"
 
+#: src/components/comments/Comments.tsx
+msgid "Log in to comment, reply or like."
+msgstr "Kirjaudu sisään, niin voit kommentoida, vastata tai tykätä."
+
+#: src/comments/queries.ts
 #: src/shuttlekaos/queries.ts
 msgid "Log in to do that."
 msgstr "Kirjaudu sisään tehdäksesi sen."
@@ -2839,6 +2894,10 @@ msgstr "Ei muutosta"
 #: src/pages/training/TrainingPage.tsx
 msgid "No coach"
 msgstr "Ei valmentajaa"
+
+#: src/components/comments/Comments.tsx
+msgid "No comments yet."
+msgstr "Ei vielä kommentteja."
 
 #: src/pages/board/halls/HallsPage.tsx
 msgid "No disabled or hidden halls"
@@ -3615,6 +3674,14 @@ msgstr "Tehdyt pisteet"
 msgid "Points to win a game"
 msgstr "Pisteet erävoittoon"
 
+#: src/components/comments/Comments.tsx
+msgid "Post comment"
+msgstr "Julkaise kommentti"
+
+#: src/components/comments/Comments.tsx
+msgid "Post reply"
+msgstr "Julkaise vastaus"
+
 #: src/components/training/TrainingSchedule.tsx
 msgid "Previous"
 msgstr "Edellinen"
@@ -3902,6 +3969,23 @@ msgstr "Uusinta"
 msgid "Replay of a line call: the shuttle flies over the net and lands just past the baseline. The call is out."
 msgstr "Rajatuomion uusinta: sulkapallo lentää verkon yli ja putoaa juuri takarajan taakse. Tuomio: ulkona."
 
+#. Switch: notify me when someone replies to a comment I wrote on a news post or event
+#: src/components/comments/notifications.ts
+msgid "Replies to my comments"
+msgstr "Vastaukset kommentteihini"
+
+#: src/components/comments/CommentItem.tsx
+msgid "Reply"
+msgstr "Vastaa"
+
+#: src/components/comments/CommentItem.tsx
+msgid "Reply to {name}. Show the comment."
+msgstr "Vastaus käyttäjälle {name}. Näytä kommentti."
+
+#: src/components/comments/Comments.tsx
+msgid "Replying to {replyName}"
+msgstr "Vastaat: {replyName}"
+
 #: src/components/layout/SiteFooter.tsx
 msgid "Report a concern"
 msgstr "Ilmoita huolesta"
@@ -4031,6 +4115,7 @@ msgid "Same partner all session."
 msgstr "Sama pari koko session ajan."
 
 #: src/components/auth/NameModal.tsx
+#: src/components/comments/CommentItem.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 #: src/pages/shuttlekaos/OpenSession.tsx
 msgid "Save"
@@ -4654,6 +4739,10 @@ msgstr "Kiitos, {name}!"
 msgid "Thanks. The club will take a look."
 msgstr "Kiitos. Seura tarkistaa asian."
 
+#: src/comments/queries.ts
+msgid "That comment is gone. Someone may have deleted it."
+msgstr "Kommentti on poistunut. Joku on ehkä poistanut sen."
+
 #: src/pages/contact/ContactSection.tsx
 msgid "That didn't go through"
 msgstr "Viesti ei mennyt perille"
@@ -4696,6 +4785,10 @@ msgstr "Se aika on jo mennyt. Valitse myöhäisempi."
 #: src/pages/shuttlekaos/PlaySession.tsx
 msgid "That was the last round. Time for the results!"
 msgstr "Se oli viimeinen kierros. Tulosten aika!"
+
+#: src/comments/queries.ts
+msgid "That's a lot of comments! Wait a minute and try again."
+msgstr "Paljon kommentteja! Odota hetki ja yritä uudelleen."
 
 #: src/components/auth/shuttlekaos/friends.ts
 #: src/pages/shuttlekaos/profile/FriendControl.tsx
@@ -5090,6 +5183,7 @@ msgstr "Kokeile tyyliä"
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
 #: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 #: src/components/auth/UserMenu.tsx
+#: src/components/comments/Comments.tsx
 #: src/components/events/ShiftBoard.tsx
 #: src/components/layout/RouteFallbacks.tsx
 #: src/pages/board/LoadError.tsx
@@ -5441,9 +5535,17 @@ msgstr "Voitot"
 msgid "World"
 msgstr "Maailma"
 
+#: src/components/comments/Comments.tsx
+msgid "Write a comment"
+msgstr "Kirjoita kommentti"
+
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Write a message"
 msgstr "Kirjoita viesti"
+
+#: src/components/comments/Comments.tsx
+msgid "Write a reply"
+msgstr "Kirjoita vastaus"
 
 #: src/pages/contact/ContactSection.tsx
 msgid "Write another message"
@@ -5452,6 +5554,10 @@ msgstr "Kirjoita uusi viesti"
 #: src/pages/contact/ContactSection.tsx
 msgid "Write at least a short sentence"
 msgstr "Kirjoita vähintään lyhyt virke"
+
+#: src/comments/queries.ts
+msgid "Write something first, up to 1000 characters."
+msgstr "Kirjoita ensin jotain, enintään 1000 merkkiä."
 
 #: src/pages/club/sections.tsx
 #: src/pages/events/EventPage.tsx
@@ -5578,6 +5684,10 @@ msgstr "Olet ainoa ylläpitäjä. Lisää ensin toinen ylläpitäjä."
 msgid "Your account"
 msgstr "Oma tili"
 
+#: src/components/comments/Comments.tsx
+msgid "Your comment"
+msgstr "Kommenttisi"
+
 #: src/pages/club/sections.tsx
 msgid "Your data"
 msgstr "Sinun tietosi"
@@ -5597,6 +5707,10 @@ msgstr "Nimesi"
 #: src/pages/join/JoinPage.tsx
 msgid "Your pick"
 msgstr "Valintasi"
+
+#: src/components/comments/Comments.tsx
+msgid "Your reply"
+msgstr "Vastauksesi"
 
 #: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 msgid "Your ShuttleKaos settings didn't load."

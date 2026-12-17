@@ -61,6 +61,8 @@ export { default as Target } from '~icons/ph/target';
 export { default as Users } from '~icons/ph/users';
 export { default as WindowsLogo } from '~icons/ph/windows-logo';
 export { default as HandHeart } from '~icons/ph/hand-heart';
+export { default as Heart } from '~icons/ph/heart';
+export { default as HeartFill } from '~icons/ph/heart-fill';
 export { default as Handshake } from '~icons/ph/handshake';
 export { default as House } from '~icons/ph/house';
 export { default as IdentificationBadge } from '~icons/ph/identification-badge';

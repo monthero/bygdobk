@@ -8,6 +8,7 @@ import type { FC } from 'react';
 import { isPast } from '~/cms/calendar';
 import { useSiteContent } from '~/cms/content';
 import { useBannerPhoto } from '~/cms/siteData';
+import { Comments } from '~/components/comments';
 import {
   EventActions,
   EventVenue,
@@ -157,6 +158,7 @@ export const EventPage: FC = () => {
               <Trans>The volunteer shifts open here when the date is set. Members get a message in Spond.</Trans>
             </Alert>
           )}
+          <Comments targetId={event.id} />
         </Stack>
       </Container>
     </>

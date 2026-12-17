@@ -5,6 +5,7 @@ import { memo, useMemo, type FC } from 'react';
 
 import { isPast } from '~/cms/calendar';
 import { useNewsBody, useSiteContent, type NewsPost } from '~/cms/content';
+import { Comments } from '~/components/comments';
 import { EventCard, isVisitorEvent, type VisitorEvent } from '~/components/events';
 import { ArticleBody, NewsCard } from '~/components/news';
 import { ArrowRight, ArrowUpRight } from '~/components/ui';
@@ -126,6 +127,8 @@ const Article = memo<{ post: NewsPost }>(({ post }) => {
               <EventCard event={event} />
             </section>
           )}
+
+          <Comments targetId={post.id} />
 
           <PostPager older={older} newer={newer} />
         </Stack>

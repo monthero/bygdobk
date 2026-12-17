@@ -18,7 +18,7 @@ export const CONTENT_GROQ = `{
     "deal": deal { askForCode, ${localized('intro', 'howTo')}, "perks": perks[] { _key, icon, ${localized('value', 'label')} } }
   },
   "news": *[_type == "newsPost"] | order(date desc) {
-    "slug": slug.current, date, kind, ${localized('title', 'summary')},
+    "id": _id, "slug": slug.current, date, kind, ${localized('title', 'summary')},
     "links": links[] { _key, page, hash, url, ${localized('label')} },
     "banner": banner { ..., ${localized('alt')}, "lqip": asset->metadata.lqip },
     "eventId": event._ref,

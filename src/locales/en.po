@@ -88,6 +88,11 @@ msgstr "{actor} added you to {title}"
 msgid "{actor} added you to a session"
 msgstr "{actor} added you to a session"
 
+#. Notification. actor is the name of the person who replied
+#: src/components/comments/notifications.ts
+msgid "{actor} replied to your comment"
+msgstr "{actor} replied to your comment"
+
 #. Notification to board members. hallName is the name of a sports hall
 #: src/pages/shuttlekaos/notifications/kinds.ts
 msgid "{actor} reported {hallName}"
@@ -1032,6 +1037,7 @@ msgid "Can't find it?"
 msgstr "Can't find it?"
 
 #: src/access/queries.ts
+#: src/comments/queries.ts
 #: src/components/auth/errors.ts
 #: src/pages/board/LoadError.tsx
 #: src/shuttlekaos/queries.ts
@@ -1043,6 +1049,7 @@ msgstr "Can't reach the server. Check your connection."
 #. Button that drops your own volunteer shift
 #: src/components/auth/AvatarCropper.tsx
 #: src/components/auth/NameModal.tsx
+#: src/components/comments/CommentItem.tsx
 #: src/components/events/ShiftBoard.tsx
 #: src/components/ui/ConfirmActions.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
@@ -1053,6 +1060,10 @@ msgstr "Can't reach the server. Check your connection."
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Cancel"
 msgstr "Cancel"
+
+#: src/components/comments/Comments.tsx
+msgid "Cancel reply"
+msgstr "Cancel reply"
 
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
 #: src/pages/shuttlekaos/profile/FriendControl.tsx
@@ -1240,6 +1251,14 @@ msgstr "Come to training"
 msgid "Coming up"
 msgstr "Coming up"
 
+#: src/components/comments/CommentItem.tsx
+msgid "Comment options"
+msgstr "Comment options"
+
+#: src/components/comments/Comments.tsx
+msgid "Comments"
+msgstr "Comments"
+
 #. Size of text and controls
 #: src/components/layout/VariantPanel.tsx
 msgid "Compact"
@@ -1336,6 +1355,10 @@ msgstr "Couldn't load that session"
 msgid "Couldn't load the admins"
 msgstr "Couldn't load the admins"
 
+#: src/components/comments/Comments.tsx
+msgid "Couldn't load the comments."
+msgstr "Couldn't load the comments."
+
 #: src/pages/board/halls/HallsPage.tsx
 msgid "Couldn't load the halls"
 msgstr "Couldn't load the halls"
@@ -1415,6 +1438,7 @@ msgid "Couldn't save your photo. Try again."
 msgstr "Couldn't save your photo. Try again."
 
 #: src/access/queries.ts
+#: src/comments/queries.ts
 #: src/components/notifications/NotificationSettings.tsx
 #: src/shuttlekaos/queries.ts
 msgid "Couldn't save. Try again."
@@ -1504,6 +1528,10 @@ msgstr "Day"
 msgid "Decline"
 msgstr "Decline"
 
+#: src/components/comments/CommentItem.tsx
+msgid "Delete"
+msgstr "Delete"
+
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Delete message"
 msgstr "Delete message"
@@ -1513,6 +1541,10 @@ msgstr "Delete message"
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Delete session"
 msgstr "Delete session"
+
+#: src/components/comments/CommentItem.tsx
+msgid "Delete this comment?"
+msgstr "Delete this comment?"
 
 #: src/pages/shuttlekaos/home/ActionModal.tsx
 #: src/pages/shuttlekaos/SessionMenu.tsx
@@ -1676,6 +1708,10 @@ msgstr "Each day starts on a new page."
 msgid "Each round matches players with similar scores. Games get closer as you go."
 msgstr "Each round matches players with similar scores. Games get closer as you go."
 
+#: src/components/comments/CommentItem.tsx
+msgid "Edit"
+msgstr "Edit"
+
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Edit note"
 msgstr "Edit note"
@@ -1692,9 +1728,18 @@ msgstr "Edit score"
 msgid "Edit site content"
 msgstr "Edit site content"
 
+#: src/components/comments/CommentItem.tsx
+msgid "Edit your comment"
+msgstr "Edit your comment"
+
 #: src/components/auth/ProfileCard.tsx
 msgid "Edit your name"
 msgstr "Edit your name"
+
+#. Marker on a comment that was changed after posting
+#: src/components/comments/CommentItem.tsx
+msgid "edited"
+msgstr "edited"
 
 #. Badminton level E, from NBF ranking points
 #: src/pages/shuttlekaos/labels.ts
@@ -2447,6 +2492,10 @@ msgstr "Levels"
 msgid "Light"
 msgstr "Light"
 
+#: src/components/comments/LikeButton.tsx
+msgid "Like"
+msgstr "Like"
+
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Limit the number of players"
 msgstr "Limit the number of players"
@@ -2537,10 +2586,16 @@ msgstr "Location access is off. Allow it in the browser, or pick the hall from t
 
 #: src/components/auth/LoginModal.tsx
 #: src/components/auth/UserMenu.tsx
+#: src/components/comments/Comments.tsx
 #: src/pages/shuttlekaos/LoginPrompt.tsx
 msgid "Log in"
 msgstr "Log in"
 
+#: src/components/comments/Comments.tsx
+msgid "Log in to comment, reply or like."
+msgstr "Log in to comment, reply or like."
+
+#: src/comments/queries.ts
 #: src/shuttlekaos/queries.ts
 msgid "Log in to do that."
 msgstr "Log in to do that."
@@ -2839,6 +2894,10 @@ msgstr "No change"
 #: src/pages/training/TrainingPage.tsx
 msgid "No coach"
 msgstr "No coach"
+
+#: src/components/comments/Comments.tsx
+msgid "No comments yet."
+msgstr "No comments yet."
 
 #: src/pages/board/halls/HallsPage.tsx
 msgid "No disabled or hidden halls"
@@ -3615,6 +3674,14 @@ msgstr "Points scored"
 msgid "Points to win a game"
 msgstr "Points to win a game"
 
+#: src/components/comments/Comments.tsx
+msgid "Post comment"
+msgstr "Post comment"
+
+#: src/components/comments/Comments.tsx
+msgid "Post reply"
+msgstr "Post reply"
+
 #: src/components/training/TrainingSchedule.tsx
 msgid "Previous"
 msgstr "Previous"
@@ -3902,6 +3969,23 @@ msgstr "Replay"
 msgid "Replay of a line call: the shuttle flies over the net and lands just past the baseline. The call is out."
 msgstr "Replay of a line call: the shuttle flies over the net and lands just past the baseline. The call is out."
 
+#. Switch: notify me when someone replies to a comment I wrote on a news post or event
+#: src/components/comments/notifications.ts
+msgid "Replies to my comments"
+msgstr "Replies to my comments"
+
+#: src/components/comments/CommentItem.tsx
+msgid "Reply"
+msgstr "Reply"
+
+#: src/components/comments/CommentItem.tsx
+msgid "Reply to {name}. Show the comment."
+msgstr "Reply to {name}. Show the comment."
+
+#: src/components/comments/Comments.tsx
+msgid "Replying to {replyName}"
+msgstr "Replying to {replyName}"
+
 #: src/components/layout/SiteFooter.tsx
 msgid "Report a concern"
 msgstr "Report a concern"
@@ -4031,6 +4115,7 @@ msgid "Same partner all session."
 msgstr "Same partner all session."
 
 #: src/components/auth/NameModal.tsx
+#: src/components/comments/CommentItem.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 #: src/pages/shuttlekaos/OpenSession.tsx
 msgid "Save"
@@ -4654,6 +4739,10 @@ msgstr "Thanks, {name}!"
 msgid "Thanks. The club will take a look."
 msgstr "Thanks. The club will take a look."
 
+#: src/comments/queries.ts
+msgid "That comment is gone. Someone may have deleted it."
+msgstr "That comment is gone. Someone may have deleted it."
+
 #: src/pages/contact/ContactSection.tsx
 msgid "That didn't go through"
 msgstr "That didn't go through"
@@ -4696,6 +4785,10 @@ msgstr "That time has passed. Pick a later one."
 #: src/pages/shuttlekaos/PlaySession.tsx
 msgid "That was the last round. Time for the results!"
 msgstr "That was the last round. Time for the results!"
+
+#: src/comments/queries.ts
+msgid "That's a lot of comments! Wait a minute and try again."
+msgstr "That's a lot of comments! Wait a minute and try again."
 
 #: src/components/auth/shuttlekaos/friends.ts
 #: src/pages/shuttlekaos/profile/FriendControl.tsx
@@ -5090,6 +5183,7 @@ msgstr "Try a style"
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
 #: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 #: src/components/auth/UserMenu.tsx
+#: src/components/comments/Comments.tsx
 #: src/components/events/ShiftBoard.tsx
 #: src/components/layout/RouteFallbacks.tsx
 #: src/pages/board/LoadError.tsx
@@ -5441,9 +5535,17 @@ msgstr "Won"
 msgid "World"
 msgstr "World"
 
+#: src/components/comments/Comments.tsx
+msgid "Write a comment"
+msgstr "Write a comment"
+
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Write a message"
 msgstr "Write a message"
+
+#: src/components/comments/Comments.tsx
+msgid "Write a reply"
+msgstr "Write a reply"
 
 #: src/pages/contact/ContactSection.tsx
 msgid "Write another message"
@@ -5452,6 +5554,10 @@ msgstr "Write another message"
 #: src/pages/contact/ContactSection.tsx
 msgid "Write at least a short sentence"
 msgstr "Write at least a short sentence"
+
+#: src/comments/queries.ts
+msgid "Write something first, up to 1000 characters."
+msgstr "Write something first, up to 1000 characters."
 
 #: src/pages/club/sections.tsx
 #: src/pages/events/EventPage.tsx
@@ -5578,6 +5684,10 @@ msgstr "You're the only admin. Add another admin first."
 msgid "Your account"
 msgstr "Your account"
 
+#: src/components/comments/Comments.tsx
+msgid "Your comment"
+msgstr "Your comment"
+
 #: src/pages/club/sections.tsx
 msgid "Your data"
 msgstr "Your data"
@@ -5597,6 +5707,10 @@ msgstr "Your name"
 #: src/pages/join/JoinPage.tsx
 msgid "Your pick"
 msgstr "Your pick"
+
+#: src/components/comments/Comments.tsx
+msgid "Your reply"
+msgstr "Your reply"
 
 #: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 msgid "Your ShuttleKaos settings didn't load."

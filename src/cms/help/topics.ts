@@ -31,6 +31,7 @@ export const TopicId = z.enum([
   'volunteers',
   'printShifts',
   'halls',
+  'comments',
   'boardAccess',
   'visitors',
 ]);
@@ -937,6 +938,39 @@ export const HELP_TOPICS: Record<TopicId, HelpTopic> = {
         'When you dismiss the reports, hide or disable a hall, the people who reported it get a notice.',
         'Each hall shows who added it, when, and how many upcoming sessions it has.',
         'The search field shows up when there are 8 halls or more.',
+      ],
+    },
+  },
+  [TopicId.enum.comments]: {
+    area: HelpArea.enum.site,
+    nb: {
+      title: 'Kommentarer',
+      intro:
+        'Under hver nyhet og hvert arrangement kan innloggede brukere kommentere, svare og like. Alle kan lese kommentarene.',
+      steps: [
+        'Åpne nyheten eller arrangementet på nettsiden og bla ned til «Kommentarer».',
+        'For å fjerne en kommentar trykker du på de tre prikkene ved kommentaren, velger «Slett» og bekrefter med «Slett».',
+      ],
+      tips: [
+        'Som administrator kan du slette alle kommentarer. Alle andre kan bare endre og slette sine egne.',
+        'Et svar viser kommentaren det svarer på øverst. Slettes den, står svaret igjen uten sitatet.',
+        'Står det «redigert», har den som skrev kommentaren endret den etterpå.',
+        'Den som får et svar på kommentaren sin, får et varsel. Det kan slås av under «Varsler» i kontomenyen.',
+      ],
+    },
+    en: {
+      title: 'Comments',
+      intro:
+        'Under each news post and event, logged-in users can comment, reply and like. Anyone can read the comments.',
+      steps: [
+        'Open the news post or event on the website and scroll down to “Comments”.',
+        'To remove a comment, click the three dots next to it, pick “Delete” and confirm with “Delete”.',
+      ],
+      tips: [
+        'As an admin you can delete any comment. Everyone else can only edit and delete their own.',
+        'A reply shows the comment it answers at the top. If that comment is deleted, the reply stays without the quote.',
+        '“edited” means the writer changed the comment after posting it.',
+        'When someone replies to a comment, its writer gets a notification. It can be switched off under “Notifications” in the account menu.',
       ],
     },
   },

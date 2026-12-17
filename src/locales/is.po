@@ -88,6 +88,11 @@ msgstr "{actor} bætti þér við spilatímann {title}"
 msgid "{actor} added you to a session"
 msgstr "{actor} bætti þér við spilatíma"
 
+#. Notification. actor is the name of the person who replied
+#: src/components/comments/notifications.ts
+msgid "{actor} replied to your comment"
+msgstr "{actor} svaraði athugasemdinni þinni"
+
 #. Notification to board members. hallName is the name of a sports hall
 #: src/pages/shuttlekaos/notifications/kinds.ts
 msgid "{actor} reported {hallName}"
@@ -1032,6 +1037,7 @@ msgid "Can't find it?"
 msgstr "Finnurðu ekki salinn?"
 
 #: src/access/queries.ts
+#: src/comments/queries.ts
 #: src/components/auth/errors.ts
 #: src/pages/board/LoadError.tsx
 #: src/shuttlekaos/queries.ts
@@ -1043,6 +1049,7 @@ msgstr "Næst ekki samband við netþjóninn. Athugaðu tenginguna."
 #. Button that drops your own volunteer shift
 #: src/components/auth/AvatarCropper.tsx
 #: src/components/auth/NameModal.tsx
+#: src/components/comments/CommentItem.tsx
 #: src/components/events/ShiftBoard.tsx
 #: src/components/ui/ConfirmActions.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
@@ -1053,6 +1060,10 @@ msgstr "Næst ekki samband við netþjóninn. Athugaðu tenginguna."
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Cancel"
 msgstr "Hætta við"
+
+#: src/components/comments/Comments.tsx
+msgid "Cancel reply"
+msgstr "Hætta við svar"
 
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
 #: src/pages/shuttlekaos/profile/FriendControl.tsx
@@ -1240,6 +1251,14 @@ msgstr "Komdu á æfingu"
 msgid "Coming up"
 msgstr "Fram undan"
 
+#: src/components/comments/CommentItem.tsx
+msgid "Comment options"
+msgstr "Valkostir athugasemdar"
+
+#: src/components/comments/Comments.tsx
+msgid "Comments"
+msgstr "Athugasemdir"
+
 #. Size of text and controls
 #: src/components/layout/VariantPanel.tsx
 msgid "Compact"
@@ -1336,6 +1355,10 @@ msgstr "Ekki tókst að sækja þann spilatíma"
 msgid "Couldn't load the admins"
 msgstr "Ekki tókst að sækja stjórnendur"
 
+#: src/components/comments/Comments.tsx
+msgid "Couldn't load the comments."
+msgstr "Ekki tókst að hlaða athugasemdunum."
+
 #: src/pages/board/halls/HallsPage.tsx
 msgid "Couldn't load the halls"
 msgstr "Ekki tókst að sækja salina"
@@ -1415,6 +1438,7 @@ msgid "Couldn't save your photo. Try again."
 msgstr "Ekki tókst að vista myndina. Reyndu aftur."
 
 #: src/access/queries.ts
+#: src/comments/queries.ts
 #: src/components/notifications/NotificationSettings.tsx
 #: src/shuttlekaos/queries.ts
 msgid "Couldn't save. Try again."
@@ -1504,6 +1528,10 @@ msgstr "Dagur"
 msgid "Decline"
 msgstr "Hafna"
 
+#: src/components/comments/CommentItem.tsx
+msgid "Delete"
+msgstr "Eyða"
+
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Delete message"
 msgstr "Eyða skilaboðum"
@@ -1513,6 +1541,10 @@ msgstr "Eyða skilaboðum"
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Delete session"
 msgstr "Eyða spilatíma"
+
+#: src/components/comments/CommentItem.tsx
+msgid "Delete this comment?"
+msgstr "Eyða athugasemdinni?"
 
 #: src/pages/shuttlekaos/home/ActionModal.tsx
 #: src/pages/shuttlekaos/SessionMenu.tsx
@@ -1676,6 +1708,10 @@ msgstr "Hver dagur byrjar á nýrri síðu."
 msgid "Each round matches players with similar scores. Games get closer as you go."
 msgstr "Í hverri umferð mætast leikmenn með svipuð stig. Leikirnir verða jafnari eftir því sem á líður."
 
+#: src/components/comments/CommentItem.tsx
+msgid "Edit"
+msgstr "Breyta"
+
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 msgid "Edit note"
 msgstr "Breyta athugasemd"
@@ -1692,9 +1728,18 @@ msgstr "Breyta úrslitum"
 msgid "Edit site content"
 msgstr "Breyta efni vefsins"
 
+#: src/components/comments/CommentItem.tsx
+msgid "Edit your comment"
+msgstr "Breyta athugasemdinni þinni"
+
 #: src/components/auth/ProfileCard.tsx
 msgid "Edit your name"
 msgstr "Breyta nafninu þínu"
+
+#. Marker on a comment that was changed after posting
+#: src/components/comments/CommentItem.tsx
+msgid "edited"
+msgstr "breytt"
 
 #. Badminton level E, from NBF ranking points
 #: src/pages/shuttlekaos/labels.ts
@@ -2447,6 +2492,10 @@ msgstr "Flokkar"
 msgid "Light"
 msgstr "Ljóst"
 
+#: src/components/comments/LikeButton.tsx
+msgid "Like"
+msgstr "Líkar við"
+
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "Limit the number of players"
 msgstr "Takmarka fjölda leikmanna"
@@ -2537,10 +2586,16 @@ msgstr "Slökkt er á staðsetningu. Leyfðu hana í vafranum eða veldu salinn 
 
 #: src/components/auth/LoginModal.tsx
 #: src/components/auth/UserMenu.tsx
+#: src/components/comments/Comments.tsx
 #: src/pages/shuttlekaos/LoginPrompt.tsx
 msgid "Log in"
 msgstr "Skrá inn"
 
+#: src/components/comments/Comments.tsx
+msgid "Log in to comment, reply or like."
+msgstr "Skráðu þig inn til að skrifa athugasemd, svara eða líka við."
+
+#: src/comments/queries.ts
 #: src/shuttlekaos/queries.ts
 msgid "Log in to do that."
 msgstr "Skráðu þig inn til að gera þetta."
@@ -2839,6 +2894,10 @@ msgstr "Engin breyting"
 #: src/pages/training/TrainingPage.tsx
 msgid "No coach"
 msgstr "Án þjálfara"
+
+#: src/components/comments/Comments.tsx
+msgid "No comments yet."
+msgstr "Engar athugasemdir enn."
 
 #: src/pages/board/halls/HallsPage.tsx
 msgid "No disabled or hidden halls"
@@ -3615,6 +3674,14 @@ msgstr "Skoruð stig"
 msgid "Points to win a game"
 msgstr "Stig til að vinna lotu"
 
+#: src/components/comments/Comments.tsx
+msgid "Post comment"
+msgstr "Birta athugasemd"
+
+#: src/components/comments/Comments.tsx
+msgid "Post reply"
+msgstr "Birta svar"
+
 #: src/components/training/TrainingSchedule.tsx
 msgid "Previous"
 msgstr "Fyrri"
@@ -3902,6 +3969,23 @@ msgstr "Endursýning"
 msgid "Replay of a line call: the shuttle flies over the net and lands just past the baseline. The call is out."
 msgstr "Endursýning á línudómi: boltinn flýgur yfir netið og lendir rétt fyrir aftan endalínuna. Dæmt úti."
 
+#. Switch: notify me when someone replies to a comment I wrote on a news post or event
+#: src/components/comments/notifications.ts
+msgid "Replies to my comments"
+msgstr "Svör við athugasemdum mínum"
+
+#: src/components/comments/CommentItem.tsx
+msgid "Reply"
+msgstr "Svara"
+
+#: src/components/comments/CommentItem.tsx
+msgid "Reply to {name}. Show the comment."
+msgstr "Svar til {name}. Sýna athugasemdina."
+
+#: src/components/comments/Comments.tsx
+msgid "Replying to {replyName}"
+msgstr "Svarar {replyName}"
+
 #: src/components/layout/SiteFooter.tsx
 msgid "Report a concern"
 msgstr "Segðu frá"
@@ -4031,6 +4115,7 @@ msgid "Same partner all session."
 msgstr "Sami meðspilari allan spilatímann."
 
 #: src/components/auth/NameModal.tsx
+#: src/components/comments/CommentItem.tsx
 #: src/pages/board/volunteers/VolunteerDialogs.tsx
 #: src/pages/shuttlekaos/OpenSession.tsx
 msgid "Save"
@@ -4654,6 +4739,10 @@ msgstr "Takk, {name}!"
 msgid "Thanks. The club will take a look."
 msgstr "Takk. Klúbburinn skoðar málið."
 
+#: src/comments/queries.ts
+msgid "That comment is gone. Someone may have deleted it."
+msgstr "Athugasemdin er horfin. Einhver gæti hafa eytt henni."
+
 #: src/pages/contact/ContactSection.tsx
 msgid "That didn't go through"
 msgstr "Sending tókst ekki"
@@ -4696,6 +4785,10 @@ msgstr "Sá tími er liðinn. Veldu seinni tíma."
 #: src/pages/shuttlekaos/PlaySession.tsx
 msgid "That was the last round. Time for the results!"
 msgstr "Þetta var síðasta umferðin. Nú koma úrslitin!"
+
+#: src/comments/queries.ts
+msgid "That's a lot of comments! Wait a minute and try again."
+msgstr "Þetta eru margar athugasemdir! Bíddu í mínútu og reyndu aftur."
 
 #: src/components/auth/shuttlekaos/friends.ts
 #: src/pages/shuttlekaos/profile/FriendControl.tsx
@@ -5090,6 +5183,7 @@ msgstr "Prófaðu stíl"
 #: src/components/auth/shuttlekaos/FriendsModal.tsx
 #: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 #: src/components/auth/UserMenu.tsx
+#: src/components/comments/Comments.tsx
 #: src/components/events/ShiftBoard.tsx
 #: src/components/layout/RouteFallbacks.tsx
 #: src/pages/board/LoadError.tsx
@@ -5441,9 +5535,17 @@ msgstr "Unnir"
 msgid "World"
 msgstr "Heimurinn"
 
+#: src/components/comments/Comments.tsx
+msgid "Write a comment"
+msgstr "Skrifaðu athugasemd"
+
 #: src/pages/shuttlekaos/SessionChat.tsx
 msgid "Write a message"
 msgstr "Skrifaðu skilaboð"
+
+#: src/components/comments/Comments.tsx
+msgid "Write a reply"
+msgstr "Skrifaðu svar"
 
 #: src/pages/contact/ContactSection.tsx
 msgid "Write another message"
@@ -5452,6 +5554,10 @@ msgstr "Skrifa ný skilaboð"
 #: src/pages/contact/ContactSection.tsx
 msgid "Write at least a short sentence"
 msgstr "Skrifaðu að minnsta kosti stutta setningu"
+
+#: src/comments/queries.ts
+msgid "Write something first, up to 1000 characters."
+msgstr "Skrifaðu eitthvað fyrst, mest 1000 stafi."
 
 #: src/pages/club/sections.tsx
 #: src/pages/events/EventPage.tsx
@@ -5578,6 +5684,10 @@ msgstr "Þú ert eini stjórnandinn. Bættu fyrst við öðrum stjórnanda."
 msgid "Your account"
 msgstr "Aðgangurinn þinn"
 
+#: src/components/comments/Comments.tsx
+msgid "Your comment"
+msgstr "Athugasemdin þín"
+
 #: src/pages/club/sections.tsx
 msgid "Your data"
 msgstr "Gögnin þín"
@@ -5597,6 +5707,10 @@ msgstr "Nafnið þitt"
 #: src/pages/join/JoinPage.tsx
 msgid "Your pick"
 msgstr "Þitt val"
+
+#: src/components/comments/Comments.tsx
+msgid "Your reply"
+msgstr "Svarið þitt"
 
 #: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 msgid "Your ShuttleKaos settings didn't load."
