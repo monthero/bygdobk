@@ -3,7 +3,6 @@ import { z } from 'zod';
 
 import { queryClient } from '~/cms/queryClient';
 import { useSessionUserId } from '~/components/auth/hooks';
-import { NoticeGroup } from '~/notifications/model';
 import { onUserNudge } from '~/notifications/queries';
 
 import { StatsVisibility } from './model';
@@ -17,7 +16,6 @@ export const RATING_KEY = 'shuttlekaos-rating';
 const Settings = z.object({
   findable: z.boolean(),
   visibility: StatsVisibility,
-  muted: z.array(NoticeGroup).catch([]),
 });
 export type ShuttleKaosSettings = z.infer<typeof Settings>;
 
@@ -68,10 +66,6 @@ const setVisibility = async (visibility: StatsVisibility) => {
   await callRpc('set_shuttlekaos_visibility', { p_visibility: visibility });
 };
 
-const setMuted = async (muted: NoticeGroup[]) => {
-  await callRpc('set_muted_notifications', { p_muted: muted });
-};
-
 const fetchFriends = async () => Friends.parse(await callRpc('my_shuttlekaos_friends'));
 
 const requestFriend = async (profileId: string) =>
@@ -117,9 +111,6 @@ export const useSetFindable = (options?: MutationOptions<void, boolean>) =>
 
 export const useSetVisibility = (options?: MutationOptions<void, StatsVisibility>) =>
   useMutation({ mutationFn: setVisibility, onSettled: refreshSettings, ...options });
-
-export const useSetMuted = (options?: MutationOptions<void, NoticeGroup[]>) =>
-  useMutation({ mutationFn: setMuted, onSettled: refreshSettings, ...options });
 
 export const useFriends = <T = Friends>(options?: QueryOptions<Friends, T, FriendsKey>) => {
   const userId = useSessionUserId();

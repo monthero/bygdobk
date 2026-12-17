@@ -19,6 +19,7 @@ import { Link } from '@tanstack/react-router';
 import { lazy, Suspense, useState, type FC } from 'react';
 
 import { useMemberSystem } from '~/cms/siteData';
+import { NotificationSettings } from '~/components/notifications/NotificationSettings';
 import {
   ArrowCounterClockwise,
   ArrowUpRight,
@@ -138,6 +139,8 @@ const LoggedIn: FC<LoggedInProps> = ({ close, onPickPhoto, onEditName, onOpenFri
               onOpenFriends();
             }}
           />
+          <Divider />
+          <NotificationSettings />
         </>
       )}
       {profile.isPending && (

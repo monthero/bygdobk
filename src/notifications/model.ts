@@ -1,10 +1,7 @@
-import type { I18n } from '@lingui/core';
+import type { I18n, MessageDescriptor } from '@lingui/core';
 import type { LinkProps } from '@tanstack/react-router';
 import type { FC, SVGProps } from 'react';
 import { z } from 'zod';
-
-export const NoticeGroup = z.enum(['added', 'changes', 'friends', 'halls']);
-export type NoticeGroup = z.infer<typeof NoticeGroup>;
 
 const Notification = z.object({
   id: z.uuid(),
@@ -12,8 +9,6 @@ const Notification = z.object({
   createdAt: z.string(),
   readAt: z.string().nullable(),
   actor: z.object({ profileId: z.uuid(), name: z.string(), avatarUrl: z.string().nullable() }).nullable(),
-  sessionExists: z.boolean(),
-  canLeave: z.boolean(),
   data: z.record(z.string(), z.unknown()),
 });
 export type Notification = z.infer<typeof Notification>;
@@ -21,6 +16,10 @@ export type Notification = z.infer<typeof Notification>;
 const isNotification = (item: Notification | null): item is Notification => item !== null;
 
 export const Notifications = z.object({
+  muted: z
+    .array(z.string())
+    .nullable()
+    .transform((muted) => muted ?? []),
   unread: z.number().int(),
   items: z.array(Notification.nullable().catch(null)).transform((items) => items.filter(isNotification)),
 });
@@ -38,3 +37,5 @@ export type NotificationView = {
   target?: (notification: Notification) => LinkProps | null;
   Actions?: FC<{ notification: Notification }>;
 };
+
+export type NoticeGroups = Record<string, MessageDescriptor>;

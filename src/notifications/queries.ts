@@ -14,6 +14,8 @@ const NUDGE_EVENT = 'changed';
 type NotificationsKey = readonly [typeof NOTIFICATIONS_KEY, string | undefined];
 type NotificationsOptions<T> = Omit<UseQueryOptions<Notifications, Error, T, NotificationsKey>, 'queryKey' | 'queryFn'>;
 type ReadOptions = Omit<UseMutationOptions<void, Error, string[] | null>, 'mutationFn'>;
+type MutedSnapshot = [readonly unknown[], Notifications | undefined][];
+type MutedOptions = Omit<UseMutationOptions<void, Error, string[], MutedSnapshot>, 'mutationFn' | 'onMutate'>;
 
 const userTopic = (userId: string) => `user:${userId}`;
 
@@ -27,6 +29,12 @@ const fetchNotifications = async () => {
 const readNotifications = async (ids: string[] | null) => {
   const supabase = await getSupabase();
   const { error } = await supabase.rpc('read_notifications', { p_ids: ids });
+  if (error) throw error;
+};
+
+const setMuted = async (muted: string[]) => {
+  const supabase = await getSupabase();
+  const { error } = await supabase.rpc('set_muted_notifications', { p_muted: muted });
   if (error) throw error;
 };
 
@@ -62,3 +70,25 @@ export const useUnreadCount = () => useNotifications({ select: selectUnread }).d
 
 export const useReadNotifications = (options?: ReadOptions) =>
   useMutation({ mutationFn: readNotifications, onSettled: refreshNotifications, ...options });
+
+const SAVE_MUTED_KEY = ['notifications-muted-save'] as const;
+
+export const useSetMuted = (options?: MutedOptions) =>
+  useMutation({
+    mutationKey: SAVE_MUTED_KEY,
+    mutationFn: setMuted,
+    onMutate: async (muted) => {
+      await queryClient.cancelQueries({ queryKey: [NOTIFICATIONS_KEY] });
+      const snapshot = queryClient.getQueriesData<Notifications>({ queryKey: [NOTIFICATIONS_KEY] });
+      queryClient.setQueriesData<Notifications>({ queryKey: [NOTIFICATIONS_KEY] }, (old) => old && { ...old, muted });
+      return snapshot;
+    },
+    onError: (_error, _muted, snapshot) => {
+      for (const [key, data] of snapshot ?? []) queryClient.setQueryData(key, data);
+    },
+    onSettled: async () => {
+      // A refetch while another save is in flight would bring back the old value.
+      if (queryClient.isMutating({ mutationKey: SAVE_MUTED_KEY }) === 1) await refreshNotifications();
+    },
+    ...options,
+  });

@@ -3,8 +3,8 @@ import { VisuallyHidden } from '@mantine/core';
 import { Link } from '@tanstack/react-router';
 import { memo } from 'react';
 
+import { PersonAvatar } from '~/components/auth/PersonAvatar';
 import type { Notification, NotificationView } from '~/notifications/model';
-import { PlayerAvatar } from '~/pages/shuttlekaos/People';
 import { DAY_AND_TIME, dayjs, formatDate, timeAgo } from '~/utils/dates';
 
 import classes from './NotificationItem.module.css';
@@ -23,7 +23,7 @@ export const NotificationItem = memo<Props>(({ notification, view, unread, onNav
   const content = (
     <>
       {actor ? (
-        <PlayerAvatar player={actor} size={AVATAR_SIZE} />
+        <PersonAvatar name={actor.name} avatarUrl={actor.avatarUrl} size={AVATAR_SIZE} />
       ) : (
         <span className={classes.icon} aria-hidden>
           <Icon />

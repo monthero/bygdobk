@@ -1,7 +1,7 @@
 import { Avatar, type MantineSize } from '@mantine/core';
 import { memo, type FC } from 'react';
 
-import { AVATAR_IMAGE_PROPS } from '~/components/auth';
+import { PersonAvatar } from '~/components/auth/PersonAvatar';
 import { listFormat } from '~/i18n/current';
 
 import { isMe, namesOf, type ShownPlayer } from './labels';
@@ -11,13 +11,11 @@ import classes from './People.module.css';
 
 type AvatarProps = { player: Pick<ShownPlayer, 'name' | 'avatarUrl' | 'realName'>; size?: MantineSize | number };
 
-export const PlayerAvatar: FC<AvatarProps> = ({ player, size = 'md' }) => (
-  <Avatar
-    src={player.avatarUrl}
+export const PlayerAvatar: FC<AvatarProps> = ({ player, size }) => (
+  <PersonAvatar
     name={player.realName ?? player.name}
-    color="initials"
+    avatarUrl={player.avatarUrl}
     size={size}
-    imageProps={AVATAR_IMAGE_PROPS}
     data-me={isMe(player) || undefined}
   />
 );

@@ -241,7 +241,7 @@ begin
 
     perform private.notify(
       t.profile_id, 'session_canceled', 'changes', p_actor,
-      private.shuttlekaos_notice_data(v_session) || jsonb_build_object('reason', p_reason), v_session.id
+      private.shuttlekaos_notice_data(v_session) || jsonb_build_object('reason', p_reason)
     )
     from (
       select v_session.owner_id as profile_id

@@ -1,10 +1,11 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Button, Text } from '@mantine/core';
-import type { FC } from 'react';
+import { useCallback, type FC } from 'react';
 
 import { Check } from '~/components/ui';
 import { textOf, type Notification } from '~/notifications/model';
-import { shuttleKaosErrorMessage, useLeaveSession } from '~/shuttlekaos/queries';
+import { SessionStatus, type SessionSummary } from '~/shuttlekaos/model';
+import { shuttleKaosErrorMessage, useLeaveSession, useMyActiveSessions } from '~/shuttlekaos/queries';
 import { useAnswerFriend, useFriends } from '~/shuttlekaos/social';
 
 import classes from './actions.module.css';
@@ -57,6 +58,13 @@ export const FriendActions: FC<Props> = ({ notification }) => {
 export const LeaveAction: FC<Props> = ({ notification }) => {
   const code = textOf(notification.data, 'shareCode');
   const leave = useLeaveSession();
+  const canLeave = useMyActiveSessions({
+    select: useCallback(
+      (sessions: SessionSummary[]) =>
+        sessions.some((s) => s.shareCode === code && s.status === SessionStatus.enum.open && !s.isOwner),
+      [code],
+    ),
+  }).data;
 
   if (leave.isSuccess) {
     return (
@@ -66,7 +74,7 @@ export const LeaveAction: FC<Props> = ({ notification }) => {
       </Text>
     );
   }
-  if (!code || !notification.canLeave) return null;
+  if (!code || !canLeave) return null;
 
   return (
     <div className={classes.actions}>

@@ -244,8 +244,7 @@ begin
   return (
     select json_build_object(
       'findable', p.shuttlekaos_findable,
-      'visibility', p.shuttlekaos_visibility,
-      'muted', p.muted_notifications
+      'visibility', p.shuttlekaos_visibility
     )
     from public.profiles p
     where p.id = auth.uid()

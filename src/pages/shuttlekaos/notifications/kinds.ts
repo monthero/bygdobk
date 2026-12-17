@@ -15,7 +15,8 @@ import {
   UserPlus,
   Warning,
 } from '~/components/ui';
-import { textOf, type Notification, type NotificationView } from '~/notifications/model';
+import { SOMEONE } from '~/notifications/labels';
+import { textOf, type NoticeGroups, type Notification, type NotificationView } from '~/notifications/model';
 import { CancelReason, ReportOutcome, ReportReason } from '~/shuttlekaos/model';
 
 import { CANCEL_SENTENCES, REPORT_REASONS } from '../halls/labels';
@@ -36,10 +37,6 @@ const ShuttleKaosNotice = z.enum([
 ]);
 type ShuttleKaosNotice = z.infer<typeof ShuttleKaosNotice>;
 
-const SOMEONE = msg({
-  message: 'Someone',
-  comment: 'Starts a sentence in place of a player name we do not know, e.g. Someone added you to a session',
-});
 const THE_ORGANIZER = msg({
   message: 'The organizer',
   comment: 'Starts a sentence in place of the organizer name, e.g. The organizer deleted a session',
@@ -102,9 +99,9 @@ const reportDetail = ({ data }: Notification, i18n: I18n) => {
   return reason ? i18n._(REPORT_REASONS[reason]) : null;
 };
 
-const sessionTarget = ({ sessionExists, data }: Notification) => {
+const sessionTarget = ({ data }: Notification) => {
   const code = textOf(data, 'shareCode');
-  return sessionExists && code ? linkOptions({ to: '/shuttlekaos/$code', params: { code } }) : null;
+  return code ? linkOptions({ to: '/shuttlekaos/$code', params: { code } }) : null;
 };
 
 const profileTarget = ({ actor }: Notification) =>
@@ -197,4 +194,23 @@ export const SHUTTLEKAOS_NOTIFICATIONS: Record<ShuttleKaosNotice, NotificationVi
     detail: reportDetail,
     target: hallsTarget,
   },
+};
+
+export const SHUTTLEKAOS_NOTICE_GROUPS: NoticeGroups = {
+  added: msg({
+    message: 'Added to a session',
+    comment: 'Switch: notify me when an organizer adds me to a ShuttleKaos session',
+  }),
+  changes: msg({
+    message: 'Session moved or canceled',
+    comment: 'Switch: notify me when a session I am in gets a new time or is canceled',
+  }),
+  friends: msg({
+    message: 'Friend requests',
+    comment: 'Switch: notify me about new and accepted friend requests',
+  }),
+  halls: msg({
+    message: 'Halls and reports',
+    comment: 'Switch: notify me about halls I added and reports I sent',
+  }),
 };

@@ -1,0 +1,8 @@
+.body {
+  justify-content: space-between;
+  gap: var(--mantine-spacing-md);
+}
+
+.label {
+  flex: 1;
+}

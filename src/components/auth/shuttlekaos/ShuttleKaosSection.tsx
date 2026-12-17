@@ -1,28 +1,20 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg, plural } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Anchor, Badge, Button, Collapse, Group, SegmentedControl, Skeleton, Stack, Switch, Text } from '@mantine/core';
-import { useDisclosure } from '@mantine/hooks';
+import { Anchor, Badge, Button, Group, SegmentedControl, Skeleton, Stack, Switch, Text } from '@mantine/core';
 import { Link } from '@tanstack/react-router';
 import { useId, type FC } from 'react';
 
-import { Bell, CaretDown, CaretRight, Users } from '~/components/ui';
-import { NoticeGroup } from '~/notifications/model';
+import { CaretRight, Users } from '~/components/ui';
 import { useUnreadCount } from '~/notifications/queries';
 import { StatsVisibility } from '~/shuttlekaos/model';
 import { shuttleKaosErrorMessage } from '~/shuttlekaos/queries';
-import {
-  useFriends,
-  useSetFindable,
-  useSetMuted,
-  useSetVisibility,
-  useShuttleKaosSettings,
-} from '~/shuttlekaos/social';
+import { useFriends, useSetFindable, useSetVisibility, useShuttleKaosSettings } from '~/shuttlekaos/social';
 
 import { selectFriendCount, selectIncomingCount } from './friends';
 import { useOptimisticSetting } from './settings';
 
-import classes from './ShuttleKaosSection.module.css';
+import switchClasses from '../settingSwitch.module.css';
 
 const VISIBILITY_LABELS: Record<StatsVisibility, MessageDescriptor> = {
   [StatsVisibility.enum.all]: msg({
@@ -45,30 +37,10 @@ const VISIBILITY_HINTS: Record<StatsVisibility, MessageDescriptor> = {
   [StatsVisibility.enum.nobody]: msg`You're hidden from rankings, and your stats are private.`,
 };
 
-const NOTICE_LABELS: Record<NoticeGroup, MessageDescriptor> = {
-  [NoticeGroup.enum.added]: msg({
-    message: 'Added to a session',
-    comment: 'Switch: notify me when an organizer adds me to a ShuttleKaos session',
-  }),
-  [NoticeGroup.enum.changes]: msg({
-    message: 'Session moved or canceled',
-    comment: 'Switch: notify me when a session I am in gets a new time or is canceled',
-  }),
-  [NoticeGroup.enum.friends]: msg({
-    message: 'Friend requests',
-    comment: 'Switch: notify me about new and accepted friend requests',
-  }),
-  [NoticeGroup.enum.halls]: msg({
-    message: 'Halls and reports',
-    comment: 'Switch: notify me about halls I added and reports I sent',
-  }),
-};
-
-const SWITCH_CLASS_NAMES = { body: classes.switchBody, labelWrapper: classes.switchLabel };
+const SWITCH_CLASS_NAMES = { body: switchClasses.body, labelWrapper: switchClasses.label };
 
 const patchFindable = (findable: boolean) => ({ findable });
 const patchVisibility = (visibility: StatsVisibility) => ({ visibility });
-const patchMuted = (muted: NoticeGroup[]) => ({ muted });
 
 const SaveError: FC<{ error: unknown }> = ({ error }) => {
   const { i18n } = useLingui();
@@ -157,51 +129,6 @@ const FriendsRow: FC<{ onOpen: () => void }> = ({ onOpen }) => {
   );
 };
 
-const NoticeSettings: FC<{ muted: NoticeGroup[] }> = ({ muted }) => {
-  const { i18n } = useLingui();
-  const panelId = useId();
-  const [opened, { toggle }] = useDisclosure(false);
-  const change = useSetMuted(useOptimisticSetting(patchMuted));
-  const off = new Set(muted);
-
-  const notify = (group: NoticeGroup, on: boolean) =>
-    change.mutate(NoticeGroup.options.filter((other) => (other === group ? !on : off.has(other))));
-
-  return (
-    <Stack gap={0}>
-      <Button
-        variant="default"
-        justify="space-between"
-        leftSection={<Bell />}
-        rightSection={<CaretDown className={classes.caret} data-opened={opened || undefined} aria-hidden />}
-        aria-expanded={opened}
-        aria-controls={panelId}
-        onClick={toggle}
-      >
-        <Trans>Notifications</Trans>
-      </Button>
-      <Collapse expanded={opened} id={panelId}>
-        <Stack gap="xs" className={classes.notices}>
-          {NoticeGroup.options.map((group) => (
-            <Switch
-              key={group}
-              label={i18n._(NOTICE_LABELS[group])}
-              labelPosition="left"
-              classNames={SWITCH_CLASS_NAMES}
-              checked={!off.has(group)}
-              onChange={(e) => notify(group, e.currentTarget.checked)}
-            />
-          ))}
-          <Text size="xs" c="dimmed">
-            <Trans>Notifications are kept for 30 days.</Trans>
-          </Text>
-          {change.isError && <SaveError error={change.error} />}
-        </Stack>
-      </Collapse>
-    </Stack>
-  );
-};
-
 type Props = { close: () => void; onOpenFriends: () => void };
 
 export const ShuttleKaosSection: FC<Props> = ({ close, onOpenFriends }) => {
@@ -250,7 +177,6 @@ export const ShuttleKaosSection: FC<Props> = ({ close, onOpenFriends }) => {
         </>
       )}
       <FriendsRow onOpen={onOpenFriends} />
-      {saved && <NoticeSettings muted={saved.muted} />}
     </Stack>
   );
 };

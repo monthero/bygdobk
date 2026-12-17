@@ -5,7 +5,6 @@ create table public.notifications (
   profile_id uuid not null references public.profiles (id) on delete cascade,
   kind text not null check (kind ~ '^[a-z][a-z0-9_]{2,39}$'),
   actor_id uuid references public.profiles (id) on delete set null,
-  session_id uuid references public.shuttlekaos_sessions (id) on delete set null,
   data jsonb not null default '{}',
   created_at timestamptz not null default now(),
   read_at timestamptz
@@ -13,29 +12,18 @@ create table public.notifications (
 
 create index notifications_profile_idx on public.notifications (profile_id, created_at desc);
 create index notifications_actor_idx on public.notifications (actor_id);
-create index notifications_session_idx on public.notifications (session_id);
 
 alter table public.notifications enable row level security;
 revoke all on table public.notifications from public, anon, authenticated;
 
 alter table public.profiles add column muted_notifications text[] not null default '{}';
 
-create function private.notification_groups()
-returns text[]
-language sql
-immutable
-set search_path = ''
-as $$
-  select array['added', 'changes', 'friends', 'halls'];
-$$;
-
 create function private.notify(
   p_profile uuid,
   p_kind text,
   p_group text,
   p_actor uuid,
-  p_data jsonb,
-  p_session uuid default null
+  p_data jsonb
 )
 returns void
 language plpgsql
@@ -48,11 +36,13 @@ begin
   if exists (select 1 from public.profiles p where p.id = p_profile and p_group = any(p.muted_notifications)) then
     return;
   end if;
-  insert into public.notifications (profile_id, kind, actor_id, session_id, data)
-  values (p_profile, p_kind, p_actor, p_session, coalesce(p_data, '{}'::jsonb));
+  insert into public.notifications (profile_id, kind, actor_id, data)
+  values (p_profile, p_kind, p_actor, coalesce(p_data, '{}'::jsonb));
   perform realtime.send('{"notifications": true}'::jsonb, 'changed', 'user:' || p_profile, false);
 end;
 $$;
+
+create index notifications_shuttlekaos_session_idx on public.notifications ((data ->> 'sessionId')) where data ? 'sessionId';
 
 create function private.shuttlekaos_notice_data(p_session public.shuttlekaos_sessions)
 returns jsonb
@@ -61,6 +51,7 @@ stable
 set search_path = ''
 as $$
   select jsonb_build_object(
+    'sessionId', p_session.id,
     'title', p_session.title,
     'shareCode', p_session.share_code,
     'scheduledAt', private.shuttlekaos_iso(p_session.scheduled_at),
@@ -113,7 +104,7 @@ begin
   end if;
   select * into v_session from public.shuttlekaos_sessions where id = new.session_id;
   perform private.notify(
-    new.profile_id, 'added_to_session', 'added', v_actor, private.shuttlekaos_notice_data(v_session), new.session_id
+    new.profile_id, 'added_to_session', 'added', v_actor, private.shuttlekaos_notice_data(v_session)
   );
   return null;
 end;
@@ -133,7 +124,7 @@ declare
   v_actor uuid := coalesce(private.shuttlekaos_actor(), new.owner_id);
 begin
   perform private.notify(
-    sp.profile_id, 'session_moved', 'changes', v_actor, private.shuttlekaos_notice_data(new), new.id
+    sp.profile_id, 'session_moved', 'changes', v_actor, private.shuttlekaos_notice_data(new)
   )
   from public.shuttlekaos_players sp
   where sp.session_id = new.id;
@@ -162,8 +153,11 @@ as $$
 declare
   v_actor uuid := (select p.id from public.profiles p where p.id = old.owner_id);
 begin
+  update public.notifications
+  set data = data - 'shareCode'
+  where data ->> 'sessionId' = old.id::text and data ? 'shareCode';
   perform private.notify(
-    sp.profile_id, 'session_deleted', 'changes', v_actor, private.shuttlekaos_notice_data(old)
+    sp.profile_id, 'session_deleted', 'changes', v_actor, private.shuttlekaos_notice_data(old) - 'shareCode'
   )
   from public.shuttlekaos_players sp
   join public.profiles p on p.id = sp.profile_id
@@ -190,6 +184,7 @@ begin
     raise exception 'Log in to see your notifications' using errcode = '42501';
   end if;
   return json_build_object(
+    'muted', (select p.muted_notifications from public.profiles p where p.id = v_uid),
     'unread', (
       select count(*) from public.notifications n where n.profile_id = v_uid and n.read_at is null
     ),
@@ -197,19 +192,13 @@ begin
       select json_agg(json_build_object(
         'id', n.id,
         'kind', n.kind,
-        'createdAt', private.shuttlekaos_iso(n.created_at),
-        'readAt', private.shuttlekaos_iso(n.read_at),
+        'createdAt', n.created_at,
+        'readAt', n.read_at,
         'actor', case when a.id is not null then json_build_object(
           'profileId', a.id,
           'name', a.name,
           'avatarUrl', a.avatar_url
         ) end,
-        'sessionExists', n.session_id is not null,
-        'canLeave', n.kind = 'added_to_session' and exists (
-          select 1 from public.shuttlekaos_players p
-          join public.shuttlekaos_sessions s on s.id = p.session_id
-          where p.session_id = n.session_id and p.profile_id = v_uid and s.status = 'open'
-        ),
         'data', n.data
       ) order by n.created_at desc, n.id)
       from (
@@ -250,10 +239,13 @@ begin
   if auth.uid() is null then
     raise exception 'Log in first' using errcode = '42501';
   end if;
+  if cardinality(p_muted) > 50 then
+    raise exception 'Too many groups' using errcode = '22023';
+  end if;
   update public.profiles
   set muted_notifications = array(
     select distinct m from unnest(coalesce(p_muted, '{}')) as m
-    where m = any(private.notification_groups())
+    where m ~ '^[a-z][a-z0-9_]{2,39}$'
     order by m
   )
   where id = auth.uid();
@@ -274,8 +266,7 @@ select cron.schedule(
   $$select private.clear_old_notifications()$$
 );
 
-revoke all on function private.notification_groups() from public, anon, authenticated;
-revoke all on function private.notify(uuid, text, text, uuid, jsonb, uuid) from public, anon, authenticated;
+revoke all on function private.notify(uuid, text, text, uuid, jsonb) from public, anon, authenticated;
 revoke all on function private.shuttlekaos_notice_data(public.shuttlekaos_sessions) from public, anon, authenticated;
 revoke all on function private.shuttlekaos_actor() from public, anon, authenticated;
 revoke all on function private.shuttlekaos_notify_added() from public, anon, authenticated;

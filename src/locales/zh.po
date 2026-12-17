@@ -717,7 +717,7 @@ msgid "Added by {who}"
 msgstr "由{who}添加"
 
 #. Switch: notify me when an organizer adds me to a ShuttleKaos session
-#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+#: src/pages/shuttlekaos/notifications/kinds.ts
 msgid "Added to a session"
 msgstr "被加入球局"
 
@@ -1415,6 +1415,7 @@ msgid "Couldn't save your photo. Try again."
 msgstr "照片保存失败，请再试一次。"
 
 #: src/access/queries.ts
+#: src/components/notifications/NotificationSettings.tsx
 #: src/shuttlekaos/queries.ts
 msgid "Couldn't save. Try again."
 msgstr "保存失败，请再试一次。"
@@ -1974,7 +1975,7 @@ msgid "Friend"
 msgstr "好友"
 
 #. Switch: notify me about new and accepted friend requests
-#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+#: src/pages/shuttlekaos/notifications/kinds.ts
 msgid "Friend requests"
 msgstr "好友请求"
 
@@ -2135,7 +2136,7 @@ msgid "Hall screen"
 msgstr "场馆大屏"
 
 #. Switch: notify me about halls I added and reports I sent
-#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+#: src/pages/shuttlekaos/notifications/kinds.ts
 msgid "Halls and reports"
 msgstr "场馆和举报"
 
@@ -3069,12 +3070,12 @@ msgstr "暂时还没有安排。新活动会显示在这里。"
 msgid "Nothing to review. All caught up!"
 msgstr "没有待处理的场馆，全部搞定！"
 
-#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
 #: src/components/notifications/NotificationBell.tsx
+#: src/components/notifications/NotificationSettings.tsx
 msgid "Notifications"
 msgstr "通知"
 
-#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+#: src/components/notifications/NotificationSettings.tsx
 msgid "Notifications are kept for 30 days."
 msgstr "通知保留30天。"
 
@@ -4234,7 +4235,7 @@ msgid "Session deleted."
 msgstr "球局已删除。"
 
 #. Switch: notify me when a session I am in gets a new time or is canceled
-#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
+#: src/pages/shuttlekaos/notifications/kinds.ts
 msgid "Session moved or canceled"
 msgstr "球局变更或取消"
 
@@ -4447,7 +4448,7 @@ msgid "Some settings don't add up. Check them again."
 msgstr "有些设置对不上，请再检查一下。"
 
 #. Starts a sentence in place of a player name we do not know, e.g. Someone added you to a session
-#: src/pages/shuttlekaos/notifications/kinds.ts
+#: src/notifications/labels.ts
 msgid "Someone"
 msgstr "有人"
 
