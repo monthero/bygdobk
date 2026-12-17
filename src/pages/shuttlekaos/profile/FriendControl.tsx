@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Badge, Button, Stack, Text } from '@mantine/core';
+import { Button, Stack, Text } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { Link } from '@tanstack/react-router';
 import type { FC } from 'react';
@@ -95,22 +95,15 @@ const RequestSent: FC<ControlProps> = ({ profileId }) => {
   const remove = useRemoveFriend();
   return (
     <>
-      <div className={classes.row}>
-        <Button h={44} leftSection={<Check />} disabled>
-          <Trans comment="State on a player profile: you asked this player to be friends and they have not answered">
-            Request sent
-          </Trans>
-        </Button>
-        <Button
-          variant="subtle"
-          color="gray"
-          size="sm"
-          loading={remove.isPending}
-          onClick={() => remove.mutate(profileId)}
-        >
-          <Trans>Cancel request</Trans>
-        </Button>
-      </div>
+      <Button
+        h={44}
+        variant="default"
+        leftSection={<X />}
+        loading={remove.isPending}
+        onClick={() => remove.mutate(profileId)}
+      >
+        <Trans>Cancel friend request</Trans>
+      </Button>
       <FriendError error={remove.error} />
     </>
   );
@@ -165,14 +158,9 @@ const Friends: FC<ControlProps> = ({ profileId, shortName }) => {
 
   return (
     <>
-      <div className={classes.row}>
-        <Badge size="lg" color="green" variant="light" leftSection={<Check />}>
-          <Trans comment="Badge on a player profile: you and this player are friends">Friends</Trans>
-        </Badge>
-        <Button variant="subtle" color="gray" size="sm" onClick={open}>
-          <Trans>Remove friend</Trans>
-        </Button>
-      </div>
+      <Button h={44} variant="default" leftSection={<UserMinus />} onClick={open}>
+        <Trans>Remove friend</Trans>
+      </Button>
       <ResponsiveModal opened={confirming} onClose={dismiss} title={<Trans>Remove {shortName} as a friend?</Trans>}>
         <Stack gap="md">
           <Text>

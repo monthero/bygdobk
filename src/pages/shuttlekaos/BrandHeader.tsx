@@ -36,14 +36,21 @@ export const BackButton: FC<{ size?: number; previous?: boolean }> = ({ size = 4
   );
 };
 
-type Props = { title: ReactNode; eyebrow?: ReactNode; back?: boolean | 'previous'; actions?: ReactNode };
+type Props = {
+  title: ReactNode;
+  eyebrow?: ReactNode;
+  back?: boolean | 'previous';
+  media?: ReactNode;
+  actions?: ReactNode;
+};
 
-export const BrandHeader: FC<Props> = ({ title, eyebrow, back, actions }) => {
+export const BrandHeader: FC<Props> = ({ title, eyebrow, back, media, actions }) => {
   return (
     <header className={classes.header} data-compact>
       <Container className={classes.inner}>
         <div className={classes.row}>
           {back && <BackButton previous={back === 'previous'} />}
+          {media}
           <div className={classes.text}>
             <Text className={classes.eyebrow}>{eyebrow ?? <Wordmark />}</Text>
             <Title order={1} className={classes.title}>

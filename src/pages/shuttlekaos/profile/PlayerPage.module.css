@@ -4,57 +4,6 @@
   gap: 24px;
 }
 
-.top {
-  display: grid;
-  gap: 12px;
-
-  @media (min-width: $mantine-breakpoint-md) {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 14px;
-  }
-}
-
-.hero {
-  composes: card from '../statCard.module.css';
-  align-items: center;
-  gap: 14px;
-  padding: 20px;
-  text-align: center;
-
-  &:only-child {
-    grid-column: 1 / -1;
-  }
-
-  @media (min-width: $mantine-breakpoint-sm) {
-    flex-direction: row;
-    gap: 20px;
-    text-align: start;
-  }
-}
-
-.who {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-
-  @media (min-width: $mantine-breakpoint-sm) {
-    align-items: flex-start;
-  }
-}
-
-.name {
-  margin: 0;
-  font-family: var(--bk-font-display);
-  font-size: clamp(24px, 6vw, 32px);
-  font-weight: var(--bk-font-display-weight);
-  font-stretch: var(--bk-font-display-stretch);
-  line-height: 1.1;
-  text-shadow: none;
-  overflow-wrap: anywhere;
-}
-
 .note {
   display: flex;
   align-items: center;

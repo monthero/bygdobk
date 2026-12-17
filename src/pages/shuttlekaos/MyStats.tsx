@@ -25,6 +25,8 @@ type FormItem = MyStats['form'][number];
 type MatchItem = MyStats['recentMatches'][number];
 type Partner = MyStats['partners'][number];
 
+const PARTNERS_FROM_SESSIONS = 2;
+
 const FORM_SHOWN = 5;
 const TOP_SKELETONS = [0, 1];
 
@@ -316,9 +318,11 @@ export const StatsView: FC<{ stats: MyStats }> = ({ stats }) => (
     <HomeSection title={<Trans comment="Heading for a player's stats tiles">Totals</Trans>}>
       <StatTiles totals={stats.totals} />
     </HomeSection>
-    <HomeSection title={<Trans>Favorite partners</Trans>}>
-      <PartnerList partners={stats.partners} />
-    </HomeSection>
+    {stats.totals.sessions >= PARTNERS_FROM_SESSIONS && (
+      <HomeSection title={<Trans>Favorite partners</Trans>}>
+        <PartnerList partners={stats.partners} />
+      </HomeSection>
+    )}
   </>
 );
 

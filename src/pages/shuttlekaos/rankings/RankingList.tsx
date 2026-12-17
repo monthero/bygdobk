@@ -9,6 +9,7 @@ import { StatsVisibility } from '~/shuttlekaos/model';
 import { MIN_RANKED_MATCHES, useRankings, type RankingPick, type RankingRow } from '~/shuttlekaos/rankings';
 import { useShuttleKaosSettings, type ShuttleKaosSettings } from '~/shuttlekaos/social';
 
+import { RESULT_LABELS } from '../labels';
 import { PlayerAvatar } from '../People';
 import { PlaceChip } from '../PlaceChip';
 import { PlayerLink } from '../PlayerLink';
@@ -30,7 +31,8 @@ export const RankingSkeleton: FC = () => (
 );
 
 const Row: FC<{ row: RankingRow }> = ({ row }) => {
-  const { rank, matches, won } = row;
+  const { i18n } = useLingui();
+  const { rank, matches, won, form } = row;
   const winRate = matches > 0 ? numberFormat(PERCENT).format(won / matches) : '–';
   return (
     <li className={classes.row} data-me={row.isMe || undefined}>
@@ -47,6 +49,22 @@ const Row: FC<{ row: RankingRow }> = ({ row }) => {
             <Trans comment="Small tag next to a player in the rankings who is your friend">Friend</Trans>
           </Badge>
         )}
+      </span>
+      <span className={classes.form}>
+        <VisuallyHidden>
+          <Plural
+            value={form.length}
+            one="Last match"
+            other="Last # matches"
+            comment="Heading for a player's latest match results"
+          />
+        </VisuallyHidden>
+        {form.map((result, index) => (
+          <span key={index} className={classes.result} data-result={result}>
+            <span aria-hidden>{i18n._(RESULT_LABELS[result].short)}</span>
+            <VisuallyHidden>{i18n._(RESULT_LABELS[result].label)}</VisuallyHidden>
+          </span>
+        ))}
       </span>
       <span className={classes.meta}>
         <span>

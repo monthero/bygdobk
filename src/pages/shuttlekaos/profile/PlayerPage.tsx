@@ -25,7 +25,7 @@ const route = getRouteApi('/shuttlekaos/spiller/$profileId');
 
 const ProfileId = z.uuid();
 const RETRIES = 2;
-const AVATAR_SIZE = 96;
+const AVATAR_SIZE = 56;
 
 const isNotFound = (error: unknown) =>
   error instanceof ShuttleKaosError && error.problem === ShuttleKaosProblem.enum.notFound;
@@ -60,16 +60,7 @@ const PlayerStats: FC<{ profile: PlayerProfile }> = ({ profile }) => {
 
 const Profile: FC<{ profile: PlayerProfile }> = ({ profile }) => (
   <>
-    <div className={classes.top}>
-      <section className={classes.hero}>
-        <PlayerAvatar player={profile} size={AVATAR_SIZE} />
-        <div className={classes.who}>
-          <h2 className={classes.name}>{profile.name}</h2>
-          <FriendControl profile={profile} />
-        </div>
-      </section>
-      {profile.statsVisible && <RatingTile profileId={profile.profileId} />}
-    </div>
+    {profile.statsVisible && <RatingTile profileId={profile.profileId} />}
     <PlayerStats profile={profile} />
   </>
 );
@@ -122,9 +113,18 @@ export const PlayerPage: FC = () => {
     body = <ProfileSkeleton />;
   }
 
+  const player = userId ? profile.data : undefined;
+  const pageTitle = <Trans comment="Page title of a page showing one player and their stats">Player profile</Trans>;
+
   return (
     <>
-      <BrandHeader back="previous" title={<Trans comment="Page title of a player profile">Player</Trans>} />
+      <BrandHeader
+        back="previous"
+        eyebrow={player && pageTitle}
+        title={player ? player.name : pageTitle}
+        media={player && <PlayerAvatar player={player} size={AVATAR_SIZE} />}
+        actions={player && <FriendControl profile={player} />}
+      />
       <Container size="md" py="lg" className={classes.page}>
         {body}
       </Container>

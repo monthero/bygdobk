@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 import { useSessionUserId } from '~/components/auth/hooks';
 
-import { callRpc, Count, type QueryOptions } from './queries';
+import { callRpc, Count, MatchResult, type QueryOptions } from './queries';
 
 export const RANKINGS_KEY = 'shuttlekaos-rankings';
 export const MIN_RANKED_MATCHES = 5;
@@ -22,6 +22,7 @@ const RankingRow = z.object({
   rating: Count,
   matches: Count,
   won: Count,
+  form: z.array(MatchResult),
   isMe: z.boolean(),
   isFriend: z.boolean(),
 });
