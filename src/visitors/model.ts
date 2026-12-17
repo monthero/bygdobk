@@ -18,10 +18,12 @@ const Views = z.number().int().nonnegative();
 
 export const VisitReport = z.object({
   views: Views,
-  fromOtherSites: Views,
+  viewsBefore: Views,
+  visitors: Views,
+  visitorsBefore: Views,
   days: z.array(z.object({ day: z.iso.date(), views: Views })),
   pages: z.array(z.object({ path: z.string(), views: Views })),
-  referrers: z.array(z.object({ host: z.string(), views: Views })),
+  weekdays: z.array(z.object({ weekday: z.number().int().min(1).max(7), days: Views, views: Views })),
   devices: z.array(z.object({ device: VisitDevice, views: Views })),
   languages: z.array(z.object({ language: z.enum(LOCALES), views: Views })),
 });

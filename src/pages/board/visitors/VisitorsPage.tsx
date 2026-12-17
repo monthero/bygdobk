@@ -4,6 +4,9 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Container, Paper, SimpleGrid, Skeleton, Stack, Text, Title } from '@mantine/core';
 import { getRouteApi, Navigate } from '@tanstack/react-router';
 import { useId, useMemo, type FC, type ReactNode } from 'react';
+import { z } from 'zod';
+import TrendDown from '~icons/ph/trend-down-bold';
+import TrendUp from '~icons/ph/trend-up-bold';
 
 import { useSitePhoto } from '~/cms/siteData';
 import { useSignedOut } from '~/components/auth/hooks';
@@ -16,8 +19,8 @@ import { numberFormat } from '~/i18n/current';
 import { LOCALE_META } from '~/i18n/locales';
 import { LoadError } from '~/pages/board/LoadError';
 import { StatCard } from '~/pages/board/StatCard';
+import { weekdayName } from '~/utils/dates';
 import { STAY } from '~/utils/navigation';
-import { percent } from '~/utils/numbers';
 import {
   Bucket,
   DEFAULT_PERIOD,
@@ -39,7 +42,16 @@ const route = getRouteApi('/styret/besokende');
 
 const EMPTY_ICON_SIZE = 40;
 const SKELETON_CARDS = [0, 1];
-const SHARE = { style: 'percent', maximumFractionDigits: 0 } as const;
+const CHANGE = { style: 'percent', maximumFractionDigits: 0, signDisplay: 'exceptZero' } as const;
+
+const Trend = z.enum(['up', 'down', 'flat']);
+type Trend = z.infer<typeof Trend>;
+
+const trendOf = (change: number): Trend => {
+  if (change > 0) return Trend.enum.up;
+  if (change < 0) return Trend.enum.down;
+  return Trend.enum.flat;
+};
 
 const PERIOD_LABELS: Record<VisitPeriod, MessageDescriptor> = {
   [VisitPeriod.enum.uke]: msg({ message: '7 days', comment: 'Period picker for visitor numbers: the last 7 days' }),
@@ -75,20 +87,43 @@ const Section: FC<{ title: ReactNode; children: ReactNode }> = ({ title, childre
   );
 };
 
+const Change: FC<{ now: number; before: number }> = ({ now, before }) => {
+  if (before === 0) {
+    return (
+      <Text size="sm" c="dimmed">
+        <Trans comment="Under a visitor number, when the period before has no numbers to compare with">
+          Nothing to compare with yet
+        </Trans>
+      </Text>
+    );
+  }
+  const ratio = (now - before) / before;
+  const trend = trendOf(ratio);
+  const change = numberFormat(CHANGE).format(ratio);
+  return (
+    <Text size="sm" fw={600} className={classes.change} data-trend={trend}>
+      {trend === Trend.enum.up && <TrendUp aria-hidden />}
+      {trend === Trend.enum.down && <TrendDown aria-hidden />}
+      <Trans comment="Under a visitor number: how much it changed, e.g. +18% compared with the period before">
+        {change} compared with the period before
+      </Trans>
+    </Text>
+  );
+};
+
 const Report: FC<{ report: VisitReport; range: PeriodRange }> = ({ report, range }) => {
   const { t, i18n } = useLingui();
   const pageName = usePageName();
   const views = t`Views`;
-  const share = numberFormat(SHARE).format(percent(report.fromOtherSites, report.views) * 0.01);
 
   const pages = useMemo(
     () => report.pages.map(({ path, views: value }) => ({ name: pageName(path), value })),
     [report.pages, pageName],
   );
-  const referrers = useMemo(
-    () => report.referrers.map(({ host, views: value }) => ({ name: host, value })),
-    [report.referrers],
-  );
+  const weekdays = report.weekdays.map(({ weekday, days, views: total }) => ({
+    name: weekdayName(weekday),
+    value: days > 0 ? Math.round((total * 10) / days) * 0.1 : 0,
+  }));
   const devices = useMemo(
     () => report.devices.map(({ device, views: value }) => ({ name: i18n._(DEVICE_LABELS[device]), value })),
     [report.devices, i18n],
@@ -101,12 +136,16 @@ const Report: FC<{ report: VisitReport; range: PeriodRange }> = ({ report, range
   return (
     <Stack gap="lg">
       <SimpleGrid cols={{ base: 1, xs: 2 }} spacing="md">
-        <StatCard label={<Trans>Page views</Trans>} value={formatCount(report.views)} />
-        <StatCard label={<Trans>From other sites</Trans>} value={formatCount(report.fromOtherSites)}>
-          <Text size="sm" c="dimmed">
-            <Trans comment="Below the number of views that came from links on other websites, e.g. 12% of all views">
-              {share} of all views
-            </Trans>
+        <StatCard label={<Trans>Page views</Trans>} value={formatCount(report.views)}>
+          <Change now={report.views} before={report.viewsBefore} />
+        </StatCard>
+        <StatCard
+          label={<Trans comment="Visitor numbers: how many different people visited">Visitors</Trans>}
+          value={formatCount(report.visitors)}
+        >
+          <Change now={report.visitors} before={report.visitorsBefore} />
+          <Text size="xs" c="dimmed">
+            <Trans comment="Explains how visitors are counted">The same person counts once per day.</Trans>
           </Text>
         </StatCard>
       </SimpleGrid>
@@ -126,18 +165,15 @@ const Report: FC<{ report: VisitReport; range: PeriodRange }> = ({ report, range
           />
         </Section>
         <Stack gap="lg">
-          <Section title={<Trans comment="Heading: websites that linked visitors to us">Other sites</Trans>}>
-            {referrers.length > 0 ? (
-              <Ranking
-                data={referrers}
-                label={t({ message: 'Site', comment: 'Column heading: another website' })}
-                valueLabel={views}
-              />
-            ) : (
-              <Text size="sm" c="dimmed">
-                <Trans>No visits from other sites in this period.</Trans>
-              </Text>
-            )}
+          <Section title={<Trans>Busiest weekdays</Trans>}>
+            <Ranking
+              data={weekdays}
+              label={t({ message: 'Weekday', comment: 'Column heading: Monday to Sunday' })}
+              valueLabel={t({
+                message: 'Average views',
+                comment: 'Column heading: page views on an average Monday, Tuesday and so on',
+              })}
+            />
           </Section>
           <Section title={<Trans>Devices</Trans>}>
             <Ranking
@@ -211,7 +247,7 @@ export const VisitorsPage: FC = () => {
         photo={photo}
         eyebrow={<Trans comment="Eyebrow above the page title: the club board">The board</Trans>}
         title={<Trans comment="Board screen with website visitor numbers">Visitors</Trans>}
-        lede={<Trans>How many pages people open on the website. Counted without cookies or personal data.</Trans>}
+        lede={<Trans>How many people visit the website and which pages they open. Counted without cookies.</Trans>}
       />
 
       <PageToolbar>

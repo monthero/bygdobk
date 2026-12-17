@@ -30,32 +30,14 @@ const deviceOf = () => {
   return matchMedia('(pointer: coarse)').matches ? VisitDevice.enum.tablet : VisitDevice.enum.computer;
 };
 
-const referrerHost = () => {
-  try {
-    const { hostname } = new URL(document.referrer);
-    return hostname === location.hostname ? '' : hostname;
-  } catch {
-    return '';
-  }
-};
-
-let firstReferrer: string | undefined = referrerHost();
-
 const send = (pathname: string, language: Locale) => {
   const path = new URL(location.origin + pathname).pathname.replace(/\/+$/, '') || '/';
   if (path.length > MAX_PATH) return;
-  const referrer = firstReferrer ?? '';
-  firstReferrer = undefined;
   void fetch(RPC_URL, {
     method: 'POST',
     keepalive: true,
     headers: { apikey: ENV.VITE_SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      p_path: path,
-      p_language: language,
-      p_device: deviceOf(),
-      p_referrer_host: referrer,
-    }),
+    body: JSON.stringify({ p_path: path, p_language: language, p_device: deviceOf() }),
   }).catch(() => undefined);
 };
 
