@@ -70,7 +70,7 @@ const WESTERN = {
 const COPY: Record<Locale, Copy> = {
   nb: {
     ...WESTERN,
-    about: 'Americano og Mexicano, uten penn og papir.',
+    about: 'Vi tar kaoset, du bare spiller.',
     others: 'flere',
     players: counted('nb', 'spiller', 'spillere'),
     rounds: counted('nb', 'runde', 'runder'),
@@ -83,7 +83,7 @@ const COPY: Record<Locale, Copy> = {
   },
   en: {
     ...WESTERN,
-    about: 'Americano and Mexicano, without the paper and pens.',
+    about: 'We sort the chaos, you just play.',
     others: 'others',
     players: counted('en', 'player', 'players'),
     rounds: counted('en', 'round', 'rounds'),
@@ -97,7 +97,7 @@ const COPY: Record<Locale, Copy> = {
   },
   sv: {
     ...WESTERN,
-    about: 'Americano och Mexicano, utan papper och penna.',
+    about: 'Vi tar hand om kaoset, du bara spelar.',
     others: 'fler',
     players: counted('sv', 'spelare', 'spelare'),
     rounds: counted('sv', 'omgång', 'omgångar'),
@@ -110,7 +110,7 @@ const COPY: Record<Locale, Copy> = {
   },
   da: {
     ...WESTERN,
-    about: 'Americano og Mexicano, uden papir og kuglepen.',
+    about: 'Vi klarer kaosset, du spiller bare.',
     others: 'flere',
     players: counted('da', 'spiller', 'spillere'),
     rounds: counted('da', 'runde', 'runder'),
@@ -123,7 +123,7 @@ const COPY: Record<Locale, Copy> = {
   },
   fi: {
     ...WESTERN,
-    about: 'Americano ja Mexicano ilman kyniä ja papereita.',
+    about: 'Me hoidamme kaaoksen, sinä vain pelaat.',
     others: 'muut',
     players: counted('fi', 'pelaaja', 'pelaajaa'),
     rounds: counted('fi', 'kierros', 'kierrosta'),
@@ -136,7 +136,7 @@ const COPY: Record<Locale, Copy> = {
   },
   is: {
     ...WESTERN,
-    about: 'Americano og Mexicano, án blaðs og penna.',
+    about: 'Við sjáum um kaosið, þú spilar bara.',
     others: 'fleiri',
     players: counted('is', 'leikmaður', 'leikmenn'),
     rounds: counted('is', 'umferð', 'umferðir'),
@@ -148,7 +148,7 @@ const COPY: Record<Locale, Copy> = {
     soFar: (players) => `${players} hingað til`,
   },
   zh: {
-    about: 'Americano 和 Mexicano，不用纸笔。',
+    about: '乱局交给我们，你只管打球。',
     comma: '，',
     stop: '。',
     gap: '',
