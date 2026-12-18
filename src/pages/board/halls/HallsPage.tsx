@@ -44,7 +44,7 @@ type Asked = { kind: HallDialog; hall: BoardLocation };
 export const HallsPage: FC = () => {
   const { t, i18n } = useLingui();
   usePageTitle(t`ShuttleKaos halls`, t`The board`);
-  const photo = useSitePhoto(PhotoSlot.enum.boardAccess);
+  const photo = useSitePhoto(PhotoSlot.enum.boardHalls);
   const signedOut = useSignedOut();
   const halls = useBoardLocations();
   const [picked, setPicked] = useState<HallFilter | null>(null);

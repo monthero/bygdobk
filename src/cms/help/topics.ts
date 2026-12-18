@@ -843,6 +843,7 @@ export const HELP_TOPICS: Record<TopicId, HelpTopic> = {
         'Er vakten full, kan du likevel legge til en til med «Legg til likevel».',
         'Vaktene lager du i Studio. Se «Dugnadsvakter».',
         'Har noen andre satt opp en person på en vakt, står det «Lagt til av …» under navnet.',
+        'Når arrangementet er over, kan du ikke legge til flere. Du kan fortsatt endre notater og fjerne folk.',
       ],
     },
     en: {
@@ -860,6 +861,7 @@ export const HELP_TOPICS: Record<TopicId, HelpTopic> = {
         'If a shift is full, you can still add one more with “Add anyway”.',
         'You make the shifts in the Studio. See “Volunteer shifts”.',
         'If someone else put a person on a shift, “Added by …” shows under the name.',
+        'Once the event is over, you can’t add people. You can still edit notes and remove people.',
       ],
     },
   },

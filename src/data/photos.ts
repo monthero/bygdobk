@@ -5,15 +5,20 @@ import { z } from 'zod';
 import bygdohusCoaching from '~/assets/photos/bygdohus-coaching.webp?responsive';
 import bygdohusCourts from '~/assets/photos/bygdohus-courts.webp?responsive';
 import bygdohusOutside from '~/assets/photos/bygdohus-outside.webp?responsive';
+import chartsDesk from '~/assets/photos/charts-desk.webp?responsive';
+import emptyHallBlue from '~/assets/photos/empty-hall-blue.webp?responsive';
 import hallSunset from '~/assets/photos/hall-sunset.webp?responsive';
+import meetingRoom from '~/assets/photos/meeting-room.webp?responsive';
 import newspaperBench from '~/assets/photos/newspaper-bench.webp?responsive';
 import playersCourt from '~/assets/photos/players-court.webp?responsive';
 import privacyPhone from '~/assets/photos/privacy-phone.webp?responsive';
 import racketCourtGreen from '~/assets/photos/racket-court-green.webp?responsive';
+import racketLow from '~/assets/photos/racket-low.webp?responsive';
 import serveReady from '~/assets/photos/serve-ready.webp?responsive';
 import shuttleRacket from '~/assets/photos/shuttle-racket.webp?responsive';
 import shuttleReady from '~/assets/photos/shuttle-ready.webp?responsive';
 import shuttleStanding from '~/assets/photos/shuttle-standing.webp?responsive';
+import volunteerShirts from '~/assets/photos/volunteer-shirts.webp?responsive';
 
 export type Photo = { src: string; srcSet?: string; alt: MessageDescriptor; position?: string };
 
@@ -32,6 +37,11 @@ export const PhotoName = z.enum([
   'bygdohusCoaching',
   'bygdohusOutside',
   'privacyPhone',
+  'emptyHallBlue',
+  'volunteerShirts',
+  'meetingRoom',
+  'chartsDesk',
+  'racketLow',
 ]);
 export type PhotoName = z.infer<typeof PhotoName>;
 
@@ -92,6 +102,31 @@ export const PHOTOS = {
     alt: msg`A woman looking at her phone, her face covered by a digital grid`,
     position: 'center 22%',
   },
+  [PhotoName.enum.emptyHallBlue]: {
+    ...local(emptyHallBlue),
+    alt: msg`An empty badminton hall with two blue courts`,
+    position: '50% 45%',
+  },
+  [PhotoName.enum.volunteerShirts]: {
+    ...local(volunteerShirts),
+    alt: msg`Three people seen from behind in yellow T-shirts that say Volunteers`,
+    position: '50% 82%',
+  },
+  [PhotoName.enum.meetingRoom]: {
+    ...local(meetingRoom),
+    alt: msg`Four people in a meeting around a table, seen through a glass wall`,
+    position: '50% 68%',
+  },
+  [PhotoName.enum.chartsDesk]: {
+    ...local(chartsDesk),
+    alt: msg`A hand pointing a pencil at a printed sheet of charts, next to a laptop and a calculator`,
+    position: '50% 32%',
+  },
+  [PhotoName.enum.racketLow]: {
+    ...local(racketLow),
+    alt: msg`A player holding a racket low over a wooden court, seen up close`,
+    position: '52% 50%',
+  },
 } satisfies Record<PhotoName, Photo>;
 
 export const PhotoSlot = z.enum([
@@ -114,12 +149,13 @@ export const PhotoSlot = z.enum([
   'boardMembers',
   'boardVolunteers',
   'boardAccess',
+  'boardHalls',
   'boardVisitors',
 ]);
 export type PhotoSlot = z.infer<typeof PhotoSlot>;
 
 export const SLOT_DEFAULTS: Record<PhotoSlot, Photo> = {
-  [PhotoSlot.enum.home]: PHOTOS.serveReady,
+  [PhotoSlot.enum.home]: PHOTOS.racketLow,
   [PhotoSlot.enum.startTraining]: PHOTOS.bygdohusCourts,
   [PhotoSlot.enum.startJoin]: PHOTOS.bygdohusCoaching,
   [PhotoSlot.enum.startMembers]: PHOTOS.bygdohusOutside,
@@ -136,7 +172,8 @@ export const SLOT_DEFAULTS: Record<PhotoSlot, Photo> = {
   [PhotoSlot.enum.newsVolunteer]: PHOTOS.playersCourt,
   [PhotoSlot.enum.newsClub]: PHOTOS.bygdohusCoaching,
   [PhotoSlot.enum.boardMembers]: PHOTOS.shuttleRacket,
-  [PhotoSlot.enum.boardVolunteers]: PHOTOS.hallSunset,
-  [PhotoSlot.enum.boardAccess]: PHOTOS.bygdohusOutside,
-  [PhotoSlot.enum.boardVisitors]: PHOTOS.newspaperBench,
+  [PhotoSlot.enum.boardVolunteers]: PHOTOS.volunteerShirts,
+  [PhotoSlot.enum.boardAccess]: PHOTOS.meetingRoom,
+  [PhotoSlot.enum.boardHalls]: PHOTOS.emptyHallBlue,
+  [PhotoSlot.enum.boardVisitors]: PHOTOS.chartsDesk,
 };

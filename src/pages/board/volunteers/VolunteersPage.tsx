@@ -25,7 +25,7 @@ import { useProfile, useSignedOut } from '~/components/auth/hooks';
 import { isVisitorEvent, shiftTime, TeamBadge, type VisitorEvent } from '~/components/events';
 import { PageToolbar } from '~/components/layout';
 import { PageIntro } from '~/components/styles';
-import { HandHeart, PencilSimple, Trash, Trophy, UserPlus, Warning } from '~/components/ui';
+import { FlagCheckered, HandHeart, PencilSimple, Trash, Trophy, UserPlus, Warning } from '~/components/ui';
 import { Team } from '~/data/events';
 import { PhotoSlot } from '~/data/photos';
 import { usePageTitle } from '~/hooks/usePageTitle';
@@ -96,8 +96,8 @@ const VolunteerRow: FC<{ volunteer: AdminShiftVolunteer } & Omit<Handlers, 'onAd
   );
 };
 
-const ShiftPanel = memo<{ shift: Shift; volunteers: readonly AdminShiftVolunteer[] } & Handlers>(
-  ({ shift, volunteers, onAdd, onNote, onRemove }) => {
+const ShiftPanel = memo<{ shift: Shift; volunteers: readonly AdminShiftVolunteer[]; closed: boolean } & Handlers>(
+  ({ shift, volunteers, closed, onAdd, onNote, onRemove }) => {
     const { t } = useLingui();
     const taken = volunteers.length;
     const over = taken - shift.spots;
@@ -141,18 +141,20 @@ const ShiftPanel = memo<{ shift: Shift; volunteers: readonly AdminShiftVolunteer
           </ul>
         ) : (
           <Text size="sm" c="dimmed">
-            <Trans>Nobody yet.</Trans>
+            {closed ? <Trans>No one signed up</Trans> : <Trans>Nobody yet</Trans>}
           </Text>
         )}
-        <Button
-          size="xs"
-          variant={full ? 'default' : 'light'}
-          leftSection={<UserPlus />}
-          onClick={() => onAdd(shift, taken)}
-          w="fit-content"
-        >
-          <Trans>Add person</Trans>
-        </Button>
+        {!closed && (
+          <Button
+            size="xs"
+            variant={full ? 'default' : 'light'}
+            leftSection={<UserPlus />}
+            onClick={() => onAdd(shift, taken)}
+            w="fit-content"
+          >
+            <Trans>Add person</Trans>
+          </Button>
+        )}
       </Paper>
     );
   },
@@ -198,6 +200,14 @@ const WhoToFind: FC<{ openDays: readonly DayGaps[] }> = ({ openDays }) => {
   );
 };
 
+const EventOver: FC = () => (
+  <Alert variant="light" radius="lg" color="gray" icon={<FlagCheckered />} title={<Trans>This event is over</Trans>}>
+    <Text size="sm">
+      <Trans>You can't add people anymore. You can still edit notes and remove people.</Trans>
+    </Text>
+  </Alert>
+);
+
 const LoadingShifts: FC = () => (
   <Stack gap="md" aria-busy>
     <Skeleton height={72} radius="lg" />
@@ -208,7 +218,7 @@ const LoadingShifts: FC = () => (
   </Stack>
 );
 
-const EventVolunteers: FC<{ event: VisitorEvent }> = ({ event }) => {
+const EventVolunteers: FC<{ event: VisitorEvent; closed: boolean }> = ({ event, closed }) => {
   const { t } = useLingui();
   const list = useEventVolunteers(event.id);
   const profile = useProfile();
@@ -262,7 +272,7 @@ const EventVolunteers: FC<{ event: VisitorEvent }> = ({ event }) => {
 
   return (
     <Stack gap="xl">
-      <WhoToFind openDays={openDays} />
+      {closed ? <EventOver /> : <WhoToFind openDays={openDays} />}
       {days.map(({ day, teams }) => (
         <Stack key={day} gap="md">
           <Title order={2} size="h3" className="capitalize-first">
@@ -277,6 +287,7 @@ const EventVolunteers: FC<{ event: VisitorEvent }> = ({ event }) => {
                     key={shift._key}
                     shift={shift}
                     volunteers={byShift.get(shift._key) ?? NO_VOLUNTEERS}
+                    closed={closed}
                     {...handlers}
                   />
                 ))}
@@ -371,7 +382,7 @@ export const VolunteersPage: FC = () => {
 
       <Container py={32}>
         {event ? (
-          <EventVolunteers key={event.id} event={event} />
+          <EventVolunteers key={event.id} event={event} closed={past.includes(event)} />
         ) : (
           <Stack align="center" gap="sm" py={40} ta="center">
             <Text c="dimmed" lh={0}>

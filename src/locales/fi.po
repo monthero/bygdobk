@@ -532,6 +532,10 @@ msgstr "Kenttä perspektiivissä, sulkapallo putoaa juuri ulos."
 msgid "A hand holding a shuttle above a racket, ready to serve"
 msgstr "Käsi pitelee sulkapalloa mailan yllä valmiina syöttöön"
 
+#: src/data/photos.ts
+msgid "A hand pointing a pencil at a printed sheet of charts, next to a laptop and a calculator"
+msgstr "Käsi osoittaa kynällä kaavioita sisältävää paperia, vieressä kannettava tietokone ja laskin"
+
 #: src/pages/shuttlekaos/BusyAlert.tsx
 msgid "A linked player is already playing in another session."
 msgstr "Linkitetty pelaaja on jo mukana toisessa sessiossa."
@@ -544,6 +548,10 @@ msgstr "Henkilö penkillä lukemassa sanomalehteä, joka peittää kasvot"
 #: src/pages/shuttlekaos/halls/labels.ts
 msgid "A photo is wrong"
 msgstr "Kuva on väärä"
+
+#: src/data/photos.ts
+msgid "A player holding a racket low over a wooden court, seen up close"
+msgstr "Pelaaja pitää mailaa matalalla puulattian yllä, läheltä kuvattuna"
 
 #: src/shuttlekaos/queries.ts
 msgid "A player is already in another session."
@@ -909,6 +917,10 @@ msgstr "Americano"
 #: src/pages/shuttlekaos/home/HowItWorks.tsx
 msgid "Americano and Mexicano, without the paper and pens."
 msgstr "Americano ja Mexicano ilman kyniä ja papereita."
+
+#: src/data/photos.ts
+msgid "An empty badminton hall with two blue courts"
+msgstr "Tyhjä sulkapallohalli, jossa on kaksi sinistä kenttää"
 
 #: src/pages/shuttlekaos/rankings/levels.ts
 msgid "Antarctica"
@@ -2121,6 +2133,10 @@ msgstr "Vire"
 msgid "Format"
 msgstr "Pelimuoto"
 
+#: src/data/photos.ts
+msgid "Four people in a meeting around a table, seen through a glass wall"
+msgstr "Neljä ihmistä kokouksessa pöydän ääressä lasiseinän läpi nähtynä"
+
 #. The shuttle hit the racket frame, not the strings
 #: src/pages/study/notfound/ideas/KeepItUp.tsx
 msgid "Frame shot!"
@@ -3094,6 +3110,10 @@ msgstr "Uusia päiviä ei lisätä."
 msgid "No one"
 msgstr "Ei kukaan"
 
+#: src/pages/board/volunteers/VolunteersPage.tsx
+msgid "No one signed up"
+msgstr "Kukaan ei ilmoittautunut"
+
 #: src/components/auth/LoginModal.tsx
 msgid "No password needed."
 msgstr "Salasanaa ei tarvita."
@@ -3207,8 +3227,8 @@ msgid "Nobody is ranked here yet."
 msgstr "Tällä listalla ei ole vielä ketään."
 
 #: src/pages/board/volunteers/VolunteersPage.tsx
-msgid "Nobody yet."
-msgstr "Ei vielä ketään."
+msgid "Nobody yet"
+msgstr "Ei vielä ketään"
 
 #. Footer decoration: nothing
 #: src/components/layout/VariantPanel.tsx
@@ -5216,6 +5236,7 @@ msgstr "Nämä henkilöt ovat vuorossa, joka poistettiin Sanityssa."
 msgid "This closes the open reports on <0>{name}</0> and tells the people who sent them. The hall stays as it is."
 msgstr "Tämä sulkee avoimet ilmoitukset hallista <0>{name}</0> ja kertoo siitä ilmoittajille. Halli pysyy ennallaan."
 
+#: src/pages/board/volunteers/VolunteersPage.tsx
 #: src/pages/events/EventPage.tsx
 msgid "This event is over"
 msgstr "Tämä tapahtuma on ohi"
@@ -5300,6 +5321,10 @@ msgstr "Tällä viikolla"
 #: src/components/styles/court/CourtWeek.tsx
 msgid "This week in the hall"
 msgstr "Tällä viikolla hallissa"
+
+#: src/data/photos.ts
+msgid "Three people seen from behind in yellow T-shirts that say Volunteers"
+msgstr "Kolme ihmistä takaapäin keltaisissa T-paidoissa, joissa lukee Volunteers"
 
 #: src/pages/study/notfound/NotFoundGallery.tsx
 msgid "Three ways to say “page not found” in badminton. Try them, then pick a favorite."
@@ -5893,6 +5918,10 @@ msgstr "Voit myös puhua luottamasi hallituksen jäsenen kanssa."
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "You can join again while it's still open."
 msgstr "Voit liittyä uudelleen niin kauan kuin se on avoinna."
+
+#: src/pages/board/volunteers/VolunteersPage.tsx
+msgid "You can't add people anymore. You can still edit notes and remove people."
+msgstr "Et voi enää lisätä ihmisiä. Voit yhä muokata muistiinpanoja ja poistaa ihmisiä."
 
 #: src/volunteers/queries.ts
 msgid "You can't change that shift."

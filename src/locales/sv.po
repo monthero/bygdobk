@@ -532,6 +532,10 @@ msgstr "En bana i perspektiv, bollen landar precis utanför."
 msgid "A hand holding a shuttle above a racket, ready to serve"
 msgstr "En hand som håller en fjäderboll över ett racket, redo att serva"
 
+#: src/data/photos.ts
+msgid "A hand pointing a pencil at a printed sheet of charts, next to a laptop and a calculator"
+msgstr "En hand som pekar med en penna på ett papper med diagram, bredvid en laptop och en miniräknare"
+
 #: src/pages/shuttlekaos/BusyAlert.tsx
 msgid "A linked player is already playing in another session."
 msgstr "En kopplad spelare är redan med i ett annat pass."
@@ -544,6 +548,10 @@ msgstr "En person som sitter på en bänk och läser en tidning som döljer ansi
 #: src/pages/shuttlekaos/halls/labels.ts
 msgid "A photo is wrong"
 msgstr "En bild är fel"
+
+#: src/data/photos.ts
+msgid "A player holding a racket low over a wooden court, seen up close"
+msgstr "En spelare som håller racketen lågt över ett trägolv, sedd på nära håll"
 
 #: src/shuttlekaos/queries.ts
 msgid "A player is already in another session."
@@ -909,6 +917,10 @@ msgstr "Americano"
 #: src/pages/shuttlekaos/home/HowItWorks.tsx
 msgid "Americano and Mexicano, without the paper and pens."
 msgstr "Americano och Mexicano, utan papper och penna."
+
+#: src/data/photos.ts
+msgid "An empty badminton hall with two blue courts"
+msgstr "En tom badmintonhall med två blå banor"
 
 #: src/pages/shuttlekaos/rankings/levels.ts
 msgid "Antarctica"
@@ -2121,6 +2133,10 @@ msgstr "Form"
 msgid "Format"
 msgstr "Format"
 
+#: src/data/photos.ts
+msgid "Four people in a meeting around a table, seen through a glass wall"
+msgstr "Fyra personer i möte runt ett bord, sedda genom en glasvägg"
+
 #. The shuttle hit the racket frame, not the strings
 #: src/pages/study/notfound/ideas/KeepItUp.tsx
 msgid "Frame shot!"
@@ -3094,6 +3110,10 @@ msgstr "Inga nya datum läggs till."
 msgid "No one"
 msgstr "Ingen"
 
+#: src/pages/board/volunteers/VolunteersPage.tsx
+msgid "No one signed up"
+msgstr "Ingen anmälde sig"
+
 #: src/components/auth/LoginModal.tsx
 msgid "No password needed."
 msgstr "Inget lösenord behövs."
@@ -3207,8 +3227,8 @@ msgid "Nobody is ranked here yet."
 msgstr "Ingen är rankad här än."
 
 #: src/pages/board/volunteers/VolunteersPage.tsx
-msgid "Nobody yet."
-msgstr "Ingen än."
+msgid "Nobody yet"
+msgstr "Ingen än"
 
 #. Footer decoration: nothing
 #: src/components/layout/VariantPanel.tsx
@@ -5216,6 +5236,7 @@ msgstr "De här personerna är med på ett pass som togs bort i Sanity."
 msgid "This closes the open reports on <0>{name}</0> and tells the people who sent them. The hall stays as it is."
 msgstr "Det här stänger de öppna rapporterna om <0>{name}</0> och meddelar dem som skickade dem. Hallen ändras inte."
 
+#: src/pages/board/volunteers/VolunteersPage.tsx
 #: src/pages/events/EventPage.tsx
 msgid "This event is over"
 msgstr "Det här evenemanget är över"
@@ -5300,6 +5321,10 @@ msgstr "Den här veckan"
 #: src/components/styles/court/CourtWeek.tsx
 msgid "This week in the hall"
 msgstr "Den här veckan i hallen"
+
+#: src/data/photos.ts
+msgid "Three people seen from behind in yellow T-shirts that say Volunteers"
+msgstr "Tre personer sedda bakifrån i gula t-shirtar med texten Volunteers"
 
 #: src/pages/study/notfound/NotFoundGallery.tsx
 msgid "Three ways to say “page not found” in badminton. Try them, then pick a favorite."
@@ -5893,6 +5918,10 @@ msgstr "Du kan också prata med en styrelsemedlem du litar på."
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "You can join again while it's still open."
 msgstr "Du kan gå med igen så länge det är öppet."
+
+#: src/pages/board/volunteers/VolunteersPage.tsx
+msgid "You can't add people anymore. You can still edit notes and remove people."
+msgstr "Du kan inte lägga till fler. Du kan fortfarande ändra anteckningar och ta bort personer."
 
 #: src/volunteers/queries.ts
 msgid "You can't change that shift."

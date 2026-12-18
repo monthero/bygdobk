@@ -532,6 +532,10 @@ msgstr "透视视角的球场，羽毛球刚好落在界外。"
 msgid "A hand holding a shuttle above a racket, ready to serve"
 msgstr "一只手在球拍上方拿着羽毛球，准备发球"
 
+#: src/data/photos.ts
+msgid "A hand pointing a pencil at a printed sheet of charts, next to a laptop and a calculator"
+msgstr "一只手用铅笔指着一张印有图表的纸，旁边是笔记本电脑和计算器"
+
 #: src/pages/shuttlekaos/BusyAlert.tsx
 msgid "A linked player is already playing in another session."
 msgstr "有一位已关联的球员正在另一个球局里。"
@@ -544,6 +548,10 @@ msgstr "一个人坐在长椅上看报纸，报纸挡住了脸"
 #: src/pages/shuttlekaos/halls/labels.ts
 msgid "A photo is wrong"
 msgstr "照片有误"
+
+#: src/data/photos.ts
+msgid "A player holding a racket low over a wooden court, seen up close"
+msgstr "一名球员在木地板球场上低握球拍的特写"
 
 #: src/shuttlekaos/queries.ts
 msgid "A player is already in another session."
@@ -909,6 +917,10 @@ msgstr "Americano"
 #: src/pages/shuttlekaos/home/HowItWorks.tsx
 msgid "Americano and Mexicano, without the paper and pens."
 msgstr "Americano 和 Mexicano，不用纸笔。"
+
+#: src/data/photos.ts
+msgid "An empty badminton hall with two blue courts"
+msgstr "空无一人的羽毛球馆，有两块蓝色场地"
 
 #: src/pages/shuttlekaos/rankings/levels.ts
 msgid "Antarctica"
@@ -2121,6 +2133,10 @@ msgstr "状态"
 msgid "Format"
 msgstr "赛制"
 
+#: src/data/photos.ts
+msgid "Four people in a meeting around a table, seen through a glass wall"
+msgstr "透过玻璃墙看到四个人围坐在桌旁开会"
+
 #. The shuttle hit the racket frame, not the strings
 #: src/pages/study/notfound/ideas/KeepItUp.tsx
 msgid "Frame shot!"
@@ -3094,6 +3110,10 @@ msgstr "不会再添加新日期。"
 msgid "No one"
 msgstr "仅自己"
 
+#: src/pages/board/volunteers/VolunteersPage.tsx
+msgid "No one signed up"
+msgstr "无人报名"
+
 #: src/components/auth/LoginModal.tsx
 msgid "No password needed."
 msgstr "不需要密码。"
@@ -3207,8 +3227,8 @@ msgid "Nobody is ranked here yet."
 msgstr "这里还没有人上榜。"
 
 #: src/pages/board/volunteers/VolunteersPage.tsx
-msgid "Nobody yet."
-msgstr "还没有人。"
+msgid "Nobody yet"
+msgstr "还没有人"
 
 #. Footer decoration: nothing
 #: src/components/layout/VariantPanel.tsx
@@ -5216,6 +5236,7 @@ msgstr "这些人所在的班次已在Sanity里删除。"
 msgid "This closes the open reports on <0>{name}</0> and tells the people who sent them. The hall stays as it is."
 msgstr "这会关闭对<0>{name}</0>的待处理举报，并通知举报人。场馆保持不变。"
 
+#: src/pages/board/volunteers/VolunteersPage.tsx
 #: src/pages/events/EventPage.tsx
 msgid "This event is over"
 msgstr "此活动已结束"
@@ -5300,6 +5321,10 @@ msgstr "本周"
 #: src/components/styles/court/CourtWeek.tsx
 msgid "This week in the hall"
 msgstr "本周场馆安排"
+
+#: src/data/photos.ts
+msgid "Three people seen from behind in yellow T-shirts that say Volunteers"
+msgstr "三个人的背影，身穿印有 Volunteers 字样的黄色 T 恤"
 
 #: src/pages/study/notfound/NotFoundGallery.tsx
 msgid "Three ways to say “page not found” in badminton. Try them, then pick a favorite."
@@ -5893,6 +5918,10 @@ msgstr "你也可以找一位你信任的理事聊聊。"
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "You can join again while it's still open."
 msgstr "球局还开放时，你可以再次加入。"
+
+#: src/pages/board/volunteers/VolunteersPage.tsx
+msgid "You can't add people anymore. You can still edit notes and remove people."
+msgstr "无法再添加人员。你仍可以编辑备注和移除人员。"
 
 #: src/volunteers/queries.ts
 msgid "You can't change that shift."
