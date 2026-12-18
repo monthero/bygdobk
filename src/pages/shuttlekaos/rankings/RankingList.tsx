@@ -25,7 +25,7 @@ const selectVisibility = (settings: ShuttleKaosSettings) => settings.visibility;
 export const RankingSkeleton: FC = () => (
   <Stack gap={6} aria-busy>
     {SKELETON_ROWS.map((i) => (
-      <Skeleton key={i} height={54} radius={14} />
+      <Skeleton key={i} height={54} radius="md" />
     ))}
   </Stack>
 );

@@ -68,7 +68,7 @@ export const RatingTile: FC<{ profileId: string }> = ({ profileId }) => {
   const { t } = useLingui();
   const rating = usePlayerRating(profileId);
 
-  if (rating.isPending) return <Skeleton height={128} radius={20} aria-busy />;
+  if (rating.isPending) return <Skeleton height={128} radius="lg" aria-busy />;
   if (rating.isError) {
     return (
       <LoadError

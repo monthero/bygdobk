@@ -100,7 +100,7 @@
   margin-inline-start: 6px;
   padding: 0;
   border: 1px solid var(--bk-border);
-  border-radius: 6px;
+  border-radius: var(--mantine-radius-sm);
   background: none;
   vertical-align: middle;
   cursor: pointer;
@@ -109,7 +109,7 @@
     display: block;
     width: 100%;
     height: 100%;
-    border-radius: 5px;
+    border-radius: calc(var(--mantine-radius-sm) - 1px);
     object-fit: cover;
   }
 
@@ -132,7 +132,7 @@
   right: 0;
   bottom: 0;
   padding: 0 4px;
-  border-radius: 6px 0 5px;
+  border-radius: var(--mantine-radius-sm) 0 calc(var(--mantine-radius-sm) - 1px);
   background: rgb(0 0 0 / 0.65);
   color: #fff;
   font-size: 10px;

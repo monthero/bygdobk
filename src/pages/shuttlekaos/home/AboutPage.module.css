@@ -32,7 +32,7 @@
   width: 44px;
   height: 44px;
   margin-bottom: 4px;
-  border-radius: 14px;
+  border-radius: var(--mantine-radius-md);
   background: var(--bk-accent-soft);
   color: var(--bk-accent-strong);
   font-size: 24px;

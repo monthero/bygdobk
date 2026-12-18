@@ -330,12 +330,12 @@ export const StatsSkeleton: FC = () => (
   <>
     <div className={classes.top} aria-busy>
       {TOP_SKELETONS.map((i) => (
-        <Skeleton key={i} height={128} radius={18} />
+        <Skeleton key={i} height={128} radius="lg" />
       ))}
     </div>
     <div className={classes.tiles} aria-busy>
       {StatTile.options.map((tile) => (
-        <Skeleton key={tile} height={132} radius={16} />
+        <Skeleton key={tile} height={132} radius="lg" />
       ))}
     </div>
   </>

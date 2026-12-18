@@ -137,7 +137,7 @@
   min-width: 0;
   margin-inline: 2px;
   padding-block: 6px;
-  border-radius: 16px;
+  border-radius: var(--mantine-radius-lg);
   color: var(--mantine-color-dimmed);
   font-size: clamp(11px, 3.1vw, 12px);
   font-weight: 600;

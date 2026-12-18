@@ -67,7 +67,7 @@ const Profile: FC<{ profile: PlayerProfile }> = ({ profile }) => (
 
 const ProfileSkeleton: FC = () => (
   <>
-    <Skeleton height={136} radius={20} aria-busy />
+    <Skeleton height={136} radius="lg" aria-busy />
     <StatsSkeleton />
   </>
 );

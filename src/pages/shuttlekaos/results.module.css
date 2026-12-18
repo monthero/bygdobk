@@ -1,7 +1,7 @@
 .result {
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  border-radius: var(--bk-radius-tag);
   background: var(--bk-border);
   font-weight: 800;
 

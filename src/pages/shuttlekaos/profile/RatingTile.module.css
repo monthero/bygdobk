@@ -5,7 +5,7 @@
   justify-content: center;
   gap: 4px;
   padding: 16px;
-  border-radius: 20px;
+  border-radius: var(--mantine-radius-lg);
 
   --watermark-size: 110px;
   color: inherit;
