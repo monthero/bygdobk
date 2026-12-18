@@ -4,6 +4,7 @@ import { z } from 'zod';
 import {
   accountName,
   gamesProblem,
+  leaders,
   setPlayers,
   setupProblem,
   standings,
@@ -100,6 +101,7 @@ const LocationRow = z.object({
   lng: z.number(),
 });
 const LinkTarget = z.object({ avatar_url: z.string().nullable(), shuttlekaos_findable: z.boolean() });
+const Findable = z.array(z.object({ id: z.uuid(), avatar_url: z.string().nullable() }));
 
 class Rejection extends Error {
   constructor(
@@ -190,7 +192,7 @@ const write = (admin: Admin, { actor, owner }: Writer, session: Session, expecte
   callWrite(admin, 'shuttlekaos_write_as', {
     p_actor: actor,
     p_owner: owner,
-    p_data: session,
+    p_data: { ...session, leaders: leaders(session) },
     p_expected: expected,
     p_removed: removed,
     p_results: resultsOf(session),
@@ -210,6 +212,27 @@ const unlinkRemoved = (players: Player[], removed: string[]) => {
   return players.map((player) =>
     player.profileId && gone.has(player.profileId) ? { ...player, profileId: null, avatarUrl: null } : player,
   );
+};
+
+const NO_PROFILES: ReadonlySet<string> = new Set();
+
+const withAllowedLinks = async (admin: Admin, userId: string, players: Player[], known = NO_PROFILES) => {
+  const isNew = (profileId: string | null): profileId is string =>
+    profileId !== null && profileId !== userId && !known.has(profileId);
+  const asked = players.flatMap((player) => (isNew(player.profileId) ? [player.profileId] : []));
+  if (asked.length === 0) return players;
+  const { data, error } = await admin
+    .from('profiles')
+    .select('id, avatar_url')
+    .in('id', asked)
+    .eq('shuttlekaos_findable', true);
+  if (error) throw error;
+  const avatars = new Map(Findable.parse(data).map((row) => [row.id, row.avatar_url]));
+  return players.map((player) => {
+    if (!isNew(player.profileId)) return player;
+    const avatarUrl = avatars.get(player.profileId);
+    return avatarUrl === undefined ? { ...player, profileId: null, avatarUrl: null } : { ...player, avatarUrl };
+  });
 };
 
 const roundLimit = ({ rounds }: Settings) => (typeof rounds === 'number' ? rounds : MAX_ROUNDS);
@@ -313,6 +336,7 @@ const create = async (admin: Admin, userId: string, session: Session, series: Se
     startedAt: null,
     finishedAt: null,
     rounds: [],
+    players: await withAllowedLinks(admin, userId, session.players),
     location: await officialLocation(admin, session.location),
     scheduledAt,
     seriesId: null,
@@ -331,6 +355,7 @@ const save = async (admin: Admin, userId: string, session: Session) => {
   if (!canMoveTo(current, session.status)) throw new Rejection(ShuttleKaosProblem.enum.locked);
   if (current.startedAt !== null && !sameLineup(current, session)) throw new Rejection(ShuttleKaosProblem.enum.locked);
   const finishing = session.status === SessionStatus.enum.finished;
+  const linked = new Set(current.players.flatMap((player) => (player.profileId ? [player.profileId] : [])));
   const location =
     session.location?.locationId === current.location?.locationId
       ? (current.location ?? null)
@@ -344,7 +369,7 @@ const save = async (admin: Admin, userId: string, session: Session) => {
     startedAt: current.startedAt,
     finishedAt: finishing ? (current.finishedAt ?? nowIso()) : null,
     rounds: current.status === SessionStatus.enum.open ? [] : session.rounds,
-    players: unlinkRemoved(session.players, row.removed_profile_ids),
+    players: unlinkRemoved(await withAllowedLinks(admin, userId, session.players, linked), row.removed_profile_ids),
     location,
     scheduledAt: current.scheduledAt ?? null,
     seriesId: current.seriesId ?? null,

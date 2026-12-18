@@ -43,12 +43,13 @@ type Props = {
   stacked?: boolean;
   end?: boolean;
   linked?: boolean;
+  wrap?: boolean;
 };
 
-export const PlayerNames = memo<Props>(({ players, size = 'sm', stacked, end, linked }) => {
+export const PlayerNames = memo<Props>(({ players, size = 'sm', stacked, end, linked, wrap }) => {
   if (stacked) {
     return (
-      <span className={classes.lines} data-end={end || undefined}>
+      <span className={classes.lines} data-end={end || undefined} data-wrap={wrap || undefined}>
         {players.map((p) => (
           <span key={p.id} className={classes.entrant}>
             <PlayerAvatar player={p} size={size} />

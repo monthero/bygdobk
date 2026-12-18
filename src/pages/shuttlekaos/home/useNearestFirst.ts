@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 
 import { notifyFailed } from '~/pages/board/format';
-import type { PublicSession } from '~/shuttlekaos/model';
+import { SessionStatus, type PublicSession } from '~/shuttlekaos/model';
 
 import { currentPosition, distanceKm, isLocationDenied } from '../locations';
 
@@ -12,7 +12,7 @@ const POSITION_KEY = ['device-position'] as const;
 const POSITION_STALE_MS = 5 * 60_000;
 const CAN_LOCATE = typeof navigator !== 'undefined' && 'geolocation' in navigator;
 
-type Sortable = Pick<PublicSession, 'id' | 'location' | 'startedAt' | 'scheduledAt' | 'createdAt'>;
+type Sortable = Pick<PublicSession, 'id' | 'status' | 'location' | 'startedAt' | 'scheduledAt' | 'createdAt'>;
 type Point = { lat: number; lng: number };
 
 const permissionState = async (): Promise<PermissionState> => {
@@ -29,6 +29,8 @@ const locate = async (): Promise<Point> => {
 };
 
 const startTime = (session: Sortable) => Date.parse(session.startedAt ?? session.scheduledAt ?? session.createdAt);
+
+const liveFirst = (session: Sortable) => (session.status === SessionStatus.enum.running ? 0 : 1);
 
 export const useNearestFirst = <T extends Sortable>(sessions: T[]) => {
   const { t } = useLingui();
@@ -60,7 +62,10 @@ export const useNearestFirst = <T extends Sortable>(sessions: T[]) => {
   const sorted = useMemo(
     () =>
       sessions.toSorted(
-        (a, b) => (distances.get(a.id) ?? Infinity) - (distances.get(b.id) ?? Infinity) || startTime(a) - startTime(b),
+        (a, b) =>
+          liveFirst(a) - liveFirst(b) ||
+          (distances.get(a.id) ?? Infinity) - (distances.get(b.id) ?? Infinity) ||
+          startTime(a) - startTime(b),
       ),
     [sessions, distances],
   );

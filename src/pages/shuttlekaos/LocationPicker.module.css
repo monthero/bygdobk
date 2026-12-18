@@ -1,3 +1,40 @@
+.sheet {
+  @media (max-width: $mantine-breakpoint-sm) {
+    min-height: 70dvh;
+  }
+}
+
+.rules {
+  @media (max-width: $mantine-breakpoint-sm) {
+    order: 1;
+    padding: 10px 12px;
+
+    & :global(.mantine-Alert-message) {
+      font-size: var(--mantine-font-size-xs);
+    }
+  }
+}
+
+.results {
+  display: contents;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    display: block;
+    flex: 1 1 0px;
+    min-height: 136px;
+    margin: -4px;
+    padding: 4px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.action {
+  @media (max-width: $mantine-breakpoint-sm) {
+    height: 44px;
+  }
+}
+
 .list {
   display: flex;
   flex-direction: column;

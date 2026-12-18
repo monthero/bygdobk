@@ -116,6 +116,7 @@ export const Session = z.object({
   maxPlayers: PlayerLimit.nullable().optional(),
   seriesId: z.uuid().nullable().optional(),
   canceledReason: CancelReason.nullable().optional(),
+  leaders: z.array(z.string()).optional(),
 });
 export type Session = z.infer<typeof Session>;
 
@@ -174,7 +175,38 @@ export type SessionSummary = {
 
 export type SessionSummaryPage = { total: number; items: SessionSummary[] };
 
-export type PublicSession = Omit<SessionSummary, 'isOwner' | 'isActive' | 'myResult'> & { organizerId: string };
+export type PublicSession = Omit<SessionSummary, 'isOwner' | 'isActive' | 'myResult'> & {
+  organizerId: string;
+  round: number | null;
+  friends: string[];
+};
+
+export type SessionWinner = { name: string; profileId: string | null };
+
+export type PastSession = Pick<
+  SessionSummary,
+  | 'id'
+  | 'shareCode'
+  | 'title'
+  | 'levels'
+  | 'organizerName'
+  | 'playerCount'
+  | 'startedAt'
+  | 'finishedAt'
+  | 'location'
+  | 'format'
+  | 'style'
+> & {
+  matchCount: number;
+  winners: SessionWinner[];
+  friends: string[];
+};
+
+export type PastSessionPage = { total: number; items: PastSession[] };
+
+export type ActivityCount = { sessions: number; matches: number };
+
+export type Activity = { recent: ActivityCount; total: ActivityCount };
 
 export type AccountNames = { name: string; firstName: string | null; lastName: string | null };
 

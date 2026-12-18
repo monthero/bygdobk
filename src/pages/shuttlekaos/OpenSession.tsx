@@ -4,7 +4,7 @@ import { useDisclosure } from '@mantine/hooks';
 import { useState, type FC } from 'react';
 
 import { useSessionUserId } from '~/components/auth/hooks';
-import { Clock, PencilSimple, Play, ResponsiveModal, SignIn, SignOut, UserPlus } from '~/components/ui';
+import { Clock, PencilSimple, Play, ResponsiveModal, SignIn, SignOut, StickyFooter, UserPlus } from '~/components/ui';
 import { notifyDone, notifyFailed } from '~/pages/board/format';
 import { entrantsNeeded, setPlayers, setupProblem } from '~/shuttlekaos/engine';
 import { Partners, PlayStyle, type Pair, type Player, type Settings } from '~/shuttlekaos/model';
@@ -66,7 +66,7 @@ const EditSettings: FC<{ view: SessionData; onClose: () => void }> = ({ view, on
 
   return (
     <ResponsiveModal opened onClose={onClose} title={<Trans>Session settings</Trans>}>
-      <Stack gap="md" className={classes.edit}>
+      <Stack gap="md">
         <VisibilityPicker isPublic={isPublic} onChange={setIsPublic} />
         <Field label={<Trans>Location</Trans>}>
           <LocationPicker value={location} onChange={setLocation} />
@@ -82,14 +82,16 @@ const EditSettings: FC<{ view: SessionData; onClose: () => void }> = ({ view, on
           suggested={suggestedLimit(settings, session.players.length)}
           onChange={setMaxPlayers}
         />
-        <Group justify="flex-end">
-          <Button variant="default" onClick={onClose}>
-            <Trans>Cancel</Trans>
-          </Button>
-          <Button loading={save.isPending} onClick={submit}>
-            <Trans>Save</Trans>
-          </Button>
-        </Group>
+        <StickyFooter>
+          <Group justify="flex-end" className={classes.editActions}>
+            <Button variant="default" h={44} onClick={onClose}>
+              <Trans>Cancel</Trans>
+            </Button>
+            <Button h={44} loading={save.isPending} onClick={submit}>
+              <Trans>Save</Trans>
+            </Button>
+          </Group>
+        </StickyFooter>
       </Stack>
     </ResponsiveModal>
   );
@@ -158,6 +160,7 @@ const OrganizerLobby: FC<{ view: SessionData }> = ({ view }) => {
                   <Button
                     variant="light"
                     size="compact-sm"
+                    className={classes.suggested}
                     loading={save.isPending}
                     onClick={() => save.mutate({ ...session, settings: { ...session.settings, courts: suggested } })}
                   >

@@ -124,34 +124,39 @@ export const PlayerPicker: FC<Props> = ({ players, signedIn, onChange }) => {
   return (
     <Stack gap="md">
       <Combobox store={combobox} onOptionSubmit={link}>
-        <div className={classes.add}>
-          <Combobox.Target>
-            <TextInput
-              ref={input}
-              size="lg"
-              className={classes.input}
-              aria-label={t`Player name`}
-              placeholder={t`Add a name`}
-              value={name}
-              maxLength={MAX_NAME}
-              enterKeyHint="done"
-              autoComplete="off"
-              error={error}
-              disabled={full}
-              rightSection={searching ? <Loader size="xs" /> : null}
-              onChange={(e) => {
-                setName(e.currentTarget.value);
-                combobox.openDropdown();
-              }}
-              onFocus={() => combobox.openDropdown()}
-              onBlur={() => combobox.closeDropdown()}
-              onKeyDown={onKeyDown}
-            />
-          </Combobox.Target>
-          <Button size="lg" leftSection={<Plus />} disabled={!trimmed || taken || full} onClick={addName}>
-            <Trans>Add</Trans>
-          </Button>
-        </div>
+        <Combobox.DropdownTarget>
+          <div className={classes.add}>
+            <Combobox.EventsTarget>
+              <TextInput
+                ref={input}
+                size="lg"
+                className={classes.input}
+                aria-label={t`Player name`}
+                placeholder={t`Add a name`}
+                value={name}
+                maxLength={MAX_NAME}
+                enterKeyHint="done"
+                autoComplete="off"
+                autoCapitalize="words"
+                autoCorrect="off"
+                spellCheck={false}
+                error={error}
+                disabled={full}
+                rightSection={searching ? <Loader size="xs" /> : null}
+                onChange={(e) => {
+                  setName(e.currentTarget.value);
+                  combobox.openDropdown();
+                }}
+                onFocus={() => combobox.openDropdown()}
+                onBlur={() => combobox.closeDropdown()}
+                onKeyDown={onKeyDown}
+              />
+            </Combobox.EventsTarget>
+            <Button size="lg" leftSection={<Plus />} disabled={!trimmed || taken || full} onClick={addName}>
+              <Trans>Add</Trans>
+            </Button>
+          </div>
+        </Combobox.DropdownTarget>
         <Combobox.Dropdown hidden={!showDropdown}>
           <Combobox.Header>
             <Text size="sm" c="dimmed">
@@ -174,19 +179,19 @@ export const PlayerPicker: FC<Props> = ({ players, signedIn, onChange }) => {
                 <PlayerAvatar player={account} />
                 <span className={classes.accountText}>
                   <span className={classes.accountName}>{account.name}</span>
+                  {account.isFriend && (
+                    <Badge variant="light" color="teal" size="sm" className={classes.friend}>
+                      <Trans comment="Tag on a search result: this player is one of your ShuttleKaos friends">
+                        Friend
+                      </Trans>
+                    </Badge>
+                  )}
                   {account.busy && (
                     <Text span size="xs" c="dimmed">
                       <Trans>Playing in another session. Add the name instead.</Trans>
                     </Text>
                   )}
                 </span>
-                {account.isFriend && (
-                  <Badge variant="light" color="teal" size="sm" className={classes.linked}>
-                    <Trans comment="Tag on a search result: this player is one of your ShuttleKaos friends">
-                      Friend
-                    </Trans>
-                  </Badge>
-                )}
                 {!account.busy && <LinkSimple className={classes.accountIcon} aria-hidden />}
               </Combobox.Option>
             ))}

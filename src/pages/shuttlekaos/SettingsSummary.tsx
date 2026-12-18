@@ -143,7 +143,7 @@ const SummaryChip: FC<ChipProps> = ({ part, size, color, icon, onPick, children 
       {children}
     </Badge>
   ) : (
-    <Badge size={size} variant="light" color={color} tt="none" leftSection={icon}>
+    <Badge size={size} variant="light" color={color} tt="none" leftSection={icon} className={classes.chip}>
       {children}
     </Badge>
   );
@@ -233,7 +233,7 @@ export const SettingsSummary = memo<Props>(
     return (
       <Group gap={6}>
         {inSession && (
-          <Badge size={size} variant="light" color="gray" tt="none" leftSection={<Users />}>
+          <Badge size={size} variant="light" color="gray" tt="none" leftSection={<Users />} className={classes.chip}>
             <PlayersText playerCount={joined} maxPlayers={maxPlayers} />
           </Badge>
         )}

@@ -9,6 +9,10 @@
   padding: 12px 14px 14px;
   transition: border-color 0.2s;
 
+  @media (max-width: $mantine-breakpoint-sm) {
+    padding-inline: 10px;
+  }
+
   &[data-done] {
     border-color: color-mix(in srgb, var(--bk-ok) 45%, var(--bk-border));
   }
@@ -95,6 +99,10 @@
   gap: 8px;
   margin-inline: -8px;
   padding-block: 4px;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    gap: 4px;
+  }
 }
 
 .duelSide {
@@ -138,6 +146,15 @@
   display: flex;
   align-items: center;
   gap: 6px;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    gap: 4px;
+
+    & > :not(.dash) {
+      width: 48px;
+      height: 48px;
+    }
+  }
 }
 
 .dash {
@@ -153,4 +170,11 @@
   gap: 6px;
   color: var(--bk-danger);
   font-weight: 600;
+}
+
+.status {
+  @media (max-width: $mantine-breakpoint-sm) {
+    min-height: 22px;
+    font-size: max(var(--badge-fz), var(--mantine-font-size-xs));
+  }
 }

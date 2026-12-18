@@ -1,10 +1,11 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ActionIcon, Anchor, Badge, Button, FileButton, Group, Stack, Text, Tooltip } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
+import { Link } from '@tanstack/react-router';
 import { useState, type FC } from 'react';
 
 import { useIsAdmin, useSessionUserId } from '~/components/auth/hooks';
-import { Camera, MapPin, Plus, ResponsiveModal, Trash } from '~/components/ui';
+import { ArrowRight, Camera, MapPin, Plus, ResponsiveModal, Trash } from '~/components/ui';
 import { notifyDone } from '~/pages/board/format';
 import {
   HALL_PHOTO_ACCEPT,
@@ -55,7 +56,7 @@ export const HallCover: FC<{ locationId: string; className?: string }> = ({ loca
   return <img src={cover.src} alt="" loading="lazy" decoding="async" className={classes.cover} />;
 };
 
-const Gallery: FC<{ hall: Hall }> = ({ hall }) => {
+const Gallery: FC<{ hall: Hall; sessionsLink?: boolean }> = ({ hall, sessionsLink }) => {
   const { t, i18n } = useLingui();
   const userId = useSessionUserId();
   const isAdmin = useIsAdmin();
@@ -172,11 +173,22 @@ const Gallery: FC<{ hall: Hall }> = ({ hall }) => {
           <Trans>Add photos you took yourself. Show the hall, not the people in it.</Trans>
         </Text>
       )}
+      {sessionsLink && (
+        <Button
+          variant="default"
+          rightSection={<ArrowRight />}
+          renderRoot={(props) => <Link {...props} to="/shuttlekaos" search={{ hall: hall.locationId }} />}
+        >
+          <Trans comment="Link from a hall's photos to the list of sessions played at that hall">
+            Sessions at this hall
+          </Trans>
+        </Button>
+      )}
     </Stack>
   );
 };
 
-export const HallPhotosButton: FC<{ hall: Hall }> = ({ hall }) => {
+export const HallPhotosButton: FC<{ hall: Hall; sessionsLink?: boolean }> = ({ hall, sessionsLink }) => {
   const { t } = useLingui();
   const userId = useSessionUserId();
   const [opened, controls] = useDisclosure(false);
@@ -208,7 +220,7 @@ export const HallPhotosButton: FC<{ hall: Hall }> = ({ hall }) => {
         )}
       </Tooltip>
       <ResponsiveModal opened={opened} onClose={controls.close} title={hall.name}>
-        <Gallery hall={hall} />
+        <Gallery hall={hall} sessionsLink={sessionsLink} />
       </ResponsiveModal>
     </>
   );

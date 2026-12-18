@@ -94,9 +94,9 @@ const LocationModal: FC<ModalProps> = ({ opened, value, notice, onClose, onPick 
 
   return (
     <ResponsiveModal opened={opened} onClose={close} title={<Trans>Set location</Trans>}>
-      <Stack gap="sm">
+      <Stack gap="sm" className={classes.sheet}>
         {notice && <Text size="sm">{notice}</Text>}
-        <Alert variant="light" color="yellow" icon={<Info />}>
+        <Alert variant="light" color="yellow" icon={<Info />} className={classes.rules}>
           <RulesNote />
         </Alert>
         <TextInput
@@ -109,43 +109,45 @@ const LocationModal: FC<ModalProps> = ({ opened, value, notice, onClose, onPick 
           data-autofocus
           onChange={(e) => setQuery(e.currentTarget.value)}
         />
-        {locations.isPending && <Loader size="sm" />}
-        {locations.isError && (
-          <Text size="sm" c="red">
-            <Trans>Couldn't load the halls. Try again.</Trans>
-          </Text>
-        )}
-        {shown.length > 0 && (
-          <ul className={classes.list}>
-            {shown.map((location) => {
-              const selected = value?.locationId === location.locationId;
-              return (
-                <li key={location.locationId}>
-                  <UnstyledButton
-                    className={classes.row}
-                    data-selected={selected || undefined}
-                    aria-pressed={selected}
-                    onClick={() => pick(sessionLocation(location))}
-                  >
-                    <HallCover locationId={location.locationId} className={classes.rowIcon} />
-                    <span className={classes.rowText}>
-                      <span className={classes.rowName}>{location.name}</span>
-                      {location.address && <span className={classes.rowAddress}>{location.address}</span>}
-                      <OutdoorBadge locationId={location.locationId} />
-                      {location.status === LocationStatus.enum.pending && <PendingBadge />}
-                    </span>
-                    {selected && <Check className={classes.rowCheck} aria-hidden />}
-                  </UnstyledButton>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        {trimmed && locations.isSuccess && shown.length === 0 && (
-          <Text size="sm" c="dimmed">
-            <Trans>No hall matches "{trimmed}".</Trans>
-          </Text>
-        )}
+        <div className={classes.results}>
+          {locations.isPending && <Loader size="sm" />}
+          {locations.isError && (
+            <Text size="sm" c="red">
+              <Trans>Couldn't load the halls. Try again.</Trans>
+            </Text>
+          )}
+          {shown.length > 0 && (
+            <ul className={classes.list}>
+              {shown.map((location) => {
+                const selected = value?.locationId === location.locationId;
+                return (
+                  <li key={location.locationId}>
+                    <UnstyledButton
+                      className={classes.row}
+                      data-selected={selected || undefined}
+                      aria-pressed={selected}
+                      onClick={() => pick(sessionLocation(location))}
+                    >
+                      <HallCover locationId={location.locationId} className={classes.rowIcon} />
+                      <span className={classes.rowText}>
+                        <span className={classes.rowName}>{location.name}</span>
+                        {location.address && <span className={classes.rowAddress}>{location.address}</span>}
+                        <OutdoorBadge locationId={location.locationId} />
+                        {location.status === LocationStatus.enum.pending && <PendingBadge />}
+                      </span>
+                      {selected && <Check className={classes.rowCheck} aria-hidden />}
+                    </UnstyledButton>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {trimmed && locations.isSuccess && shown.length === 0 && (
+            <Text size="sm" c="dimmed">
+              <Trans>No hall matches "{trimmed}".</Trans>
+            </Text>
+          )}
+        </div>
         <Text size="sm" c="dimmed">
           <Trans>Can't find it?</Trans>{' '}
           <Anchor component="button" type="button" onClick={() => setSearching(true)}>
@@ -226,13 +228,14 @@ export const LocationPicker: FC<Props> = ({ value, onChange }) => {
       <SimpleGrid cols={{ base: 1, xs: 2 }} spacing="xs">
         <Button
           variant="light"
+          className={classes.action}
           leftSection={<Crosshair />}
           loading={nearest.isPending}
           onClick={() => nearest.mutate()}
         >
           <Trans>Use current location</Trans>
         </Button>
-        <Button variant="default" leftSection={<MapPin />} onClick={openList}>
+        <Button variant="default" className={classes.action} leftSection={<MapPin />} onClick={openList}>
           {value ? <Trans>Change location</Trans> : <Trans>Set location</Trans>}
         </Button>
       </SimpleGrid>

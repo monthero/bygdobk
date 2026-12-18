@@ -113,3 +113,9 @@ export const standings = (session: Session): Standing[] => {
   }
   return result;
 };
+
+export const leaders = (session: Session): string[] => {
+  const rows = standings(session);
+  if (!rows.some((row) => row.played > 0)) return [];
+  return rows.filter((row) => row.rank === 1).flatMap((row) => row.playerIds);
+};

@@ -8,6 +8,17 @@
   }
 }
 
-.edit {
-  padding-bottom: 8px;
+.editActions {
+  @media (max-width: $mantine-breakpoint-sm) {
+    & > * {
+      flex: 1;
+    }
+  }
+}
+
+.suggested {
+  @media (max-width: $mantine-breakpoint-sm) {
+    height: 44px;
+    padding-inline: 16px;
+  }
 }

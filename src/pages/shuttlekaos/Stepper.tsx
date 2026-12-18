@@ -58,7 +58,7 @@ export const Stepper: FC<Props> = ({ label, value, min, max, onChange, nullable,
       {isTouch ? (
         <>
           <UnstyledButton className={classes.tap} aria-label={label} onClick={sheetControls.open}>
-            {value ?? '–'}
+            {value}
           </UnstyledButton>
           <NumberSheet
             opened={sheet}

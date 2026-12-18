@@ -24,6 +24,8 @@ const RESULT_MARKS: Record<MatchResult, string> = {
   [MatchResult.enum.lost]: '✗',
 };
 
+const MOVE_MARK = '↕';
+
 const DETAIL_STORAGE_KEY = 'bygdo-shuttlekaos-standings';
 
 const StatsDetail = z.enum(['fewer', 'more']);
@@ -69,6 +71,7 @@ export const StatsToggle: FC = () => {
       variant="default"
       radius="xl"
       size="compact-sm"
+      className={classes.toggle}
       leftSection={more ? <Minus /> : <Plus />}
       onClick={() => setDetail(more ? StatsDetail.enum.fewer : StatsDetail.enum.more)}
     >
@@ -81,17 +84,10 @@ const signed = (n: number) => numberFormat(SIGNED).format(n);
 
 const Abbr: FC<{ title: string; short: string }> = ({ title, short }) => <abbr title={title}>{short}</abbr>;
 
-const ResultAbbr: FC<{ result: MatchResult }> = ({ result }) => {
-  const { i18n } = useLingui();
-  const { label, short } = RESULT_LABELS[result];
-  return <Abbr title={i18n._(label)} short={i18n._(short)} />;
-};
+type Heading = { key: string; title: string; short?: string; wide?: boolean };
 
-type Column = {
-  key: string;
-  header: ReactNode;
+type Column = Heading & {
   cell: (row: Standing) => ReactNode;
-  wide?: boolean;
   strong?: boolean;
   extra?: boolean;
 };
@@ -167,7 +163,7 @@ type Props = {
 
 export const StandingsTable = memo<Props>(
   ({ rows, session, players, variant = TableVariant.enum.full, moves: allMoves, podium, highlight, adjustable }) => {
-    const { t } = useLingui();
+    const { t, i18n } = useLingui();
     const [expanded, setExpanded] = useState<string | null>(null);
     const detail = useStatsDetail((s) => s.detail);
     const fewer = adjustable && detail === StatsDetail.enum.fewer;
@@ -181,40 +177,38 @@ export const StandingsTable = memo<Props>(
 
     const points: Column = {
       key: 'points',
-      header: <Abbr title={t`Points`} short={t({ message: 'Pts', comment: 'Short column heading for points' })} />,
+      title: t`Points`,
+      short: t({ message: 'Pts', comment: 'Short column heading for points' }),
       cell: (row) => row.pointsFor,
       strong: total,
     };
     const diff: Column = {
       key: 'diff',
-      header: <Abbr title={t`Point difference`} short="+/−" />,
+      title: t`Point difference`,
+      short: '+/−',
       cell: (row) => signed(row.pointsFor - row.pointsAgainst),
     };
     const scored: Column = {
       key: 'for',
-      header: (
-        <Abbr
-          title={t`Points scored`}
-          short={t({ message: 'F', comment: 'Short column heading for points scored (for)' })}
-        />
-      ),
+      title: t`Points scored`,
+      short: t({ message: 'F', comment: 'Short column heading for points scored (for)' }),
       cell: (row) => row.pointsFor,
       extra: true,
     };
     const conceded: Column = {
       key: 'against',
-      header: (
-        <Abbr
-          title={t`Points conceded`}
-          short={t({ message: 'A', comment: 'Short column heading for points conceded (against)' })}
-        />
-      ),
+      title: t`Points conceded`,
+      short: t({ message: 'A', comment: 'Short column heading for points conceded (against)' }),
       cell: (row) => row.pointsAgainst,
       extra: true,
     };
+    const resultHeading = (result: MatchResult) => ({
+      title: i18n._(RESULT_LABELS[result].label),
+      short: i18n._(RESULT_LABELS[result].short),
+    });
     const won: Column = {
       key: 'won',
-      header: <ResultAbbr result={MatchResult.enum.won} />,
+      ...resultHeading(MatchResult.enum.won),
       cell: (row) => row.won,
       strong: !total,
     };
@@ -226,13 +220,13 @@ export const StandingsTable = memo<Props>(
         won,
         {
           key: 'drawn',
-          header: <ResultAbbr result={MatchResult.enum.drawn} />,
+          ...resultHeading(MatchResult.enum.drawn),
           cell: (row) => row.drawn,
           wide: true,
         },
         {
           key: 'lost',
-          header: <ResultAbbr result={MatchResult.enum.lost} />,
+          ...resultHeading(MatchResult.enum.lost),
           cell: (row) => row.lost,
         },
         points,
@@ -243,9 +237,8 @@ export const StandingsTable = memo<Props>(
       columns = [
         {
           key: 'played',
-          header: (
-            <Abbr title={t`Played`} short={t({ message: 'P', comment: 'Short column heading for matches played' })} />
-          ),
+          title: t`Played`,
+          short: t({ message: 'P', comment: 'Short column heading for matches played' }),
           cell: (row) => row.played,
         },
         won,
@@ -253,7 +246,7 @@ export const StandingsTable = memo<Props>(
           ? [
               {
                 key: 'games',
-                header: <Trans comment="Column heading: games won and lost">Games</Trans>,
+                title: t({ message: 'Games', comment: 'Column heading: games won and lost' }),
                 cell: (row: Standing) => `${row.setsWon}–${row.setsLost}`,
                 wide: true,
               },
@@ -266,9 +259,19 @@ export const StandingsTable = memo<Props>(
     }
     if (fewer) columns = columns.filter((c) => !c.extra);
     const span = columns.length + (moves ? 3 : 2);
+    const moveTitle = t`Change since last round`;
+    const legend: Heading[] = columns.filter((c) => c.short);
+    if (moves) legend.unshift({ key: 'move', title: moveTitle, short: MOVE_MARK });
 
     return (
       <Table className={classes.table} verticalSpacing={6} horizontalSpacing={6} data-variant={variant}>
+        <Table.Caption className={classes.legend}>
+          {legend.map((c) => (
+            <span key={c.key} data-wide={c.wide || undefined}>
+              <b>{c.short}</b> {c.title}
+            </span>
+          ))}
+        </Table.Caption>
         <Table.Thead>
           <Table.Tr>
             <Table.Th className={classes.rank}>
@@ -276,13 +279,13 @@ export const StandingsTable = memo<Props>(
             </Table.Th>
             {moves && (
               <Table.Th className={classes.num}>
-                <Abbr title={t`Change since last round`} short="↕" />
+                <Abbr title={moveTitle} short={MOVE_MARK} />
               </Table.Th>
             )}
             <Table.Th>{pairs ? t`Pair` : t`Player`}</Table.Th>
             {columns.map((c) => (
               <Table.Th key={c.key} className={classes.num} data-wide={c.wide || undefined}>
-                {c.header}
+                {c.short ? <Abbr title={c.title} short={c.short} /> : c.title}
               </Table.Th>
             ))}
           </Table.Tr>

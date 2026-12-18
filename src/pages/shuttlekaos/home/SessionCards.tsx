@@ -5,7 +5,6 @@ import {
   Button,
   Group,
   Menu,
-  Pagination,
   Paper,
   Skeleton,
   Stack,
@@ -26,7 +25,7 @@ import { PAGE_SIZE, useMySessionHistory } from '~/shuttlekaos/queries';
 
 import { LiveBadge } from '../Fallbacks';
 import { BRAND, durationText, formatStart, sessionMinutes, sessionTimeText, stop, TABLE_QUERY } from '../labels';
-import { Place } from '../PublicSessions';
+import { Place, SessionPager } from '../PublicSessions';
 import { SessionLink, SessionRow, SessionTable } from '../SessionTable';
 import { FormatCell, PlayersText, SessionChips, VisibilityBadge, VisibilityIcon } from '../SettingsSummary';
 import { ActionModal } from './ActionModal';
@@ -296,7 +295,7 @@ export const SessionHistory: FC = () => {
   return (
     <HomeSection title={title}>
       {wide ? <PastTable summaries={past} onAction={ask} /> : <SessionGrid summaries={past} onAction={ask} />}
-      {pages > 1 && <Pagination total={pages} value={page} onChange={setPage} className={tables.pager} />}
+      {pages > 1 && <SessionPager total={pages} value={page} onChange={setPage} />}
       {asked && <ActionModal action={asked.action} summary={asked.summary} onClose={close} />}
     </HomeSection>
   );

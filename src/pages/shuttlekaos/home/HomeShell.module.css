@@ -123,6 +123,10 @@
   border-radius: 0;
 }
 
+:root[data-mantine-color-scheme='light'] .tabbar {
+  background: color-mix(in srgb, var(--mantine-color-body) 94%, transparent);
+}
+
 .tab {
   display: flex;
   flex-direction: column;
@@ -210,6 +214,18 @@
     position: absolute;
   }
 
+  :where([data-mantine-color-scheme='light']) .dock & {
+    background: var(--bk-accent-strong);
+    color: #fff;
+    box-shadow:
+      0 10px 24px color-mix(in srgb, var(--bk-accent-ink) 40%, transparent),
+      0 2px 6px rgb(0 0 0 / 0.25);
+
+    &:hover {
+      background: var(--bk-accent-ink);
+    }
+  }
+
   &[aria-label] {
     width: 58px;
     padding: 0;
@@ -217,11 +233,19 @@
   }
 }
 
-.fabSide {
-  position: absolute;
-  right: calc(var(--mantine-spacing-md) + 68px);
-  bottom: calc(100% + 25px);
-  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+.slim {
+  display: none;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    justify-content: center;
+    gap: 8px 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--bk-border);
+    text-shadow: var(--kaos-halo);
+  }
 }
 
 .foot {

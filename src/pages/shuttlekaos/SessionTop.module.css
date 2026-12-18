@@ -60,6 +60,7 @@
   white-space: nowrap;
 
   @media (max-width: $mantine-breakpoint-sm) {
+    overflow: visible;
     white-space: normal;
   }
 
@@ -106,11 +107,20 @@
   gap: 4px;
 
   @media (max-width: $mantine-breakpoint-sm) {
+    gap: 8px;
+
     & :global(.mantine-ActionIcon-root) {
+      position: relative;
       width: 36px;
       min-width: 36px;
       height: 36px;
       min-height: 36px;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -4px;
+      }
     }
   }
 }

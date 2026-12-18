@@ -452,6 +452,14 @@ type PlayerLimit = Pick<SessionSummary, 'playerCount' | 'maxPlayers'>;
 
 export const isFull = ({ playerCount, maxPlayers }: PlayerLimit) => maxPlayers !== null && playerCount >= maxPlayers;
 
+const FEW_SPOTS = 3;
+
+export const fewSpotsLeft = ({ playerCount, maxPlayers }: PlayerLimit) => {
+  if (maxPlayers === null) return null;
+  const left = maxPlayers - playerCount;
+  return left > 0 && left <= FEW_SPOTS ? left : null;
+};
+
 export const playerCountText = ({ playerCount, maxPlayers }: PlayerLimit) =>
   maxPlayers === null ? String(playerCount) : `${playerCount}/${maxPlayers}`;
 

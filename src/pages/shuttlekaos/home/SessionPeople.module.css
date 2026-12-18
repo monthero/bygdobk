@@ -1,0 +1,45 @@
+.people {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--mantine-font-size-sm);
+
+  & svg {
+    flex: none;
+    font-size: 16px;
+  }
+
+  &[data-kind='friends'] {
+    color: var(--mantine-color-dimmed);
+    font-size: var(--mantine-font-size-xs);
+
+    & svg {
+      font-size: 14px;
+    }
+  }
+
+  &[data-kind='winners'] {
+    color: var(--mantine-color-text);
+    font-weight: 700;
+
+    & svg {
+      color: var(--bk-accent-strong);
+    }
+  }
+}
+
+.names {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.more {
+  flex: none;
+  color: var(--mantine-color-dimmed);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}

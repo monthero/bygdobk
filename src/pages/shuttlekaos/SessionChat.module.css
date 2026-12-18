@@ -18,8 +18,15 @@
   padding: 4px 0 0;
 }
 
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 8px 4px 20px;
+}
+
 .title {
-  padding: 4px 20px 8px;
   font-size: var(--mantine-font-size-lg);
   font-weight: 700;
 }

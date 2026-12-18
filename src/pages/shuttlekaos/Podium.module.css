@@ -192,6 +192,10 @@
   margin: 8px 0 0;
   padding: 0;
   list-style: none;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  }
 }
 
 .place {
@@ -225,6 +229,12 @@
   & :global(.mantine-Avatar-root) {
     border: 0;
     background: none;
+  }
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    & :global(.mantine-Avatar-root):not(:first-child) {
+      margin-inline-start: -22px;
+    }
   }
 }
 
@@ -272,9 +282,19 @@
   max-width: 100%;
   overflow-wrap: anywhere;
 
+  .place & {
+    @media (max-width: $mantine-breakpoint-sm) {
+      -webkit-line-clamp: 3;
+    }
+  }
+
   .place[data-winner] & {
     font-family: var(--bk-font-display);
     font-size: var(--mantine-font-size-xl);
+
+    @media (max-width: $mantine-breakpoint-sm) {
+      font-size: var(--mantine-font-size-lg);
+    }
   }
 }
 

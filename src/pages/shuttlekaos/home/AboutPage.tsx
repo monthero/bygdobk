@@ -87,6 +87,9 @@ export const AboutPage: FC = () => {
             {SITE_NAME}
             <ArrowUpRight aria-hidden />
           </Anchor>
+          <Anchor component={Link} to="/personvern" size="sm" fw={700} className={classes.club}>
+            <Trans>Privacy</Trans>
+          </Anchor>
         </div>
       </section>
     </>

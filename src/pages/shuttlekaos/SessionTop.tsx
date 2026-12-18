@@ -61,7 +61,7 @@ export const SessionTop: FC<Props> = ({
             </span>
             <LocationLink location={location} />
             <OutdoorBadge locationId={location.locationId} />
-            <HallPhotosButton hall={location} />
+            <HallPhotosButton hall={location} sessionsLink />
             {reportable && <ReportHall location={location} />}
           </>
         )}

@@ -4,13 +4,16 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import { useState, type FC } from 'react';
 import { z } from 'zod';
 
+import { useSessionUserId } from '~/components/auth/hooks';
 import {
   ArrowCounterClockwise,
   CalendarX,
   ConfirmActions,
   DotsThreeVertical,
+  Flag,
   FlagCheckered,
   LinkSimple,
+  MapPin,
   QrCode,
   ShareNetwork,
   ResponsiveModal,
@@ -28,13 +31,14 @@ import {
   type SessionView,
 } from '~/shuttlekaos/queries';
 
+import { ReportHallModal } from './halls/ReportHall';
 import { InviteLink } from './InviteCard';
-import { BRAND, SCAN_LABELS, sessionUrl } from './labels';
+import { BRAND, SCAN_LABELS, sessionUrl, shownSession } from './labels';
 import { LinkPlayersModal } from './LinkPlayers';
 import { QrImage } from './QrImage';
 import { useShareSession } from './useShareSession';
 
-const Confirm = z.enum(['end', 'endSeries', 'delete', 'leave', 'link', 'qr']);
+const Confirm = z.enum(['end', 'endSeries', 'delete', 'leave', 'link', 'qr', 'report']);
 type Confirm = z.infer<typeof Confirm>;
 
 type Props = { view: SessionView; hasOpenCourts?: boolean; onEnd?: () => void };
@@ -42,20 +46,23 @@ type Props = { view: SessionView; hasOpenCourts?: boolean; onEnd?: () => void };
 export const SessionMenu: FC<Props> = ({ view, hasOpenCourts, onEnd }) => {
   const { t, i18n } = useLingui();
   const navigate = useNavigate();
+  const userId = useSessionUserId();
   const [confirm, setConfirm] = useState<Confirm | null>(null);
   const remove = useDeleteSession();
   const leave = useLeaveSession();
   const endSeries = useEndSeries();
-  const share = useShareSession();
   const { isOwner, myPlayerId, shareCode, session, series } = view;
+  const { share, label: shareLabel } = useShareSession(shownSession(session).status === SessionStatus.enum.finished);
   const running = session.status === SessionStatus.enum.running;
   const finished = session.status === SessionStatus.enum.finished;
   const canceled = session.status === SessionStatus.enum.canceled;
   const past = finished || canceled;
   const canEnd = isOwner && running && onEnd;
-  const canCopy = past && (isOwner || myPlayerId !== null);
+  const canCopy = past && (isOwner || myPlayerId !== null || (finished && session.isPublic && userId !== undefined));
   const canLeave = !isOwner && myPlayerId !== null && !running;
   const url = sessionUrl(shareCode);
+  const place = session.location;
+  const hallId = place?.locationId;
 
   const close = () => {
     setConfirm(null);
@@ -104,12 +111,27 @@ export const SessionMenu: FC<Props> = ({ view, hasOpenCourts, onEnd }) => {
           {!canceled && (
             <>
               <Menu.Item hiddenFrom="sm" leftSection={<ShareNetwork />} onClick={() => share(shareCode, session.title)}>
-                <Trans>Share the live scores</Trans>
+                {shareLabel}
               </Menu.Item>
               <Menu.Item leftSection={<QrCode />} onClick={() => setConfirm(Confirm.enum.qr)}>
                 <Trans>Show QR code</Trans>
               </Menu.Item>
             </>
+          )}
+          {hallId && (
+            <Menu.Item
+              leftSection={<MapPin />}
+              renderRoot={(props) => <Link {...props} to="/shuttlekaos" search={{ hall: hallId }} />}
+            >
+              <Trans comment="Link from a hall's photos to the list of sessions played at that hall">
+                Sessions at this hall
+              </Trans>
+            </Menu.Item>
+          )}
+          {place && userId && !canceled && (
+            <Menu.Item hiddenFrom="sm" leftSection={<Flag />} onClick={() => setConfirm(Confirm.enum.report)}>
+              <Trans>Report this hall</Trans>
+            </Menu.Item>
           )}
           {isOwner && !canceled && (
             <Menu.Item
@@ -152,9 +174,12 @@ export const SessionMenu: FC<Props> = ({ view, hasOpenCourts, onEnd }) => {
             </Menu.Item>
           )}
           {isOwner && (
-            <Menu.Item color="red" leftSection={<Trash />} onClick={() => setConfirm(Confirm.enum.delete)}>
-              <Trans>Delete session</Trans>
-            </Menu.Item>
+            <>
+              <Menu.Divider />
+              <Menu.Item color="red" leftSection={<Trash />} onClick={() => setConfirm(Confirm.enum.delete)}>
+                <Trans>Delete session</Trans>
+              </Menu.Item>
+            </>
           )}
         </Menu.Dropdown>
       </Menu>
@@ -172,6 +197,7 @@ export const SessionMenu: FC<Props> = ({ view, hasOpenCourts, onEnd }) => {
       </ResponsiveModal>
 
       {isOwner && finished && <LinkPlayersModal view={view} opened={confirm === Confirm.enum.link} onClose={close} />}
+      {place && <ReportHallModal location={place} opened={confirm === Confirm.enum.report} onClose={close} />}
 
       <ResponsiveModal opened={confirm === Confirm.enum.end} onClose={close} title={<Trans>End the session?</Trans>}>
         <Stack gap="md">

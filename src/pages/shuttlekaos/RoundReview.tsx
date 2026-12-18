@@ -2,7 +2,7 @@ import { Plural, Trans } from '@lingui/react/macro';
 import { Alert, Button, Stack, Text } from '@mantine/core';
 import { useMemo, type FC } from 'react';
 
-import { Check, PencilSimple, ResponsiveModal, Warning } from '~/components/ui';
+import { Check, PencilSimple, ResponsiveModal, StickyFooter, Warning } from '~/components/ui';
 import type { Game, Round, Settings } from '~/shuttlekaos/model';
 
 import { CourtCard } from './CourtCard';
@@ -56,7 +56,7 @@ export const RoundReview: FC<Props> = ({
             return (
               <li key={match.id} className={classes.item}>
                 <CourtCard match={match} settings={settings} players={players} onScore={onScore} onEdit={onEdit} />
-                {was !== undefined && was !== scoreText(match.games) && (
+                {was !== undefined && match.games.length > 0 && was !== scoreText(match.games) && (
                   <Text size="sm" className={classes.changed}>
                     <PencilSimple aria-hidden />
                     <Trans comment="Under a match whose score was just edited, e.g. Changed from 21–15">
@@ -68,22 +68,24 @@ export const RoundReview: FC<Props> = ({
             );
           })}
         </ul>
-        {failed && !pending && (
-          <Alert color="red" variant="light" icon={<Warning />}>
-            <Trans>The last change didn't save. Check the scores and try again.</Trans>
-          </Alert>
-        )}
-        {left > 0 && (
-          <Text size="sm" c="dimmed" fw={600} ta="center">
-            <Plural value={left} one="# court still needs a score." other="# courts still need a score." />
-          </Text>
-        )}
-        <Button size="lg" fullWidth leftSection={<Check />} disabled={left > 0} loading={pending} onClick={onConfirm}>
-          <Trans>Confirm round scores</Trans>
-        </Button>
-        <Button variant="subtle" color="gray" fullWidth h={44} onClick={onClose}>
-          <Trans comment="Closes the score check without confirming">Not now</Trans>
-        </Button>
+        <StickyFooter>
+          {failed && !pending && (
+            <Alert color="red" variant="light" icon={<Warning />}>
+              <Trans>The last change didn't save. Check the scores and try again.</Trans>
+            </Alert>
+          )}
+          {left > 0 && (
+            <Text size="sm" c="dimmed" fw={600} ta="center">
+              <Plural value={left} one="# court still needs a score." other="# courts still need a score." />
+            </Text>
+          )}
+          <Button size="lg" fullWidth leftSection={<Check />} disabled={left > 0} loading={pending} onClick={onConfirm}>
+            <Trans>Confirm round scores</Trans>
+          </Button>
+          <Button variant="subtle" color="gray" fullWidth h={44} onClick={onClose}>
+            <Trans comment="Closes the score check without confirming">Not now</Trans>
+          </Button>
+        </StickyFooter>
       </Stack>
     </ResponsiveModal>
   );

@@ -30,9 +30,13 @@
 
 .accountName {
   font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+}
+
+.friend {
+  flex: none;
+  align-self: flex-start;
+  margin-block: 2px;
 }
 
 .accountIcon {

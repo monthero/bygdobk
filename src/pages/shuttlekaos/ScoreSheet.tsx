@@ -99,7 +99,7 @@ export const ScoreSheet: FC<Props> = ({ settings, match, players, onSave, onClos
                 const sideName = namesOf(names);
                 return (
                   <div key={side} className={classes.side}>
-                    <PlayerNames players={names} stacked />
+                    <PlayerNames players={names} stacked wrap />
                     <Stepper
                       large
                       nullable

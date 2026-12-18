@@ -128,6 +128,16 @@
     outline: 2px solid var(--bk-accent-strong);
     outline-offset: 3px;
   }
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: calc((100% - 44px) / 2) 0;
+    }
+  }
 }
 
 .matchLink {

@@ -41,13 +41,14 @@ const ReportForm: FC<{ location: SessionLocation; onDone: () => void }> = ({ loc
         value={reason}
         onChange={(value) => setReason(ReportReason.safeParse(value).data ?? null)}
       >
-        <Stack gap="xs" mt="xs">
+        <Stack gap="md" mt="sm">
           {ReportReason.options.map((option) => (
-            <Radio key={option} value={option} label={i18n._(REPORT_REASONS[option])} />
+            <Radio key={option} size="md" value={option} label={i18n._(REPORT_REASONS[option])} />
           ))}
         </Stack>
       </Radio.Group>
       <Textarea
+        size="md"
         label={t`Note (optional)`}
         description={noteCount(note)}
         autosize
@@ -62,16 +63,24 @@ const ReportForm: FC<{ location: SessionLocation; onDone: () => void }> = ({ loc
         </Alert>
       )}
       <Group justify="flex-end">
-        <Button variant="default" onClick={onDone}>
+        <Button variant="default" h={44} onClick={onDone}>
           <Trans>Cancel</Trans>
         </Button>
-        <Button leftSection={<PaperPlaneTilt />} loading={report.isPending} disabled={!reason} onClick={send}>
+        <Button h={44} leftSection={<PaperPlaneTilt />} loading={report.isPending} disabled={!reason} onClick={send}>
           <Trans>Send</Trans>
         </Button>
       </Group>
     </Stack>
   );
 };
+
+type ModalProps = { location: SessionLocation; opened: boolean; onClose: () => void };
+
+export const ReportHallModal: FC<ModalProps> = ({ location, opened, onClose }) => (
+  <ResponsiveModal opened={opened} onClose={onClose} title={<Trans>Report this hall</Trans>}>
+    <ReportForm location={location} onDone={onClose} />
+  </ResponsiveModal>
+);
 
 export const ReportHall: FC<{ location: SessionLocation }> = ({ location }) => {
   const { t } = useLingui();
@@ -86,6 +95,7 @@ export const ReportHall: FC<{ location: SessionLocation }> = ({ location }) => {
           color="gray"
           radius="xl"
           size={26}
+          visibleFrom="sm"
           className={classes.trigger}
           aria-label={t`Report this hall`}
           onClick={controls.open}
@@ -93,9 +103,7 @@ export const ReportHall: FC<{ location: SessionLocation }> = ({ location }) => {
           <Flag />
         </ActionIcon>
       </Tooltip>
-      <ResponsiveModal opened={opened} onClose={controls.close} title={<Trans>Report this hall</Trans>}>
-        <ReportForm location={location} onDone={controls.close} />
-      </ResponsiveModal>
+      <ReportHallModal location={location} opened={opened} onClose={controls.close} />
     </>
   );
 };

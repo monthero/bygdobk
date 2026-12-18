@@ -1,5 +1,5 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
-import { Alert, Button, CloseButton, Group, Stack, Text } from '@mantine/core';
+import { ActionIcon, Alert, Box, Button, CloseButton, Group, Stack, Text } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { Link } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState, type FC, type ReactNode } from 'react';
@@ -12,6 +12,7 @@ import {
   FlagCheckered,
   Play,
   ResponsiveModal,
+  ShareNetwork,
   Trophy,
 } from '~/components/ui';
 import { numberFormat } from '~/i18n/current';
@@ -44,6 +45,7 @@ import { SessionMenu } from './SessionMenu';
 import { SessionView } from './SessionView';
 import { ShareButton } from './ShareButton';
 import { useSessionSave } from './useSessionSave';
+import { useShareSession } from './useShareSession';
 
 const HOURS_PER_MINUTE = 1 / 60;
 const IDLE_HOURS: Intl.NumberFormatOptions = { style: 'unit', unit: 'hour', unitDisplay: 'long' };
@@ -181,13 +183,32 @@ const RoundBar: FC<{
 const selectSetAutoHide = (s: ReturnType<typeof useUi.getState>) => s.setAutoHideHeader;
 const selectSetFocus = (s: ReturnType<typeof useUi.getState>) => s.setFocusMode;
 
-const LobbyBar: FC = () => (
-  <StickyBar>
-    <Button component={Link} to="/shuttlekaos" size="lg" fullWidth leftSection={<ArrowLeft />}>
-      <Trans comment="Button on a finished session, goes to the ShuttleKaos start page">Back to lobby</Trans>
-    </Button>
-  </StickyBar>
-);
+const LobbyBar: FC<{ code: string; title: string }> = ({ code, title }) => {
+  const { t } = useLingui();
+  const { share, label } = useShareSession(true);
+  return (
+    <StickyBar>
+      <Group gap="sm" wrap="nowrap">
+        <ActionIcon
+          component={Link}
+          to="/shuttlekaos"
+          variant="default"
+          size={50}
+          radius="md"
+          aria-label={t({
+            message: 'Back to lobby',
+            comment: 'Button on a finished session, goes to the ShuttleKaos start page',
+          })}
+        >
+          <ArrowLeft />
+        </ActionIcon>
+        <Button size="lg" flex={1} leftSection={<ShareNetwork />} onClick={() => share(code, title)}>
+          {label}
+        </Button>
+      </Group>
+    </StickyBar>
+  );
+};
 
 export const PlaySession: FC<{ view: SessionData }> = ({ view }) => {
   const { isOwner, myPlayerId, shareCode, session: stored } = view;
@@ -274,10 +295,18 @@ export const PlaySession: FC<{ view: SessionData }> = ({ view }) => {
         onEdit={canScore ? setEditing : undefined}
         actions={
           <>
-            {!isOwner && running && <LiveBadge size="lg" />}
+            {!isOwner && running && (
+              <Box visibleFrom="sm">
+                <LiveBadge size="lg" />
+              </Box>
+            )}
             <SessionChat view={view} />
             <FocusToggle />
-            <ShareButton code={shareCode} title={session.title} />
+            <ShareButton
+              code={shareCode}
+              title={session.title}
+              finished={session.status === SessionStatus.enum.finished}
+            />
             <SessionMenu view={view} hasOpenCourts={openCourts(session) > 0} onEnd={isOwner ? finish : undefined} />
           </>
         }
@@ -309,7 +338,7 @@ export const PlaySession: FC<{ view: SessionData }> = ({ view }) => {
               />
             )
           ) : (
-            <LobbyBar />
+            <LobbyBar code={shareCode} title={session.title} />
           )
         }
       />

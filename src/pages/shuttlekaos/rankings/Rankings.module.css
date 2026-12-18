@@ -28,6 +28,14 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    gap: 8px;
+
+    & label {
+      height: 44px;
+    }
+  }
 }
 
 .region {
@@ -145,6 +153,11 @@
 
 .tag {
   flex: none;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    min-height: 20px;
+    font-size: var(--mantine-font-size-xs);
+  }
 }
 
 .meta {

@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import { useLingui } from '@lingui/react/macro';
-import { Container } from '@mantine/core';
+import { Trans, useLingui } from '@lingui/react/macro';
+import { Anchor, Container } from '@mantine/core';
 import { Link, Outlet } from '@tanstack/react-router';
 import type { FC, ReactNode } from 'react';
 import { z } from 'zod';
@@ -14,8 +14,11 @@ import PlayCircleFill from '~icons/ph/play-circle-fill';
 import Ranking from '~icons/ph/ranking';
 import RankingFill from '~icons/ph/ranking-fill';
 
+import { useClub } from '~/cms/siteData';
+import { DARK_SCOPE } from '~/components/layout/darkScopeProps';
 import { InstallLook } from '~/components/layout/install';
 import { InstallApp } from '~/components/layout/InstallApp';
+import { SITE_NAME } from '~/components/seo/pageMeta';
 import { SessionStatus, type SessionSummary } from '~/shuttlekaos/model';
 import { useMyActiveSessions } from '~/shuttlekaos/queries';
 
@@ -74,7 +77,7 @@ const TabLinks: FC<NavProps> = ({ live, className, iconClassName }) => {
   return HomeTab.options.map((tab) => {
     const { to, label, icon, activeIcon } = TABS[tab];
     return (
-      <Link key={tab} to={to} className={className} activeOptions={{ exact: true }}>
+      <Link key={tab} to={to} className={className} activeOptions={{ exact: true, includeSearch: false }}>
         {({ isActive }) => (
           <>
             <span className={iconClassName}>
@@ -92,6 +95,7 @@ const TabLinks: FC<NavProps> = ({ live, className, iconClassName }) => {
 export const HomeShell: FC = () => {
   const live = useMyActiveSessions({ select: selectLive }).data ?? false;
   const fresh = useFreshPlayer();
+  const { email } = useClub();
 
   return (
     <>
@@ -111,12 +115,26 @@ export const HomeShell: FC = () => {
             <InstallApp look={InstallLook.enum.chip} />
           </div>
         </main>
+        <footer className={classes.slim}>
+          <Anchor component={Link} to="/" size="sm" c="dimmed">
+            {SITE_NAME}
+          </Anchor>
+          <Anchor component={Link} to="/personvern" size="sm" c="dimmed">
+            <Trans>Privacy</Trans>
+          </Anchor>
+          {email && (
+            <Anchor href={`mailto:${email}`} size="sm" c="dimmed">
+              {email}
+            </Anchor>
+          )}
+        </footer>
         <div className={classes.dock}>
-          <NewSessionButton size="lg" radius="xl" iconOnly={!fresh} className={classes.fab} />
-          {!fresh && <LastSetupButton variant="default" size="sm" radius="xl" className={classes.fabSide} />}
-          <nav className={classes.tabbar} aria-label="ShuttleKaos">
-            <TabLinks live={live} className={classes.tab} iconClassName={classes.tabPill} />
-          </nav>
+          <NewSessionButton size="lg" radius="xl" iconOnly={!fresh} withLast className={classes.fab} />
+          <div {...DARK_SCOPE}>
+            <nav className={classes.tabbar} aria-label="ShuttleKaos">
+              <TabLinks live={live} className={classes.tab} iconClassName={classes.tabPill} />
+            </nav>
+          </div>
         </div>
       </Container>
     </>

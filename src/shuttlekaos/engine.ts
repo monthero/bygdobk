@@ -7,7 +7,7 @@ import { MAX_NAME, MAX_PLAYERS, MAX_ROUNDS, PlayStyle, SessionStatus, Settings, 
 
 export type { Coverage } from './engine/coverage.ts';
 export { pairCoverage, plannedRounds, roundsLeft } from './engine/coverage.ts';
-export { gamesProblem, matchWinner, standings } from './engine/scores.ts';
+export { gamesProblem, leaders, matchWinner, standings } from './engine/scores.ts';
 
 const MAX_TITLE = 80;
 

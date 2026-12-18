@@ -19,6 +19,8 @@ import {
   SessionLocation,
   SessionStatus,
   type AccountMatch,
+  type Activity,
+  type PastSessionPage,
   type PublicSession,
   type SessionSummary,
   type SessionSummaryPage,
@@ -38,8 +40,12 @@ import {
 
 export const SESSION_KEY = 'shuttlekaos-session';
 const PUBLIC_KEY = 'shuttlekaos-public';
+const PAST_KEY = 'shuttlekaos-past';
+const ACTIVITY_KEY = 'shuttlekaos-activity';
 export const MY_SESSIONS_KEY = 'shuttlekaos-mine';
 export const PAGE_SIZE = 10;
+export const PAST_PAGE_SIZE = 8;
+const ACTIVITY_STALE_MS = 5 * 60_000;
 const ACCOUNTS_KEY = 'shuttlekaos-accounts';
 const CHAT_KEY = 'shuttlekaos-chat';
 const FUNCTION_NAME = 'shuttlekaos';
@@ -149,8 +155,37 @@ const PublicList = z.array(
     style: PlayStyle,
     organizerId: z.uuid(),
     location: SessionLocation.nullable().catch(null),
+    round: z.number().int().nullable().catch(null),
+    friends: z.array(z.string()).catch([]),
   }),
 ) satisfies z.ZodType<PublicSession[]>;
+
+const PastPage = z.object({
+  total: z.number().int(),
+  items: z.array(
+    z.object({
+      id: z.uuid(),
+      shareCode: z.string(),
+      title: z.string(),
+      levels: z.array(Level),
+      format: Format,
+      style: PlayStyle,
+      organizerName: z.string(),
+      playerCount: z.number().int(),
+      matchCount: z.number().int(),
+      startedAt: z.string().nullable(),
+      finishedAt: z.string().nullable(),
+      location: SessionLocation.nullable().catch(null),
+      winners: z.array(z.object({ name: z.string(), profileId: z.uuid().nullable() })).catch([]),
+      friends: z.array(z.string()).catch([]),
+    }),
+  ),
+}) satisfies z.ZodType<PastSessionPage>;
+
+const ActivityCount = z.object({ sessions: z.number().int(), matches: z.number().int() });
+const ActivityCounts = z.object({ recent: ActivityCount, total: ActivityCount }) satisfies z.ZodType<Activity>;
+
+const LastCode = z.string().nullable();
 
 const SummaryList = z.array(
   z.object({
@@ -249,9 +284,12 @@ export const MyStats = z.object({
 export type MyStats = z.infer<typeof MyStats>;
 
 type SessionKey = readonly [typeof SESSION_KEY, string, string | undefined];
-type PublicKey = readonly [typeof PUBLIC_KEY, string];
+type PublicKey = readonly [typeof PUBLIC_KEY, string | undefined, string];
 type MyActiveKey = readonly [typeof MY_SESSIONS_KEY, string | undefined, 'active'];
 type MyHistoryKey = readonly [typeof MY_SESSIONS_KEY, string | undefined, 'history', number];
+type PastKey = readonly [typeof PAST_KEY, string | undefined, string | null, number];
+type ActivityKey = readonly [typeof ACTIVITY_KEY];
+type MyLastKey = readonly [typeof MY_SESSIONS_KEY, string | undefined, 'last'];
 type MyStatsKey = readonly [typeof MY_SESSIONS_KEY, string | undefined, 'stats'];
 type AccountsKey = readonly [typeof ACCOUNTS_KEY, string | undefined, string];
 type ChatKey = readonly [typeof CHAT_KEY, string];
@@ -294,6 +332,8 @@ const refreshLists = () =>
   Promise.all([
     queryClient.invalidateQueries({ queryKey: [MY_SESSIONS_KEY] }),
     queryClient.invalidateQueries({ queryKey: [PUBLIC_KEY] }),
+    queryClient.invalidateQueries({ queryKey: [PAST_KEY] }),
+    queryClient.invalidateQueries({ queryKey: [ACTIVITY_KEY] }),
   ]);
 
 const refreshAll = () => Promise.all([refreshLists(), queryClient.invalidateQueries({ queryKey: [SESSION_KEY] })]);
@@ -303,6 +343,19 @@ const fetchSession = async (code: string) =>
 
 const fetchPublic = async (levels: string[]) =>
   PublicList.parse(await callRpc('public_shuttlekaos_sessions', { p_levels: levels }));
+
+const fetchPast = async (page: number, locationId: string | null) =>
+  PastPage.parse(
+    await callRpc('public_shuttlekaos_history', {
+      p_offset: (page - 1) * PAST_PAGE_SIZE,
+      p_limit: PAST_PAGE_SIZE,
+      p_location: locationId,
+    }),
+  );
+
+const fetchActivity = async () => ActivityCounts.parse(await callRpc('shuttlekaos_activity'));
+
+const fetchMyLastCode = async () => LastCode.parse(await callRpc('my_last_shuttlekaos_code'));
 
 const fetchMyActive = async () => SummaryList.parse(await callRpc('my_shuttlekaos_active'));
 
@@ -431,9 +484,40 @@ export const usePublicSessions = <T = PublicSession[]>(
   options?: QueryOptions<PublicSession[], T, PublicKey>,
 ) => {
   const chosen = canonicalLevels(levels);
+  const userId = useSessionUserId();
   return useQuery({
-    queryKey: [PUBLIC_KEY, chosen.join(',')] as const,
+    queryKey: [PUBLIC_KEY, userId, chosen.join(',')] as const,
     queryFn: () => fetchPublic(chosen),
+    ...options,
+  });
+};
+
+export const usePastSessions = <T = PastSessionPage>(
+  page: number,
+  locationId: string | null,
+  options?: QueryOptions<PastSessionPage, T, PastKey>,
+) => {
+  const userId = useSessionUserId();
+  return useQuery({
+    queryKey: [PAST_KEY, userId, locationId, page] as const,
+    queryFn: () => fetchPast(page, locationId),
+    ...options,
+  });
+};
+
+export const useActivity = <T = Activity>(options?: QueryOptions<Activity, T, ActivityKey>) =>
+  useQuery({
+    queryKey: [ACTIVITY_KEY] as const,
+    queryFn: fetchActivity,
+    staleTime: ACTIVITY_STALE_MS,
+    ...options,
+  });
+
+export const useMyLastSessionCode = <T = string | null>(options?: QueryOptions<string | null, T, MyLastKey>) => {
+  const userId = useSessionUserId();
+  return useQuery({
+    queryKey: [MY_SESSIONS_KEY, userId, 'last'] as const,
+    queryFn: userId ? fetchMyLastCode : skipToken,
     ...options,
   });
 };

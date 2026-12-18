@@ -39,6 +39,13 @@
   &:hover {
     border-color: var(--bk-accent-line);
   }
+
+  @media (max-width: 48em) {
+    & :global(.mantine-Badge-root) {
+      min-height: 22px;
+      font-size: max(var(--badge-fz), var(--mantine-font-size-xs));
+    }
+  }
 }
 
 .cardTop {
@@ -58,6 +65,12 @@
   margin-top: auto;
   padding-top: 12px;
   border-top: 1px solid var(--bk-border);
+
+  @media (max-width: 48em) {
+    & button {
+      height: 44px;
+    }
+  }
 }
 
 .players {
@@ -133,4 +146,14 @@
   & > * {
     min-width: max-content;
   }
+}
+
+.spots {
+  color: var(--bk-accent-strong);
+  white-space: nowrap;
+}
+
+.count {
+  composes: stacked from './SessionTables.module.css';
+  align-items: flex-end;
 }

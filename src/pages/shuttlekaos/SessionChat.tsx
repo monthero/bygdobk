@@ -1,7 +1,17 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { ActionIcon, Drawer, Indicator, Loader, Text, Textarea, Tooltip, UnstyledButton } from '@mantine/core';
+import {
+  ActionIcon,
+  CloseButton,
+  Drawer,
+  Indicator,
+  Loader,
+  Text,
+  Textarea,
+  Tooltip,
+  UnstyledButton,
+} from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { memo, useCallback, useEffect, useRef, useState, type FC, type KeyboardEvent } from 'react';
 
@@ -242,8 +252,11 @@ export const SessionChat: FC<{ view: SessionView }> = ({ view }) => {
         </ActionIcon>
       </Indicator>
       {mobile ? (
-        <BottomSheet opened={opened} onClose={close} handle maxHeight="85dvh" bodyClassName={classes.sheetBody}>
-          <Drawer.Title className={classes.title}>{title}</Drawer.Title>
+        <BottomSheet opened={opened} onClose={close} maxHeight="85dvh" bodyClassName={classes.sheetBody}>
+          <div className={classes.sheetHead}>
+            <Drawer.Title className={classes.title}>{title}</Drawer.Title>
+            <CloseButton size={44} iconSize={20} aria-label={t`Close`} onClick={close} />
+          </div>
           {body}
         </BottomSheet>
       ) : (

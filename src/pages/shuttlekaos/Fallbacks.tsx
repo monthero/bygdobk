@@ -63,7 +63,13 @@ const EmptySession: FC<{ title: ReactNode; text: ReactNode }> = ({ title, text }
 );
 
 export const LiveBadge: FC<{ size?: MantineSize; children?: ReactNode }> = ({ size = 'md', children }) => (
-  <Badge color="green" variant="light" size={size} leftSection={<span className={classes.dot} />}>
+  <Badge
+    color="green"
+    variant="light"
+    size={size}
+    leftSection={<span className={classes.dot} />}
+    className={classes.live}
+  >
     {children ?? <Trans comment="Badge on a shared session that updates by itself">Live</Trans>}
   </Badge>
 );

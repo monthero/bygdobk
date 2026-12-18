@@ -14,7 +14,7 @@ export const InviteLink: FC<{ url: string }> = ({ url }) => <Text className={cla
 
 export const InviteCard: FC<{ code: string; title: string }> = ({ code, title }) => {
   const { t } = useLingui();
-  const share = useShareSession();
+  const { share } = useShareSession();
   const url = sessionUrl(code);
   return (
     <Paper radius="lg" p="md" className={classes.card}>

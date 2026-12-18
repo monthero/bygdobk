@@ -13,6 +13,13 @@
   }
 }
 
+.chip {
+  @media (max-width: $mantine-breakpoint-sm) {
+    min-height: 22px;
+    font-size: max(var(--badge-fz), var(--mantine-font-size-xs));
+  }
+}
+
 .visibility {
   display: inline-grid;
   flex: none;

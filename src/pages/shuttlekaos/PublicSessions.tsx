@@ -1,4 +1,4 @@
-import { Trans, useLingui } from '@lingui/react/macro';
+import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import {
   Badge,
   Button,
@@ -41,10 +41,12 @@ import { useUi } from '~/stores/ui';
 
 import { LiveBadge } from './Fallbacks';
 import { QuietCourt } from './home/QuietCourt';
+import { FriendNames } from './home/SessionPeople';
 import { useNearestFirst, type NearestFirst } from './home/useNearestFirst';
 import {
   BRAND,
   distanceText,
+  fewSpotsLeft,
   FORMAT_LABELS,
   FULL,
   isFull,
@@ -55,6 +57,7 @@ import {
   TABLE_QUERY,
 } from './labels';
 import { LevelsText } from './Levels';
+import { useLocations } from './locations';
 import { SessionLink, SessionRow, SessionTable } from './SessionTable';
 import { FormatCell, PlayersText, SessionChips } from './SettingsSummary';
 
@@ -89,6 +92,14 @@ const NO_FILTERS: Filters = {
 };
 const EMPTY: PublicSession[] = [];
 const SKELETONS = [0, 1];
+const PHONE_QUERY = '(max-width: 47.99em)';
+const SYNC_QUERY = { getInitialValueInEffect: false };
+const PHONE_PAGER = {
+  siblings: 0,
+  gap: 3,
+  vars: () => ({ root: { '--pagination-control-size': 'var(--pagination-control-size-xl)' } }),
+  styles: { control: { paddingInline: 4 } },
+};
 
 const selectIds = (sessions: SessionSummary[]) => new Set(sessions.map((s) => s.id));
 const selectOpenLogin = (s: ReturnType<typeof useUi.getState>) => s.openLogin;
@@ -298,6 +309,25 @@ const SessionAction: FC<{ session: PublicSession }> = ({ session }) => {
   );
 };
 
+const SpotsLeft: FC<{ session: PublicSession }> = ({ session }) => {
+  const left = session.status === SessionStatus.enum.open ? fewSpotsLeft(session) : null;
+  return (
+    left !== null && (
+      <Text span size="xs" fw={700} className={classes.spots}>
+        <Plural value={left} one="# spot left" other="# spots left" />
+      </Text>
+    )
+  );
+};
+
+const When: FC<{ session: PublicSession }> = ({ session }) => {
+  const { round } = session;
+  if (session.status === SessionStatus.enum.running && round) {
+    return <Trans comment="Which round a live session is on, e.g. Round 3">Round {round}</Trans>;
+  }
+  return sessionTimeText(session);
+};
+
 const StatusTag: FC<{ status: SessionStatus }> = ({ status }) =>
   status === SessionStatus.enum.open ? (
     <Badge color="teal" variant="light">
@@ -342,17 +372,14 @@ const NearestButton: FC<{ sort: NearestFirst; size?: MantineSize; h?: number }> 
 
 const PublicCard = memo<{ session: PublicSession; km?: number }>(({ session, km }) => {
   const organizer = session.organizerName;
-  const when = sessionTimeText(session);
 
   return (
     <Paper withBorder radius="lg" className={classes.card}>
       <div className={classes.cardTop}>
         <StatusTag status={session.status} />
-        {when && (
-          <Text size="sm" c="dimmed">
-            {when}
-          </Text>
-        )}
+        <Text size="sm" c="dimmed">
+          <When session={session} />
+        </Text>
       </div>
       <Link to="/shuttlekaos/$code" params={{ code: session.shareCode }} className={classes.cardLink}>
         <Text fw={700} size="lg" className={classes.title}>
@@ -362,12 +389,14 @@ const PublicCard = memo<{ session: PublicSession; km?: number }>(({ session, km 
           <Trans comment="Who organizes a session">By {organizer}</Trans>
         </Text>
         <Place location={session.location} km={km} />
+        <FriendNames names={session.friends} />
       </Link>
       <SessionChips format={session.format} style={session.style} levels={session.levels} size="sm" />
       <div className={classes.cardFoot}>
         <span className={classes.players}>
           <Users aria-hidden />
           <PlayersText playerCount={session.playerCount} maxPlayers={session.maxPlayers} />
+          <SpotsLeft session={session} />
         </span>
         <SessionAction session={session} />
       </div>
@@ -402,7 +431,7 @@ const OpenTable: FC<{ sessions: PublicSession[]; distances: ReadonlyMap<string, 
             <div className={classes.start}>
               <StatusTag status={session.status} />
               <Text span size="xs" c="dimmed">
-                {sessionTimeText(session)}
+                <When session={session} />
               </Text>
             </div>
           </Table.Td>
@@ -411,6 +440,7 @@ const OpenTable: FC<{ sessions: PublicSession[]; distances: ReadonlyMap<string, 
             <Text size="xs" c="dimmed" truncate>
               <Trans comment="Who organizes a session">By {organizer}</Trans>
             </Text>
+            <FriendNames names={session.friends} />
           </Table.Td>
           <Table.Td>
             <div className={tables.stacked}>
@@ -425,7 +455,12 @@ const OpenTable: FC<{ sessions: PublicSession[]; distances: ReadonlyMap<string, 
           <Table.Td>
             <FormatCell format={session.format} style={session.style} levels={session.levels} />
           </Table.Td>
-          <Table.Td className={tables.num}>{playerCountText(session)}</Table.Td>
+          <Table.Td className={tables.num}>
+            <div className={classes.count}>
+              {playerCountText(session)}
+              <SpotsLeft session={session} />
+            </div>
+          </Table.Td>
           <Table.Td className={tables.num} onClick={stop}>
             <SessionAction session={session} />
           </Table.Td>
@@ -435,10 +470,21 @@ const OpenTable: FC<{ sessions: PublicSession[]; distances: ReadonlyMap<string, 
   </SessionTable>
 );
 
-export const PublicSessions: FC = () => {
+type PagerProps = { total: number; value: number; onChange: (page: number) => void };
+
+export const SessionPager: FC<PagerProps> = (props) => {
+  const phone = useMediaQuery(PHONE_QUERY, false, SYNC_QUERY);
+  return <Pagination {...props} {...(phone ? PHONE_PAGER : undefined)} className={tables.pager} />;
+};
+
+type Props = { hall: string | null; onHallChange: (hall: string | null) => void };
+
+export const PublicSessions: FC<Props> = ({ hall, onHallChange }) => {
   const { t } = useLingui();
-  const [filters, setFilters] = useState(NO_FILTERS);
+  const [chosen, setChosen] = useState(NO_FILTERS);
+  const filters = useMemo(() => ({ ...chosen, location: hall }), [chosen, hall]);
   const [page, setPage] = useState(1);
+  const halls = useLocations().data;
   const wide = useMediaQuery(TABLE_QUERY);
   const list = usePublicSessions(filters.levels);
   const mine = useMyActiveSessions({ select: selectIds }).data;
@@ -447,14 +493,14 @@ export const PublicSessions: FC = () => {
     () => Array.from(new Map(all.map((s) => [s.organizerId, s.organizerName])), ([value, label]) => ({ value, label })),
     [all],
   );
-  const locations = useMemo(
-    () =>
-      Array.from(
-        new Map(all.flatMap((s) => (s.location ? [[s.location.locationId, s.location.name] as const] : []))),
-        ([value, label]) => ({ value, label }),
-      ).sort((a, b) => a.label.localeCompare(b.label, 'nb')),
-    [all],
-  );
+  const locations = useMemo(() => {
+    const names = new Map(all.flatMap((s) => (s.location ? [[s.location.locationId, s.location.name] as const] : [])));
+    const picked = hall && !names.has(hall) ? halls?.find((h) => h.locationId === hall) : undefined;
+    if (picked) names.set(picked.locationId, picked.name);
+    return Array.from(names, ([value, label]) => ({ value, label })).sort((a, b) =>
+      a.label.localeCompare(b.label, 'nb'),
+    );
+  }, [all, hall, halls]);
   const sort = useNearestFirst(all);
   const shown = sort.sessions.filter((s) => matches(s, filters));
   const filtering = activeCount(filters) > 0;
@@ -463,7 +509,8 @@ export const PublicSessions: FC = () => {
   const visible = shown.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
 
   const filter = (next: Filters) => {
-    setFilters(next);
+    setChosen(next);
+    if (next.location !== hall) onHallChange(next.location);
     setPage(1);
   };
 
@@ -508,7 +555,7 @@ export const PublicSessions: FC = () => {
           ))}
         </div>
       )}
-      {pages > 1 && <Pagination total={pages} value={current} onChange={setPage} className={tables.pager} />}
+      {pages > 1 && <SessionPager total={pages} value={current} onChange={setPage} />}
     </Stack>
   );
 };

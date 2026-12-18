@@ -66,11 +66,17 @@ export const CourtCard = memo<Props>(({ match, settings, players, onScore, onEdi
   };
 
   const status = done ? (
-    <Badge color="teal" variant="light" size={big ? 'lg' : undefined} leftSection={<CheckCircle />}>
+    <Badge
+      color="teal"
+      variant="light"
+      size={big ? 'lg' : undefined}
+      className={classes.status}
+      leftSection={<CheckCircle />}
+    >
       <Trans comment="A court whose score is entered">Done</Trans>
     </Badge>
   ) : (
-    <Badge color="brand" variant="light" size={big ? 'lg' : undefined}>
+    <Badge color="brand" variant="light" size={big ? 'lg' : undefined} className={classes.status}>
       <Trans comment="A court still playing, no score yet">Playing</Trans>
     </Badge>
   );
@@ -89,7 +95,7 @@ export const CourtCard = memo<Props>(({ match, settings, players, onScore, onEdi
         </div>
         <div className={classes.duel}>
           <div className={classes.duelSide} data-won={winner === 0 || undefined} data-lost={winner === 1 || undefined}>
-            <PlayerNames players={home} size={26} stacked />
+            <PlayerNames players={home} size={26} stacked wrap />
           </div>
           <div className={classes.boxes}>
             <ScoreBox
@@ -118,7 +124,7 @@ export const CourtCard = memo<Props>(({ match, settings, players, onScore, onEdi
             data-won={winner === 1 || undefined}
             data-lost={winner === 0 || undefined}
           >
-            <PlayerNames players={away} size={26} stacked end />
+            <PlayerNames players={away} size={26} stacked end wrap />
           </div>
         </div>
         {draftProblem && (
@@ -152,7 +158,7 @@ export const CourtCard = memo<Props>(({ match, settings, players, onScore, onEdi
             data-won={result === true || undefined}
             data-lost={result === false || undefined}
           >
-            <PlayerNames players={playersOf(players, ids)} size={big ? 34 : undefined} stacked />
+            <PlayerNames players={playersOf(players, ids)} size={big ? 34 : undefined} stacked wrap />
             <span className={classes.score}>
               {match.games.map((game, i) => (
                 <span key={i} className={classes.game}>

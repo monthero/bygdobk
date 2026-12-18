@@ -14,6 +14,12 @@
   transform: rotate(160deg);
 }
 
+.live {
+  @media (max-width: 48em) {
+    font-size: max(var(--badge-fz), var(--mantine-font-size-xs));
+  }
+}
+
 .dot {
   width: 8px;
   height: 8px;

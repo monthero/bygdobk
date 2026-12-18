@@ -36,6 +36,12 @@
   color: var(--mantine-color-brand-contrast, var(--bk-accent-ink));
   font-size: 21px;
   transform: rotate(-18deg);
+
+  @media (max-width: 23.5em) {
+    width: 34px;
+    height: 34px;
+    font-size: 19px;
+  }
 }
 
 .name {
@@ -46,6 +52,10 @@
   letter-spacing: -0.01em;
   text-overflow: ellipsis;
   white-space: nowrap;
+
+  @media (max-width: 23.5em) {
+    font-size: 19px;
+  }
 }
 
 .actions {
@@ -54,7 +64,17 @@
   align-items: center;
   gap: 8px;
 
-  @media (max-width: 26em) {
-    gap: 6px;
+  @media (max-width: $mantine-breakpoint-sm) {
+    gap: 10px;
+
+    & :global(.mantine-ActionIcon-root) {
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -5px;
+      }
+    }
   }
 }
