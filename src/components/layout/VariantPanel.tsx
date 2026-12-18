@@ -1,32 +1,14 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { CheckIcon, ColorSwatch, Group, SegmentedControl, Select, Stack, Text, Tooltip } from '@mantine/core';
+import { SegmentedControl, Select, Stack, Text } from '@mantine/core';
 import type { FC, ReactNode } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
-import {
-  Density,
-  FooterMark,
-  HeadingFont,
-  NavLayout,
-  Palette,
-  Shape,
-  Style,
-  useSettings,
-  Width,
-} from '~/stores/settings';
-import { HEADING_FONTS, PALETTE_SWATCH } from '~/theme';
+import { Density, FooterMark, HeadingFont, NavLayout, Shape, Style, useSettings, Width } from '~/stores/settings';
+import { HEADING_FONTS } from '~/theme';
 
-const PALETTE_NAMES: Record<Palette, MessageDescriptor> = {
-  [Palette.enum.fjord]: msg({ message: 'Fjord blue', comment: 'Color palette name' }),
-  [Palette.enum.club]: msg({
-    message: 'Club colors',
-    comment: 'Color palette name: the orange and black of the club logo',
-  }),
-  [Palette.enum.glacier]: msg({ message: 'Glacier', comment: 'Color palette name, a soft blue-green' }),
-  [Palette.enum.lavender]: msg({ message: 'Lavender', comment: 'Color palette name' }),
-};
+import { PalettePicker } from './PalettePicker';
 
 const SHAPE_LABELS: Record<Shape, MessageDescriptor> = {
   [Shape.enum.sharp]: msg({ message: 'Sharp', comment: 'Corner style' }),
@@ -109,9 +91,8 @@ const SegmentedField = <T extends string>({ label, labels, choices, value, onCha
 
 const VariantPanel: FC = () => {
   const { i18n } = useLingui();
-  const { palette, shape, density, navLayout, width, font, style, footerMark, set } = useSettings(
+  const { shape, density, navLayout, width, font, style, footerMark, set } = useSettings(
     useShallow((s) => ({
-      palette: s.palette,
       shape: s.shape,
       density: s.density,
       navLayout: s.navLayout,
@@ -139,24 +120,7 @@ const VariantPanel: FC = () => {
         />
       </Field>
       <Field label={<Trans>Color</Trans>}>
-        <Group gap="sm">
-          {Palette.options.map((value) => (
-            <Tooltip key={value} label={i18n._(PALETTE_NAMES[value])} withArrow>
-              <ColorSwatch
-                component="button"
-                type="button"
-                color={PALETTE_SWATCH[value]}
-                size={30}
-                aria-label={i18n._(PALETTE_NAMES[value])}
-                aria-pressed={palette === value}
-                onClick={() => set({ palette: value })}
-                style={{ color: 'var(--bk-accent-ink)', cursor: 'pointer' }}
-              >
-                {palette === value && <CheckIcon size={12} />}
-              </ColorSwatch>
-            </Tooltip>
-          ))}
-        </Group>
+        <PalettePicker />
       </Field>
       <Field label={<Trans>Heading font</Trans>}>
         <Select

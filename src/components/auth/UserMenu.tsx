@@ -4,9 +4,7 @@ import {
   Alert,
   Avatar,
   Button,
-  Divider,
   Group,
-  Indicator,
   Skeleton,
   Stack,
   Text,
@@ -16,9 +14,10 @@ import {
 import { useDisclosure } from '@mantine/hooks';
 import { useMutation } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { lazy, Suspense, useState, type FC } from 'react';
+import { lazy, Suspense, useState, type CSSProperties, type FC } from 'react';
 
 import { useMemberSystem } from '~/cms/siteData';
+import { PalettePicker } from '~/components/layout/PalettePicker';
 import { NotificationSettings } from '~/components/notifications/NotificationSettings';
 import {
   ArrowCounterClockwise,
@@ -29,21 +28,20 @@ import {
   ResponsivePanel,
   SignIn,
   SignOut,
+  type PanelVariant,
   User as UserIcon,
   UserPlus,
   Warning,
 } from '~/components/ui';
-import { useUnreadCount } from '~/notifications/queries';
-import { useFriends } from '~/shuttlekaos/social';
 import { useUi } from '~/stores/ui';
 import { getSupabase } from '~/supabase/client';
 
 import { AVATAR_IMAGE_PROPS, loadAvatarCropper } from './avatar';
 import { authErrorMessage } from './errors';
-import { useAuthReady, useIsAdmin, useProfile, useSessionEmail, useSessionUserId } from './hooks';
+import { ADMIN_LABEL, useAuthReady, useIsAdmin, useProfile, useSessionEmail, useSessionUserId } from './hooks';
 import { loadNameModal } from './name';
 import { ProfileCard } from './ProfileCard';
-import { loadFriendsModal, selectIncomingCount } from './shuttlekaos/friends';
+import { loadFriendsModal } from './shuttlekaos/friends';
 import { ShuttleKaosSection } from './shuttlekaos/ShuttleKaosSection';
 
 import classes from './UserMenu.module.css';
@@ -54,6 +52,14 @@ const FriendsModal = lazy(loadFriendsModal);
 
 const EDITOR_PARAMS = { _splat: '' };
 const PANEL_WIDTH = 340;
+const AREA_WIDTH = 330;
+
+const countAreas = (hasProfile: boolean, isAdmin: boolean) => {
+  if (!hasProfile) return 1;
+  return isAdmin ? 3 : 2;
+};
+
+const panelWidth = (areas: number) => (areas > 1 ? `min(${areas * AREA_WIDTH}px, calc(100vw - 32px))` : PANEL_WIDTH);
 
 const signOut = async () => {
   const supabase = await getSupabase();
@@ -85,13 +91,14 @@ const LoggedOut: FC<{ close: () => void }> = ({ close }) => {
 };
 
 type LoggedInProps = {
+  variant: PanelVariant;
   close: () => void;
   onPickPhoto: (file: File) => void;
   onEditName: () => void;
   onOpenFriends: () => void;
 };
 
-const LoggedIn: FC<LoggedInProps> = ({ close, onPickPhoto, onEditName, onOpenFriends }) => {
+const LoggedIn: FC<LoggedInProps> = ({ variant, close, onPickPhoto, onEditName, onOpenFriends }) => {
   const { i18n } = useLingui();
   const email = useSessionEmail();
   const profile = useProfile();
@@ -99,77 +106,85 @@ const LoggedIn: FC<LoggedInProps> = ({ close, onPickPhoto, onEditName, onOpenFri
   const logout = useMutation({ mutationFn: signOut, onSuccess: close });
   const { accountUrl, adminUrl } = useMemberSystem();
   const user = profile.data;
+  const areas = countAreas(Boolean(user), isAdmin);
 
   return (
-    <Stack gap="sm">
+    <div className={classes.areas} data-variant={variant} style={{ '--areas': areas } as CSSProperties}>
+      <section className={classes.area}>
+        {user && (
+          <ProfileCard
+            user={user}
+            onPickPhoto={(file) => {
+              close();
+              onPickPhoto(file);
+            }}
+            onEditName={() => {
+              close();
+              onEditName();
+            }}
+          />
+        )}
+        {profile.isPending && (
+          <Group gap="sm" wrap="nowrap" aria-busy>
+            <Skeleton circle height={56} />
+            <Stack gap={6} flex={1}>
+              <Skeleton height={12} width="60%" />
+              <Skeleton height={10} width="80%" />
+            </Stack>
+          </Group>
+        )}
+        {profile.isError && (
+          <>
+            <Alert color="red" variant="light" icon={<Warning />}>
+              <Trans>Logged in as {email}, but your profile didn't load.</Trans>
+            </Alert>
+            <Button
+              variant="default"
+              leftSection={<ArrowCounterClockwise />}
+              loading={profile.isFetching}
+              onClick={() => void profile.refetch()}
+            >
+              <Trans>Try again</Trans>
+            </Button>
+          </>
+        )}
+        {accountUrl && (
+          <Button
+            component="a"
+            href={accountUrl}
+            target="_blank"
+            rel="noopener"
+            variant="default"
+            leftSection={<IdentificationCard />}
+            rightSection={<ArrowUpRight />}
+            onClick={close}
+          >
+            <Trans>My membership</Trans>
+          </Button>
+        )}
+        <Group justify="space-between" wrap="nowrap" gap="sm" mih={44}>
+          <Text size="sm">
+            <Trans>Color</Trans>
+          </Text>
+          <PalettePicker />
+        </Group>
+        {user && <NotificationSettings />}
+      </section>
       {user && (
-        <ProfileCard
-          user={user}
-          onPickPhoto={(file) => {
-            close();
-            onPickPhoto(file);
-          }}
-          onEditName={() => {
-            close();
-            onEditName();
-          }}
-        />
-      )}
-      {accountUrl && (
-        <Button
-          component="a"
-          href={accountUrl}
-          target="_blank"
-          rel="noopener"
-          variant="default"
-          leftSection={<IdentificationCard />}
-          rightSection={<ArrowUpRight />}
-          onClick={close}
-        >
-          <Trans>My membership</Trans>
-        </Button>
-      )}
-      {user && (
-        <>
-          <Divider />
+        <section className={classes.area}>
           <ShuttleKaosSection
-            close={close}
             onOpenFriends={() => {
               close();
               onOpenFriends();
             }}
           />
-          <Divider />
-          <NotificationSettings />
-        </>
-      )}
-      {profile.isPending && (
-        <Group gap="sm" wrap="nowrap" aria-busy>
-          <Skeleton circle height={56} />
-          <Stack gap={6} flex={1}>
-            <Skeleton height={12} width="60%" />
-            <Skeleton height={10} width="80%" />
-          </Stack>
-        </Group>
-      )}
-      {profile.isError && (
-        <>
-          <Alert color="red" variant="light" icon={<Warning />}>
-            <Trans>Logged in as {email}, but your profile didn't load.</Trans>
-          </Alert>
-          <Button
-            variant="default"
-            leftSection={<ArrowCounterClockwise />}
-            loading={profile.isFetching}
-            onClick={() => void profile.refetch()}
-          >
-            <Trans>Try again</Trans>
-          </Button>
-        </>
+        </section>
       )}
       {isAdmin && (
-        <>
-          <Divider />
+        <section className={classes.area}>
+          <Text size="xs" fw={700} tt="uppercase" c="dimmed">
+            {i18n._(ADMIN_LABEL)}
+          </Text>
           <Button
             variant="light"
             leftSection={<PencilSimple />}
@@ -211,24 +226,25 @@ const LoggedIn: FC<LoggedInProps> = ({ close, onPickPhoto, onEditName, onOpenFri
           >
             <Trans>Board pages</Trans>
           </Button>
-        </>
+        </section>
       )}
-      <Divider />
-      {logout.isError && (
-        <Text size="sm" c="red">
-          {i18n._(authErrorMessage(logout.error))}
-        </Text>
-      )}
-      <Button
-        variant="subtle"
-        color="red"
-        leftSection={<SignOut />}
-        loading={logout.isPending}
-        onClick={() => logout.mutate()}
-      >
-        <Trans>Log out</Trans>
-      </Button>
-    </Stack>
+      <div className={classes.foot}>
+        {logout.isError && (
+          <Text size="sm" c="red">
+            {i18n._(authErrorMessage(logout.error))}
+          </Text>
+        )}
+        <Button
+          variant="subtle"
+          color="red"
+          leftSection={<SignOut />}
+          loading={logout.isPending}
+          onClick={() => logout.mutate()}
+        >
+          <Trans>Log out</Trans>
+        </Button>
+      </div>
+    </div>
   );
 };
 
@@ -238,13 +254,10 @@ export const AccountButton: FC<{ position?: FloatingPosition }> = ({ position })
   const userId = useSessionUserId();
   const email = useSessionEmail();
   const profile = useProfile();
-  const unread = useUnreadCount();
-  const friendRequests = useFriends({ select: selectIncomingCount }).data ?? 0;
-  const hasNews = unread > 0 || friendRequests > 0;
   const name = profile.data?.name;
-  const labelParts = [name ? t`Account menu for ${name}` : t`Account`];
-  if (hasNews) labelParts.push(t`something new in ShuttleKaos`);
-  const label = labelParts.join(', ');
+  const label = name ? t`Account menu for ${name}` : t`Account`;
+  const isAdmin = useIsAdmin();
+  const areas = countAreas(Boolean(userId && profile.data), isAdmin);
   const [photo, setPhoto] = useState<File | null>(null);
   const [editingName, setEditingName] = useState(false);
   const [friendsOpened, friendsModal] = useDisclosure(false);
@@ -252,7 +265,8 @@ export const AccountButton: FC<{ position?: FloatingPosition }> = ({ position })
   return (
     <>
       <ResponsivePanel
-        width={PANEL_WIDTH}
+        width={panelWidth(areas)}
+        bare={Boolean(userId)}
         title={userId ? <Trans>Your account</Trans> : <Trans>Account</Trans>}
         closeLabel={t`Close account menu`}
         position={position}
@@ -267,15 +281,14 @@ export const AccountButton: FC<{ position?: FloatingPosition }> = ({ position })
               {...props}
             >
               <VisuallyHidden>{label}</VisuallyHidden>
-              <Indicator disabled={!hasNews} size={12} offset={2} color="blue" withBorder aria-hidden>
-                <Avatar
-                  src={profile.data?.avatarUrl}
-                  name={name ?? email}
-                  color="initials"
-                  size={34}
-                  imageProps={AVATAR_IMAGE_PROPS}
-                />
-              </Indicator>
+              <Avatar
+                src={profile.data?.avatarUrl}
+                name={name ?? email}
+                color="initials"
+                size={34}
+                imageProps={AVATAR_IMAGE_PROPS}
+                aria-hidden
+              />
             </ActionIcon>
           ) : (
             <ActionIcon variant="default" size="lg" radius="md" aria-label={label} loading={!ready} {...props}>
@@ -284,9 +297,10 @@ export const AccountButton: FC<{ position?: FloatingPosition }> = ({ position })
           )
         }
       >
-        {({ close }) =>
+        {({ variant, close }) =>
           userId ? (
             <LoggedIn
+              variant={variant}
               close={close}
               onPickPhoto={setPhoto}
               onEditName={() => setEditingName(true)}

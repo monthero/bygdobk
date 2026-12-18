@@ -1,3 +1,54 @@
 .account {
   overflow: visible;
 }
+
+.areas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-sm);
+
+  &[data-variant='popover'] {
+    display: grid;
+    grid-template-columns: repeat(var(--areas), minmax(0, 1fr));
+    gap: var(--mantine-spacing-lg) 0;
+    padding: 6px 4px 2px;
+
+    & > .area {
+      grid-row: 1;
+    }
+
+    & > .area + .area {
+      margin-inline-start: 24px;
+      padding-top: 0;
+      padding-inline-start: 24px;
+      border-top: 0;
+      border-inline-start: 1px solid var(--bk-border);
+    }
+
+    & > .foot {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      align-items: flex-end;
+    }
+  }
+}
+
+.area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-sm);
+  min-width: 0;
+
+  & + & {
+    padding-top: var(--mantine-spacing-sm);
+    border-top: 1px solid var(--bk-border);
+  }
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mantine-spacing-xs);
+  padding-top: var(--mantine-spacing-sm);
+  border-top: 1px solid var(--bk-border);
+}

@@ -1,9 +1,12 @@
+import { msg } from '@lingui/core/macro';
 import { skipToken, useQuery, type UseQueryOptions } from '@tanstack/react-query';
 import { z } from 'zod';
 
 import { ENV } from '~/env';
 import { useAuth, User, type AuthState } from '~/stores/auth';
 import { getSupabase } from '~/supabase/client';
+
+export const ADMIN_LABEL = msg({ message: 'Admin', comment: 'User role: can edit the site' });
 
 const PROFILE_KEY = 'profile';
 const AUTH_SETTINGS_KEY = 'auth-settings';

@@ -57,3 +57,23 @@ body {
 .capitalize-first::first-letter {
   text-transform: uppercase;
 }
+
+:root {
+  --bk-popup-texture: linear-gradient(180deg, color-mix(in srgb, var(--bk-accent) 7%, transparent), transparent 140px);
+  --bk-popup-line: color-mix(in srgb, var(--bk-accent) 18%, var(--bk-border));
+  --bk-popup-shadow: 0 20px 50px rgb(0 0 0 / 0.35);
+}
+
+[class*='mantine-'][class*='-dropdown'] {
+  --popover-border-color: var(--bk-popup-line);
+
+  background: var(--bk-popup-texture), var(--bk-popup);
+  box-shadow: var(--bk-popup-shadow);
+}
+
+.mantine-Modal-content {
+  --mantine-color-body: var(--bk-popup);
+
+  border: 1px solid var(--bk-popup-line);
+  box-shadow: var(--bk-popup-shadow);
+}

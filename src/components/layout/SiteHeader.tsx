@@ -4,6 +4,8 @@ import { Link } from '@tanstack/react-router';
 import { memo } from 'react';
 
 import { AccountButton } from '~/components/auth';
+import { useSessionUserId } from '~/components/auth/hooks';
+import { NotificationBell } from '~/components/notifications/NotificationBell';
 import { ClubLogo } from '~/components/ui';
 import { CLUB } from '~/data/club';
 
@@ -17,9 +19,10 @@ type Props = { menuOpened: boolean; onToggleMenu: () => void; showLinks: boolean
 
 export const SiteHeader = memo<Props>(({ menuOpened, onToggleMenu, showLinks }) => {
   const { i18n, t } = useLingui();
+  const signedIn = useSessionUserId() !== undefined;
 
   return (
-    <Container className={classes.inner}>
+    <Container className={classes.inner} data-signed-in={signedIn || undefined}>
       <Link to="/" className={classes.brand}>
         <ClubLogo mark height={42} className={classes.logo} />
         <span className={classes.brandText}>
@@ -52,6 +55,7 @@ export const SiteHeader = memo<Props>(({ menuOpened, onToggleMenu, showLinks }) 
         )}
         <LanguageSwitch />
         <ThemeSwitch />
+        <NotificationBell />
         <AccountButton />
         <Burger
           opened={menuOpened}

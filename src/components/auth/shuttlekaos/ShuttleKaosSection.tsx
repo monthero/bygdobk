@@ -1,12 +1,10 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg, plural } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Anchor, Badge, Button, Group, SegmentedControl, Skeleton, Stack, Switch, Text } from '@mantine/core';
-import { Link } from '@tanstack/react-router';
+import { Badge, Button, Group, SegmentedControl, Skeleton, Stack, Switch, Text } from '@mantine/core';
 import { useId, type FC } from 'react';
 
 import { CaretRight, Users } from '~/components/ui';
-import { useUnreadCount } from '~/notifications/queries';
 import { StatsVisibility } from '~/shuttlekaos/model';
 import { shuttleKaosErrorMessage } from '~/shuttlekaos/queries';
 import { useFriends, useSetFindable, useSetVisibility, useShuttleKaosSettings } from '~/shuttlekaos/social';
@@ -38,6 +36,7 @@ const VISIBILITY_HINTS: Record<StatsVisibility, MessageDescriptor> = {
 };
 
 const SWITCH_CLASS_NAMES = { body: switchClasses.body, labelWrapper: switchClasses.label };
+const SEGMENT_CLASS_NAMES = { label: switchClasses.segment };
 
 const patchFindable = (findable: boolean) => ({ findable });
 const patchVisibility = (visibility: StatsVisibility) => ({ visibility });
@@ -80,6 +79,7 @@ const VisibilityChoice: FC<{ visibility: StatsVisibility }> = ({ visibility }) =
       <SegmentedControl
         fullWidth
         size="xs"
+        classNames={SEGMENT_CLASS_NAMES}
         aria-labelledby={labelId}
         data={StatsVisibility.options.map((value) => ({ value, label: i18n._(VISIBILITY_LABELS[value]) }))}
         value={visibility}
@@ -129,26 +129,17 @@ const FriendsRow: FC<{ onOpen: () => void }> = ({ onOpen }) => {
   );
 };
 
-type Props = { close: () => void; onOpenFriends: () => void };
+type Props = { onOpenFriends: () => void };
 
-export const ShuttleKaosSection: FC<Props> = ({ close, onOpenFriends }) => {
-  const { t } = useLingui();
+export const ShuttleKaosSection: FC<Props> = ({ onOpenFriends }) => {
   const settings = useShuttleKaosSettings();
-  const unread = useUnreadCount();
   const saved = settings.data;
 
   return (
     <Stack gap="sm">
-      <Group justify="space-between" gap="xs" wrap="nowrap">
-        <Text size="xs" fw={700} tt="uppercase" c="dimmed">
-          ShuttleKaos
-        </Text>
-        {unread > 0 && (
-          <Anchor component={Link} to="/shuttlekaos" size="xs" onClick={close}>
-            {t`${plural(unread, { one: '# new notification', other: '# new notifications' })}`}
-          </Anchor>
-        )}
-      </Group>
+      <Text size="xs" fw={700} tt="uppercase" c="dimmed">
+        ShuttleKaos
+      </Text>
       {settings.isPending && (
         <Stack gap="xs" aria-busy>
           <Skeleton height={40} />

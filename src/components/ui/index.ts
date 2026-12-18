@@ -3,6 +3,7 @@ export { PhotoBadge } from './PhotoBadge';
 export { BoardBadge } from './BoardBadge';
 export { BottomSheet } from './BottomSheet';
 export { ResponsiveModal } from './ResponsiveModal';
+export { StickyFooter } from './StickyFooter';
 export { ResponsivePanel, type PanelVariant } from './ResponsivePanel';
 export { Segmented, type SegmentedOption } from './Segmented';
 export { AddressLink } from './AddressLink';

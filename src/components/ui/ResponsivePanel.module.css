@@ -16,7 +16,11 @@
 
   &[data-variant='sheet'] {
     gap: 18px;
-    padding: 8px 20px calc(20px + env(safe-area-inset-bottom));
+    padding: 14px 20px calc(20px + env(safe-area-inset-bottom));
+
+    & :global(.mantine-Button-root) {
+      min-height: 44px;
+    }
   }
 }
 
@@ -36,4 +40,8 @@
   .panel[data-variant='sheet'] & {
     font-size: 17px;
   }
+}
+
+.close {
+  margin: -5px -12px -5px 0;
 }

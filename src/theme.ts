@@ -3,6 +3,7 @@ import {
   Card,
   Container,
   createTheme,
+  Menu,
   Tabs,
   type CSSVariablesResolver,
   type MantineColorsTuple,
@@ -216,6 +217,7 @@ export const buildTheme = ({ palette, shape, density, width, font }: ThemeOption
       Container: Container.extend({ defaultProps: { size: 'lg', fluid: width === Width.enum.full } }),
       Card: Card.extend({ classNames: { root: surfaces.card } }),
       Tabs: Tabs.extend({ classNames: { list: surfaces.tabsList } }),
+      Menu: Menu.extend({ classNames: { item: surfaces.menuItem } }),
       Avatar: Avatar.extend({ defaultProps: { allowedInitialsColors: INITIALS_COLORS } }),
     },
   });
@@ -256,6 +258,24 @@ const strongLightText = (colors: Record<string, MantineColorsTuple>) =>
     }),
   );
 
+const mix = (base: string, other: string, share: number) => `color-mix(in srgb, ${base}, ${other} ${share}%)`;
+
+const darkScale = ({ body, surface, surface2, border, text, dimmed }: (typeof DARK_NEUTRALS)[Palette]) => ({
+  '--mantine-color-dark-0': text,
+  '--mantine-color-dark-1': mix(text, dimmed, 50),
+  '--mantine-color-dark-2': dimmed,
+  '--mantine-color-dark-3': mix(dimmed, border, 45),
+  '--mantine-color-dark-4': mix(border, dimmed, 18),
+  '--mantine-color-dark-5': mix(border, dimmed, 12),
+  '--mantine-color-dark-6': surface,
+  '--mantine-color-dark-7': body,
+  '--mantine-color-dark-8': mix(body, '#000', 30),
+  '--mantine-color-dark-9': mix(body, '#000', 55),
+  '--mantine-color-default': surface2,
+  '--mantine-color-default-hover': border,
+  '--mantine-color-disabled': surface2,
+});
+
 export const bodyColor = (palette: Palette, scheme: 'light' | 'dark') =>
   scheme === 'dark' ? DARK_NEUTRALS[palette].body : LIGHT_NEUTRALS[palette].body;
 
@@ -281,6 +301,7 @@ export const cssVariablesResolver: CSSVariablesResolver = (theme) => {
       '--mantine-color-dimmed': light.dimmed,
       '--mantine-color-anchor': brand[7],
       '--bk-surface': '#ffffff',
+      '--bk-popup': '#ffffff',
       '--bk-surface-2': light.surface2,
       '--bk-border': light.border,
       '--bk-accent': brand[3],
@@ -303,11 +324,13 @@ export const cssVariablesResolver: CSSVariablesResolver = (theme) => {
     },
     dark: {
       ...softDarkLight(theme.colors),
+      ...darkScale(dark),
       '--mantine-color-body': dark.body,
       '--mantine-color-text': dark.text,
       '--mantine-color-dimmed': dark.dimmed,
       '--mantine-color-anchor': brand[3],
       '--bk-surface': dark.surface,
+      '--bk-popup': mix(dark.body, '#000', 35),
       '--bk-surface-2': dark.surface2,
       '--bk-border': dark.border,
       '--bk-accent': brand[3],

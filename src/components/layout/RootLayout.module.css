@@ -14,6 +14,13 @@
   }
 }
 
+.header {
+  --app-shell-border-color: var(--mantine-color-dark-4);
+
+  color: var(--mantine-color-text);
+  color-scheme: dark;
+}
+
 .header[data-linked] {
   transform: translateY(calc(-1 * var(--bk-header-offset, 0px)));
   transition: none;

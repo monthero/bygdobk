@@ -3,6 +3,10 @@
   align-items: center;
   gap: 24px;
   height: 100%;
+
+  @media (max-width: 23.5em) {
+    gap: 10px;
+  }
 }
 
 .brand {
@@ -37,6 +41,12 @@
   font-weight: 500;
   letter-spacing: 0.06em;
   color: var(--mantine-color-dimmed);
+
+  @media (max-width: 26em) {
+    .inner[data-signed-in] & {
+      display: none;
+    }
+  }
 }
 
 .brandName {
@@ -123,4 +133,22 @@
   gap: 8px;
   flex: none;
   margin-inline-start: auto;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    gap: 10px;
+
+    & :global(.mantine-ActionIcon-root) {
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -5px;
+      }
+    }
+  }
+
+  @media (max-width: 23.5em) {
+    gap: 6px;
+  }
 }

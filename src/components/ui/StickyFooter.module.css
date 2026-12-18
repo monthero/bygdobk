@@ -1,0 +1,18 @@
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 calc(var(--mantine-spacing-md) * -1) calc(var(--mantine-spacing-md) * -1);
+  padding: 12px var(--mantine-spacing-md) var(--mantine-spacing-md);
+  border-top: 1px solid var(--bk-border);
+  background: var(--mantine-color-body);
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    margin: 0 calc(var(--mantine-spacing-lg) * -1) calc(-20px - env(safe-area-inset-bottom));
+    padding: 12px var(--mantine-spacing-lg) calc(16px + env(safe-area-inset-bottom));
+    background: var(--bk-popup);
+  }
+}

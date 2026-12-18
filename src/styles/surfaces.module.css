@@ -31,3 +31,10 @@
     flex: none;
   }
 }
+
+.menuItem {
+  @media (max-width: $mantine-breakpoint-sm) {
+    min-height: 44px;
+    font-size: var(--mantine-font-size-md);
+  }
+}

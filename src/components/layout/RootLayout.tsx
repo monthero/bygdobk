@@ -18,6 +18,8 @@ import { useUi } from '~/stores/ui';
 import { AppKind, appForPath, INSTALLED_APP, isShuttleKaosPath } from '~/utils/apps';
 import { loadVariantFonts } from '~/utils/variantFonts';
 
+import { DarkScopeStyles } from './DarkScope';
+import { DARK_SCOPE } from './darkScopeProps';
 import { MobileMenu } from './MobileMenu';
 import { ScrollTitleBar } from './ScrollTitleBar';
 import { SiteFooter } from './SiteFooter';
@@ -81,6 +83,7 @@ export const RootLayout: FC = () => {
 
   return (
     <>
+      <DarkScopeStyles />
       <a href="#main" className={classes.skip}>
         <Trans>Skip to content</Trans>
       </a>
@@ -91,7 +94,7 @@ export const RootLayout: FC = () => {
         padding={0}
       >
         {!standalone && (
-          <AppShell.Header className={classes.header} data-linked={linked || undefined}>
+          <AppShell.Header className={classes.header} data-linked={linked || undefined} {...DARK_SCOPE}>
             {kaosApp ? <AppHeader /> : <SiteHeader menuOpened={opened} onToggleMenu={toggle} showLinks={!side} />}
           </AppShell.Header>
         )}

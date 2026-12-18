@@ -8,10 +8,9 @@ export const BottomSheet: FC<{
   onClose: () => void;
   children: ReactNode;
   maxHeight?: string;
-  handle?: boolean;
   bodyClassName?: string;
   onExited?: () => void;
-}> = ({ opened, onClose, children, maxHeight = '88dvh', handle, bodyClassName, onExited }) => {
+}> = ({ opened, onClose, children, maxHeight = '88dvh', bodyClassName, onExited }) => {
   const classNames = useMemo(() => ({ content: classes.sheet, body: bodyClassName ?? classes.body }), [bodyClassName]);
   const style = useMemo(() => ({ '--sheet-max-h': maxHeight }) as CSSProperties, [maxHeight]);
   return (
@@ -25,7 +24,6 @@ export const BottomSheet: FC<{
       classNames={classNames}
       style={style}
     >
-      {handle && <span className={classes.handle} />}
       {children}
     </Drawer>
   );

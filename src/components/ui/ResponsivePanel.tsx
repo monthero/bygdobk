@@ -15,7 +15,8 @@ type TargetProps = { onClick: () => void; 'aria-expanded': boolean; 'aria-haspop
 type Props = {
   title: ReactNode;
   closeLabel: string;
-  width?: number;
+  width?: number | string;
+  bare?: boolean;
   position?: FloatingPosition;
   renderTarget: (props: TargetProps) => ReactElement;
   children: (props: { variant: PanelVariant; close: () => void }) => ReactNode;
@@ -28,6 +29,7 @@ export const ResponsivePanel: FC<Props> = ({
   closeLabel,
   width = 300,
   position = 'bottom-end',
+  bare,
   renderTarget,
   children,
 }) => {
@@ -39,11 +41,11 @@ export const ResponsivePanel: FC<Props> = ({
     return (
       <>
         {target}
-        <BottomSheet opened={opened} onClose={close} handle>
+        <BottomSheet opened={opened} onClose={close}>
           <div className={classes.panel} data-variant="sheet">
             <div className={classes.head}>
               <span className={classes.title}>{title}</span>
-              <CloseButton aria-label={closeLabel} onClick={close} />
+              <CloseButton size={44} iconSize={20} className={classes.close} aria-label={closeLabel} onClick={close} />
             </div>
             {children({ variant: 'sheet', close })}
           </div>
@@ -66,9 +68,11 @@ export const ResponsivePanel: FC<Props> = ({
       <Popover.Target>{target}</Popover.Target>
       <Popover.Dropdown className={classes.dropdown}>
         <div className={classes.panel} data-variant="popover">
-          <div className={classes.head}>
-            <span className={classes.title}>{title}</span>
-          </div>
+          {!bare && (
+            <div className={classes.head}>
+              <span className={classes.title}>{title}</span>
+            </div>
+          )}
           {children({ variant: 'popover', close })}
         </div>
       </Popover.Dropdown>

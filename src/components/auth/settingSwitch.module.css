@@ -6,3 +6,22 @@
 .label {
   flex: 1;
 }
+
+.row {
+  align-items: center;
+  min-height: 36px;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    min-height: 44px;
+  }
+}
+
+.segment {
+  @media (max-width: $mantine-breakpoint-sm) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    font-size: var(--mantine-font-size-sm);
+  }
+}

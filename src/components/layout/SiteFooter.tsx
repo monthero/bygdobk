@@ -8,7 +8,6 @@ import { AddressLink, SocialLinks, ClubLogo } from '~/components/ui';
 import { CLUB } from '~/data/club';
 import { FooterMark, useSettings } from '~/stores/settings';
 
-import { DarkScopeStyles } from './DarkScope';
 import { DARK_SCOPE } from './darkScopeProps';
 import { ExperimentalMark } from './ExperimentalMark';
 import { InstallLook } from './install';
@@ -87,7 +86,6 @@ export const SiteFooter = memo(() => {
 
   return (
     <footer className={classes.footer} {...DARK_SCOPE}>
-      <DarkScopeStyles />
       <Decor mark={footerMark} />
       <Container size="lg" className={classes.grid}>
         <Stack gap={8} className={classes.brand}>

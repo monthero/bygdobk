@@ -1,5 +1,4 @@
 import type { MessageDescriptor } from '@lingui/core';
-import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import {
   ActionIcon,
@@ -28,8 +27,9 @@ import {
   loadAvatarCropper,
   useRemoveAvatar,
 } from './avatar';
+import { ADMIN_LABEL } from './hooks';
 
-const ADMIN_LABEL = msg({ message: 'Admin', comment: 'User role: can edit the site' });
+import touch from '~/styles/touch.module.css';
 
 const CAMERA_BADGE = <Camera width={14} height={14} />;
 const OVERLAY_LOADER = { size: 'sm' } as const;
@@ -99,6 +99,7 @@ export const ProfileCard: FC<Props> = ({ user, onPickPhoto, onEditName }) => {
                     color="gray"
                     size="sm"
                     radius="xl"
+                    className={touch.target}
                     aria-label={t`Edit your name`}
                     onClick={onEditName}
                   >

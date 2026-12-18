@@ -6,6 +6,7 @@ import { RouterProvider, useRouterState } from '@tanstack/react-router';
 import { useMemo, type FC } from 'react';
 
 import { queryClient } from './cms/queryClient';
+import { useIsMobile } from './hooks/useIsMobile';
 import { useResolvedColorScheme } from './hooks/useResolvedColorScheme';
 import { useThemeColorMeta } from './hooks/useThemeColorMeta';
 import { router } from './router';
@@ -18,6 +19,7 @@ export const App: FC = () => {
   const kaos = useRouterState({ router, select: selectIsShuttleKaos });
   const { palette, shape, density, width, font } = useDesign(kaos);
   const colorScheme = useResolvedColorScheme();
+  const mobile = useIsMobile();
   useThemeColorMeta(palette, colorScheme);
   const theme = useMemo(
     () => buildTheme({ palette, shape, density, width, font }),
@@ -26,7 +28,7 @@ export const App: FC = () => {
 
   return (
     <MantineProvider theme={theme} forceColorScheme={colorScheme} cssVariablesResolver={cssVariablesResolver}>
-      <Notifications position="bottom-center" limit={3} />
+      <Notifications position={mobile ? 'top-center' : 'bottom-center'} limit={3} />
       <QueryClientProvider client={queryClient}>
         <RouterProvider router={router} />
       </QueryClientProvider>
