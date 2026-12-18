@@ -12,11 +12,14 @@ import {
   type Locale,
 } from '../src/i18n/locales.js';
 import { imageBuilder, sanityQuery } from './_sanity.js';
+import { SHUTTLEKAOS_IMAGE_PATH, shuttleKaosPreview } from './_shuttlekaos.js';
 
 const IMAGE_WIDTH = 1200;
 const IMAGE_HEIGHT = 630;
 const DEFAULT_IMAGE_PATH = '/og-image.jpg';
 const DETAIL_PATH = /^\/(nyheter|arrangementer)\/([^/]+)$/;
+const CACHE = 'public, s-maxage=600, stale-while-revalidate=86400';
+const LIVE_CACHE = 'public, s-maxage=120';
 
 const NEWS_GROQ = `*[_type == "newsPost" && slug.current == $slug][0] { ${localized('title', 'summary')}, banner }`;
 const EVENT_GROQ = `*[_type == "event" && kind in $kinds && slug.current == $slug][0] { ${localized('title', 'description')} }`;
@@ -99,6 +102,7 @@ export const GET = async (request: Request) => {
   const { origin, searchParams } = new URL(request.url);
   const path = searchParams.get('path') ?? '/';
   const locale = localeInPath(path) ?? DEFAULT_LOCALE;
+  const bare = stripLocale(path);
   const image = `${origin}${DEFAULT_IMAGE_PATH}`;
   const fallback: Preview = {
     title: SITE_NAME,
@@ -106,11 +110,14 @@ export const GET = async (request: Request) => {
     image,
     type: 'website',
   };
-  const preview = (await detailPreview(stripLocale(path), locale, image).catch(() => null)) ?? fallback;
+  const kaos = await shuttleKaosPreview(bare, locale);
+  const preview: Preview = kaos
+    ? { ...kaos, image: `${origin}${SHUTTLEKAOS_IMAGE_PATH}`, type: 'website' }
+    : ((await detailPreview(bare, locale, image).catch(() => null)) ?? fallback);
   return new Response(page(preview, locale, `${origin}${path}`), {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=86400',
+      'Cache-Control': kaos ? LIVE_CACHE : CACHE,
     },
   });
 };
