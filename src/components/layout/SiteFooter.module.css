@@ -135,6 +135,18 @@
   }
 }
 
+.wordmarkDotted {
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 150%);
+
+  & text {
+    stroke: none;
+  }
+}
+
+.dot {
+  fill: color-mix(in srgb, var(--bk-accent) 60%, transparent);
+}
+
 .logo {
   color: var(--bk-logo);
   margin-bottom: 8px;

@@ -1037,6 +1037,11 @@ msgstr "Bäst: <0/>"
 msgid "Big name"
 msgstr "Stort namn"
 
+#. Footer decoration: the club name in huge letters made of small dots
+#: src/components/layout/VariantPanel.tsx
+msgid "Big name, dotted"
+msgstr "Stort namn, prickat"
+
 #. Badge: this person is on the club board
 #: src/components/ui/BoardBadge.tsx
 msgid "Board"

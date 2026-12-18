@@ -28,7 +28,7 @@ export type Width = z.infer<typeof Width>;
 export const Style = z.enum(['classic', 'court', 'flight']);
 export type Style = z.infer<typeof Style>;
 
-export const FooterMark = z.enum(['crop', 'gradient', 'dots', 'wordmark', 'outline', 'none']);
+export const FooterMark = z.enum(['crop', 'gradient', 'dots', 'wordmark', 'wordmarkDots', 'outline', 'none']);
 export type FooterMark = z.infer<typeof FooterMark>;
 
 export const HeadingFont = z.enum([

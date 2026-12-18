@@ -51,6 +51,10 @@ const FOOTER_MARK_LABELS: Record<FooterMark, MessageDescriptor> = {
     message: 'Big name',
     comment: 'Footer decoration: the club name in huge faded letters',
   }),
+  [FooterMark.enum.wordmarkDots]: msg({
+    message: 'Big name, dotted',
+    comment: 'Footer decoration: the club name in huge letters made of small dots',
+  }),
   [FooterMark.enum.outline]: msg({ message: 'Outline', comment: 'Footer decoration: club logo drawn as thin lines' }),
   [FooterMark.enum.none]: msg({ message: 'None', comment: 'Footer decoration: nothing' }),
 };

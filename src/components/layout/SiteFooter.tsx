@@ -21,6 +21,15 @@ const WORDMARK = (CLUB.name.split(' ').at(0) ?? '').toLocaleUpperCase('nb');
 
 const WORDMARK_VISIBLE = 0.66;
 
+const WORDMARKS: ReadonlySet<FooterMark> = new Set([FooterMark.enum.wordmark, FooterMark.enum.wordmarkDots]);
+
+const DOTS_ID = 'bk-wordmark-dots';
+const DOTS_FILL = { fill: `url(#${DOTS_ID})` };
+const DOT_PITCH = 7;
+const DOT_RADIUS = 1.4;
+const DOT_PITCH_MIN = 4;
+const DOT_PITCH_PER_WIDTH = 0.0065;
+
 const fitToInk = (svg: SVGSVGElement, text: SVGTextElement) => {
   const context = document.createElement('canvas').getContext('2d');
   if (!context) return;
@@ -34,34 +43,65 @@ const fitToInk = (svg: SVGSVGElement, text: SVGTextElement) => {
   svg.setAttribute('viewBox', `${left} ${top} ${width} ${height * WORDMARK_VISIBLE}`);
 };
 
-const FittedWordmark: FC = () => {
+// dots keep their size on screen on wide pages and only shrink once the letters get small
+const sizeDots = (svg: SVGSVGElement, pattern: SVGPatternElement) => {
+  const { width } = svg.getBoundingClientRect();
+  if (width <= 0) return;
+  const pitch = Math.min(DOT_PITCH, Math.max(DOT_PITCH_MIN, width * DOT_PITCH_PER_WIDTH));
+  pattern.setAttribute('patternTransform', `scale(${(svg.viewBox.baseVal.width * pitch) / (width * DOT_PITCH)})`);
+};
+
+const FittedWordmark: FC<{ dotted: boolean }> = ({ dotted }) => {
   const svgRef = useRef<SVGSVGElement>(null);
   const textRef = useRef<SVGTextElement>(null);
+  const patternRef = useRef<SVGPatternElement>(null);
 
   useLayoutEffect(() => {
+    const svg = svgRef.current;
+    const text = textRef.current;
+    if (!svg || !text) return;
     let live = true;
+    const size = () => {
+      if (patternRef.current) sizeDots(svg, patternRef.current);
+    };
     const fit = () => {
-      if (live && svgRef.current && textRef.current) fitToInk(svgRef.current, textRef.current);
+      if (!live) return;
+      fitToInk(svg, text);
+      size();
     };
     fit();
     void document.fonts.ready.then(fit);
+    const observer = new ResizeObserver(size);
+    observer.observe(svg);
     return () => {
       live = false;
+      observer.disconnect();
     };
-  }, []);
+  }, [dotted]);
 
   return (
     <Container size="lg" className={classes.wordmarkBox} aria-hidden>
-      <svg ref={svgRef} viewBox="0 -170 1000 116" className={classes.wordmark}>
-        <text ref={textRef}>{WORDMARK}</text>
+      <svg
+        ref={svgRef}
+        viewBox="0 -170 1000 116"
+        className={dotted ? `${classes.wordmark} ${classes.wordmarkDotted}` : classes.wordmark}
+      >
+        {dotted && (
+          <pattern id={DOTS_ID} ref={patternRef} width={DOT_PITCH} height={DOT_PITCH} patternUnits="userSpaceOnUse">
+            <circle cx={DOT_PITCH * 0.5} cy={DOT_PITCH * 0.5} r={DOT_RADIUS} className={classes.dot} />
+          </pattern>
+        )}
+        <text ref={textRef} style={dotted ? DOTS_FILL : undefined}>
+          {WORDMARK}
+        </text>
       </svg>
     </Container>
   );
 };
 
-const Wordmark: FC = () => {
+const Wordmark: FC<{ dotted: boolean }> = ({ dotted }) => {
   const font = useSettings((s) => s.font);
-  return <FittedWordmark key={font} />;
+  return <FittedWordmark key={font} dotted={dotted} />;
 };
 
 const Decor: FC<{ mark: FooterMark }> = ({ mark }) => {
@@ -71,6 +111,7 @@ const Decor: FC<{ mark: FooterMark }> = ({ mark }) => {
     case FooterMark.enum.outline:
       return <ClubLogo mark height={420} className={classes.outline} />;
     case FooterMark.enum.wordmark:
+    case FooterMark.enum.wordmarkDots:
       return null;
     default:
       return <div className={`${classes.shuttle} ${classes[mark]}`} aria-hidden />;
@@ -156,7 +197,7 @@ export const SiteFooter = memo(() => {
           </Anchor>
         </Stack>
       </Container>
-      {footerMark === FooterMark.enum.wordmark && <Wordmark />}
+      {WORDMARKS.has(footerMark) && <Wordmark dotted={footerMark === FooterMark.enum.wordmarkDots} />}
     </footer>
   );
 });
