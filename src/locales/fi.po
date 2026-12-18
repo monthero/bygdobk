@@ -16,6 +16,13 @@ msgstr "”Haluamme, että mahdollisimman moni nauttii sulkapallosta!”"
 msgid "{0, plural, one {# admin} other {# admins}}"
 msgstr "{0, plural, one {# ylläpitäjä} other {# ylläpitäjää}}"
 
+#. placeholder {0}: session.matchCount
+#. placeholder {0}: shown.matches
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+#: src/pages/shuttlekaos/home/PlayPage.tsx
+msgid "{0, plural, one {# match} other {# matches}}"
+msgstr "{0, plural, one {# ottelu} other {# ottelua}}"
+
 #. placeholder {0}: Math.max(MIN_RANKED_MATCHES - matches, 1)
 #: src/pages/shuttlekaos/profile/RatingTile.tsx
 msgid "{0, plural, one {# more match to get a rating} other {# more matches to get a rating}}"
@@ -25,6 +32,11 @@ msgstr "{0, plural, one {Vielä # ottelu, niin saat vahvuusluvun} other {Vielä 
 #: src/pages/board/halls/HallList.tsx
 msgid "{0, plural, one {# open report} other {# open reports}}"
 msgstr "{0, plural, one {# avoin ilmoitus} other {# avointa ilmoitusta}}"
+
+#. placeholder {0}: session.playerCount
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "{0, plural, one {# player} other {# players}}"
+msgstr "{0, plural, one {# pelaaja} other {# pelaajaa}}"
 
 #. placeholder {0}: hits.length
 #: src/pages/news/NewsPage.tsx
@@ -40,6 +52,11 @@ msgstr "{0, plural, one {# julkaisu} other {# julkaisua}}"
 #: src/pages/shuttlekaos/SettingsSummary.tsx
 msgid "{0, plural, one {# round} other {# rounds}}, about {perRound} each"
 msgstr "{0, plural, one {# kierros} other {# kierrosta}}, noin {perRound} kukin"
+
+#. placeholder {0}: shown.sessions
+#: src/pages/shuttlekaos/home/PlayPage.tsx
+msgid "{0, plural, one {# session} other {# sessions}}"
+msgstr "{0, plural, one {# sessio} other {# sessiota}}"
 
 #. placeholder {0}: hall.upcomingSessions
 #: src/pages/board/halls/HallList.tsx
@@ -175,6 +192,10 @@ msgstr "{incoming, plural, one {# kaveripyyntö} other {# kaveripyyntöä}}"
 #: src/pages/shuttlekaos/RoundReview.tsx
 msgid "{left, plural, one {# court still needs a score.} other {# courts still need a score.}}"
 msgstr "{left, plural, one {# kentältä puuttuu vielä tulos.} other {# kentältä puuttuu vielä tulos.}}"
+
+#: src/pages/shuttlekaos/PublicSessions.tsx
+msgid "{left, plural, one {# spot left} other {# spots left}}"
+msgstr "{left, plural, one {# paikka jäljellä} other {# paikkaa jäljellä}}"
 
 #. Under a player's rating: ranked matches played and won this year
 #: src/pages/shuttlekaos/profile/RatingTile.tsx
@@ -315,6 +336,16 @@ msgstr "{rounds, plural, one {# kierros} other {# kierrosta}}"
 msgid "{sessions, plural, one {# session played} other {# sessions played}}"
 msgstr "{sessions, plural, one {# sessio pelattu} other {# sessiota pelattu}}"
 
+#. Activity line on the ShuttleKaos home, e.g. 12 sessions and 86 matches played in the last 30 days
+#: src/pages/shuttlekaos/home/PlayPage.tsx
+msgid "{sessions} and {matches} played in the last 30 days"
+msgstr "{sessions} ja {matches} pelattu viimeisten 30 päivän aikana"
+
+#. Activity line on the ShuttleKaos home, e.g. 3 sessions and 20 matches played so far
+#: src/pages/shuttlekaos/home/PlayPage.tsx
+msgid "{sessions} and {matches} played so far"
+msgstr "{sessions} ja {matches} pelattu tähän mennessä"
+
 #: src/pages/shuttlekaos/profile/PlayerPage.tsx
 msgid "{shortName} keeps their stats private."
 msgstr "{shortName} pitää tilastonsa yksityisinä."
@@ -369,10 +400,6 @@ msgstr "{title} on peruttu"
 #: src/pages/shuttlekaos/PlayerPicker.tsx
 msgid "{trimmed} is already playing."
 msgstr "{trimmed} on jo mukana."
-
-#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
-msgid "{unread, plural, one {# new notification} other {# new notifications}}"
-msgstr "{unread, plural, one {# uusi ilmoitus} other {# uutta ilmoitusta}}"
 
 #: src/components/notifications/NotificationBell.tsx
 msgid "{unread, plural, one {Notifications, # unread} other {Notifications, # unread}}"
@@ -778,7 +805,7 @@ msgid "Added. You can use it now; others see it once the club approves it."
 msgstr "Lisätty. Voit käyttää sitä heti. Muut näkevät sen, kun seura on hyväksynyt sen."
 
 #. User role: can edit the site
-#: src/components/auth/ProfileCard.tsx
+#: src/components/auth/hooks.ts
 msgid "Admin"
 msgstr "Ylläpitäjä"
 
@@ -1045,6 +1072,8 @@ msgstr "BWF:n standardi: 15 (21 ennen vuotta 2027)"
 #. Who organizes a session
 #. Who organizes a session
 #. Who organizes a session
+#. Who organizes a session
+#: src/pages/shuttlekaos/home/PastSessions.tsx
 #: src/pages/shuttlekaos/home/SessionCards.tsx
 #: src/pages/shuttlekaos/PublicSessions.tsx
 msgid "By {organizer}"
@@ -1294,7 +1323,7 @@ msgid "Club accounts. Pick one to link it."
 msgstr "Seuran tilit. Linkitä tili valitsemalla se."
 
 #. Color palette name: the orange and black of the club logo
-#: src/components/layout/VariantPanel.tsx
+#: src/components/layout/PalettePicker.tsx
 msgid "Club colors"
 msgstr "Seuran värit"
 
@@ -1314,6 +1343,7 @@ msgstr "Valmennettuja harjoituksia lapsille ja nuorille"
 msgid "Code looks right"
 msgstr "Koodi näyttää oikealta"
 
+#: src/components/auth/UserMenu.tsx
 #: src/components/layout/VariantPanel.tsx
 msgid "Color"
 msgstr "Väri"
@@ -1426,6 +1456,10 @@ msgstr "Sijaintiasi ei löytynyt. Yritä uudelleen."
 #: src/pages/shuttlekaos/PublicSessions.tsx
 msgid "Couldn't load open sessions"
 msgstr "Avoimia sessioita ei voitu ladata"
+
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "Couldn't load past sessions"
+msgstr "Aiempia sessioita ei voitu ladata"
 
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Couldn't load that session"
@@ -2054,7 +2088,7 @@ msgid "Fixed pairs"
 msgstr "Kiinteät parit"
 
 #. Color palette name
-#: src/components/layout/VariantPanel.tsx
+#: src/components/layout/PalettePicker.tsx
 msgid "Fjord blue"
 msgstr "Vuononsininen"
 
@@ -2119,6 +2153,11 @@ msgstr "Kaveripyynnöt"
 #: src/pages/shuttlekaos/rankings/levels.ts
 msgid "Friends"
 msgstr "Kaverit"
+
+#. Read before the names of your friends who are in a session
+#: src/pages/shuttlekaos/home/SessionPeople.tsx
+msgid "Friends here:"
+msgstr "Kavereita mukana:"
 
 #: src/pages/shuttlekaos/home/AboutPage.tsx
 msgid "From one club to all of them"
@@ -2194,7 +2233,7 @@ msgid "Give the hall a name."
 msgstr "Anna hallille nimi."
 
 #. Color palette name, a soft blue-green
-#: src/components/layout/VariantPanel.tsx
+#: src/components/layout/PalettePicker.tsx
 msgid "Glacier"
 msgstr "Jäätikkö"
 
@@ -2528,7 +2567,7 @@ msgid "Latest"
 msgstr "Uusimmat"
 
 #. Color palette name
-#: src/components/layout/VariantPanel.tsx
+#: src/components/layout/PalettePicker.tsx
 msgid "Lavender"
 msgstr "Laventeli"
 
@@ -2612,6 +2651,10 @@ msgstr "Linkki kopioitu"
 #: src/pages/shuttlekaos/useShareSession.ts
 msgid "Link copied. Anyone with it can follow along."
 msgstr "Linkki kopioitu. Kuka tahansa linkin saanut voi seurata."
+
+#: src/pages/shuttlekaos/useShareSession.ts
+msgid "Link copied. Anyone with it can see the results."
+msgstr "Linkki kopioitu. Kuka tahansa linkin saanut voi nähdä tulokset."
 
 #: src/pages/shuttlekaos/LinkPlayers.tsx
 msgid "Link my account"
@@ -3106,6 +3149,10 @@ msgstr "Ei vielä rankingeja"
 msgid "No score"
 msgstr "Ei tulosta"
 
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "No sessions played here yet."
+msgstr "Täällä ei ole vielä pelattu sessioita."
+
 #: src/pages/events/EventPage.tsx
 msgid "No shifts listed yet. Tell the board you can help."
 msgstr "Vuoroja ei ole vielä listattu. Kerro hallitukselle, että voit auttaa."
@@ -3305,6 +3352,11 @@ msgstr "Kerran"
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "One game"
 msgstr "Yksi erä"
+
+#. Filter chip while the hall name is loading
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "One hall"
+msgstr "Yksi halli"
 
 #: src/pages/shuttlekaos/Stepper.tsx
 msgid "One less: {label}"
@@ -3689,9 +3741,22 @@ msgctxt "ShuttleKaos: play games"
 msgid "Play"
 msgstr "Pelaa"
 
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "Play {title} again with the same setup"
+msgstr "Pelaa {title} uudelleen samoilla asetuksilla"
+
 #: src/pages/shuttlekaos/labels.ts
 msgid "Play a set number of rallies. Every point counts."
 msgstr "Pelatkaa sovittu määrä ralleja. Jokainen piste lasketaan."
+
+#. Table heading for the Play again button
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "Play again"
+msgstr "Pelaa uudelleen"
+
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "Play again with the same setup"
+msgstr "Pelaa uudelleen samoilla asetuksilla"
 
 #: src/pages/shuttlekaos/SettingsSummary.tsx
 msgid "Play as long as you like."
@@ -3842,6 +3907,8 @@ msgstr "Tulosta vuorolista"
 #: src/components/layout/SiteFooter.tsx
 #: src/pages/board/visitors/pageNames.ts
 #: src/pages/privacy/PrivacyPage.tsx
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+#: src/pages/shuttlekaos/home/HomeShell.tsx
 msgid "Privacy"
 msgstr "Tietosuoja"
 
@@ -3960,6 +4027,11 @@ msgstr "Valmiina kaaokseen?"
 #: src/pages/board/halls/HallDialogs.tsx
 msgid "Reason"
 msgstr "Syy"
+
+#. Heading for public sessions that are over, newest first
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "Recently played"
+msgstr "Viimeksi pelatut"
 
 #. Rankings level: one region, picked in the list next to it
 #: src/pages/shuttlekaos/rankings/RankingsPage.tsx
@@ -4128,6 +4200,7 @@ msgid "Report a concern"
 msgstr "Ilmoita huolesta"
 
 #: src/pages/shuttlekaos/halls/ReportHall.tsx
+#: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Report this hall"
 msgstr "Ilmoita tästä hallista"
 
@@ -4209,6 +4282,11 @@ msgstr "Kierros {number} · Kenttä {court}"
 #: src/pages/shuttlekaos/RoundBrowser.tsx
 msgid "Round {previous}"
 msgstr "Kierros {previous}"
+
+#. Which round a live session is on, e.g. Round 3
+#: src/pages/shuttlekaos/PublicSessions.tsx
+msgid "Round {round}"
+msgstr "Kierros {round}"
 
 #. Card for a round the chosen player sat out, e.g. Round 2 · Resting
 #: src/pages/shuttlekaos/MatchGrid.tsx
@@ -4463,6 +4541,13 @@ msgstr "Session asetukset"
 msgid "Sessions"
 msgstr "Sessiot"
 
+#. Link from a hall's photos to the list of sessions played at that hall
+#. Link from a hall's photos to the list of sessions played at that hall
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+#: src/pages/shuttlekaos/SessionMenu.tsx
+msgid "Sessions at this hall"
+msgstr "Sessiot tässä hallissa"
+
 #: src/pages/shuttlekaos/LocationPicker.tsx
 msgid "Set location"
 msgstr "Valitse paikka"
@@ -4507,10 +4592,13 @@ msgstr "Jaa linkki"
 msgid "Share the code or QR"
 msgstr "Jaa koodi tai QR"
 
-#: src/pages/shuttlekaos/SessionMenu.tsx
-#: src/pages/shuttlekaos/ShareButton.tsx
+#: src/pages/shuttlekaos/useShareSession.ts
 msgid "Share the live scores"
 msgstr "Jaa livetulokset"
+
+#: src/pages/shuttlekaos/useShareSession.ts
+msgid "Share the results"
+msgstr "Jaa tulokset"
 
 #: src/pages/shuttlekaos/Podium.tsx
 msgid "Shared win"
@@ -4542,6 +4630,14 @@ msgstr "Näytä kaikki tapahtumat"
 msgid "Show all news"
 msgstr "Näytä kaikki uutiset"
 
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "Show past sessions at all halls"
+msgstr "Näytä aiemmat sessiot kaikissa halleissa"
+
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "Show past sessions at all halls, not only {hallName}"
+msgstr "Näytä aiemmat sessiot kaikissa halleissa, ei vain: {hallName}"
+
 #. placeholder {0}: index + 1
 #: src/pages/shuttlekaos/halls/HallPhotos.tsx
 msgid "Show photo {0}"
@@ -4550,6 +4646,11 @@ msgstr "Näytä kuva {0}"
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Show QR code"
 msgstr "Näytä QR-koodi"
+
+#. placeholder {0}: place.name
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "Show sessions at {0}"
+msgstr "Näytä sessiot: {0}"
 
 #: src/pages/board/visitors/ViewsChart.tsx
 msgid "Show the numbers"
@@ -4689,10 +4790,6 @@ msgstr "Jokin tässä sessiossa ei täsmää."
 msgid "Something missing?"
 msgstr "Puuttuuko jotain?"
 
-#: src/components/auth/UserMenu.tsx
-msgid "something new in ShuttleKaos"
-msgstr "uutta ShuttleKaosissa"
-
 #: src/components/auth/errors.ts
 #: src/pages/board/LoadError.tsx
 msgid "Something went wrong. Try again."
@@ -4730,6 +4827,11 @@ msgstr "Aloita"
 msgctxt "table heading"
 msgid "Start"
 msgstr "Alku"
+
+#. Choice after tapping New session: set everything up from the beginning
+#: src/pages/shuttlekaos/NewSessionButton.tsx
+msgid "Start from scratch"
+msgstr "Aloita tyhjästä"
 
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Start now"
@@ -5684,9 +5786,16 @@ msgid "Width"
 msgstr "Leveys"
 
 #. Heading above the session winner
+#. Table heading: who won the session
+#: src/pages/shuttlekaos/home/PastSessions.tsx
 #: src/pages/shuttlekaos/Podium.tsx
 msgid "Winner"
 msgstr "Voittaja"
+
+#. Read before the name of the player who won a session
+#: src/pages/shuttlekaos/home/SessionPeople.tsx
+msgid "Winner:"
+msgstr "Voittaja:"
 
 #. Stats tile: sessions the player finished first
 #: src/pages/shuttlekaos/MyStats.tsx

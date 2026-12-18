@@ -16,6 +16,13 @@ msgstr "“We want as many people as possible to enjoy playing badminton!”"
 msgid "{0, plural, one {# admin} other {# admins}}"
 msgstr "{0, plural, one {# admin} other {# admins}}"
 
+#. placeholder {0}: session.matchCount
+#. placeholder {0}: shown.matches
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+#: src/pages/shuttlekaos/home/PlayPage.tsx
+msgid "{0, plural, one {# match} other {# matches}}"
+msgstr "{0, plural, one {# match} other {# matches}}"
+
 #. placeholder {0}: Math.max(MIN_RANKED_MATCHES - matches, 1)
 #: src/pages/shuttlekaos/profile/RatingTile.tsx
 msgid "{0, plural, one {# more match to get a rating} other {# more matches to get a rating}}"
@@ -25,6 +32,11 @@ msgstr "{0, plural, one {# more match to get a rating} other {# more matches to 
 #: src/pages/board/halls/HallList.tsx
 msgid "{0, plural, one {# open report} other {# open reports}}"
 msgstr "{0, plural, one {# open report} other {# open reports}}"
+
+#. placeholder {0}: session.playerCount
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "{0, plural, one {# player} other {# players}}"
+msgstr "{0, plural, one {# player} other {# players}}"
 
 #. placeholder {0}: hits.length
 #: src/pages/news/NewsPage.tsx
@@ -40,6 +52,11 @@ msgstr "{0, plural, one {# post} other {# posts}}"
 #: src/pages/shuttlekaos/SettingsSummary.tsx
 msgid "{0, plural, one {# round} other {# rounds}}, about {perRound} each"
 msgstr "{0, plural, one {# round} other {# rounds}}, about {perRound} each"
+
+#. placeholder {0}: shown.sessions
+#: src/pages/shuttlekaos/home/PlayPage.tsx
+msgid "{0, plural, one {# session} other {# sessions}}"
+msgstr "{0, plural, one {# session} other {# sessions}}"
 
 #. placeholder {0}: hall.upcomingSessions
 #: src/pages/board/halls/HallList.tsx
@@ -175,6 +192,10 @@ msgstr "{incoming, plural, one {# friend request} other {# friend requests}}"
 #: src/pages/shuttlekaos/RoundReview.tsx
 msgid "{left, plural, one {# court still needs a score.} other {# courts still need a score.}}"
 msgstr "{left, plural, one {# court still needs a score.} other {# courts still need a score.}}"
+
+#: src/pages/shuttlekaos/PublicSessions.tsx
+msgid "{left, plural, one {# spot left} other {# spots left}}"
+msgstr "{left, plural, one {# spot left} other {# spots left}}"
 
 #. Under a player's rating: ranked matches played and won this year
 #: src/pages/shuttlekaos/profile/RatingTile.tsx
@@ -315,6 +336,16 @@ msgstr "{rounds, plural, one {# round} other {# rounds}}"
 msgid "{sessions, plural, one {# session played} other {# sessions played}}"
 msgstr "{sessions, plural, one {# session played} other {# sessions played}}"
 
+#. Activity line on the ShuttleKaos home, e.g. 12 sessions and 86 matches played in the last 30 days
+#: src/pages/shuttlekaos/home/PlayPage.tsx
+msgid "{sessions} and {matches} played in the last 30 days"
+msgstr "{sessions} and {matches} played in the last 30 days"
+
+#. Activity line on the ShuttleKaos home, e.g. 3 sessions and 20 matches played so far
+#: src/pages/shuttlekaos/home/PlayPage.tsx
+msgid "{sessions} and {matches} played so far"
+msgstr "{sessions} and {matches} played so far"
+
 #: src/pages/shuttlekaos/profile/PlayerPage.tsx
 msgid "{shortName} keeps their stats private."
 msgstr "{shortName} keeps their stats private."
@@ -369,10 +400,6 @@ msgstr "{title} was canceled"
 #: src/pages/shuttlekaos/PlayerPicker.tsx
 msgid "{trimmed} is already playing."
 msgstr "{trimmed} is already playing."
-
-#: src/components/auth/shuttlekaos/ShuttleKaosSection.tsx
-msgid "{unread, plural, one {# new notification} other {# new notifications}}"
-msgstr "{unread, plural, one {# new notification} other {# new notifications}}"
 
 #: src/components/notifications/NotificationBell.tsx
 msgid "{unread, plural, one {Notifications, # unread} other {Notifications, # unread}}"
@@ -778,7 +805,7 @@ msgid "Added. You can use it now; others see it once the club approves it."
 msgstr "Added. You can use it now; others see it once the club approves it."
 
 #. User role: can edit the site
-#: src/components/auth/ProfileCard.tsx
+#: src/components/auth/hooks.ts
 msgid "Admin"
 msgstr "Admin"
 
@@ -1045,6 +1072,8 @@ msgstr "BWF standard: 15 (21 before 2027)"
 #. Who organizes a session
 #. Who organizes a session
 #. Who organizes a session
+#. Who organizes a session
+#: src/pages/shuttlekaos/home/PastSessions.tsx
 #: src/pages/shuttlekaos/home/SessionCards.tsx
 #: src/pages/shuttlekaos/PublicSessions.tsx
 msgid "By {organizer}"
@@ -1294,7 +1323,7 @@ msgid "Club accounts. Pick one to link it."
 msgstr "Club accounts. Pick one to link it."
 
 #. Color palette name: the orange and black of the club logo
-#: src/components/layout/VariantPanel.tsx
+#: src/components/layout/PalettePicker.tsx
 msgid "Club colors"
 msgstr "Club colors"
 
@@ -1314,6 +1343,7 @@ msgstr "Coached training for kids and teens"
 msgid "Code looks right"
 msgstr "Code looks right"
 
+#: src/components/auth/UserMenu.tsx
 #: src/components/layout/VariantPanel.tsx
 msgid "Color"
 msgstr "Color"
@@ -1426,6 +1456,10 @@ msgstr "Couldn't find where you are. Try again."
 #: src/pages/shuttlekaos/PublicSessions.tsx
 msgid "Couldn't load open sessions"
 msgstr "Couldn't load open sessions"
+
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "Couldn't load past sessions"
+msgstr "Couldn't load past sessions"
 
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Couldn't load that session"
@@ -2054,7 +2088,7 @@ msgid "Fixed pairs"
 msgstr "Fixed pairs"
 
 #. Color palette name
-#: src/components/layout/VariantPanel.tsx
+#: src/components/layout/PalettePicker.tsx
 msgid "Fjord blue"
 msgstr "Fjord blue"
 
@@ -2119,6 +2153,11 @@ msgstr "Friend requests"
 #: src/pages/shuttlekaos/rankings/levels.ts
 msgid "Friends"
 msgstr "Friends"
+
+#. Read before the names of your friends who are in a session
+#: src/pages/shuttlekaos/home/SessionPeople.tsx
+msgid "Friends here:"
+msgstr "Friends here:"
 
 #: src/pages/shuttlekaos/home/AboutPage.tsx
 msgid "From one club to all of them"
@@ -2194,7 +2233,7 @@ msgid "Give the hall a name."
 msgstr "Give the hall a name."
 
 #. Color palette name, a soft blue-green
-#: src/components/layout/VariantPanel.tsx
+#: src/components/layout/PalettePicker.tsx
 msgid "Glacier"
 msgstr "Glacier"
 
@@ -2528,7 +2567,7 @@ msgid "Latest"
 msgstr "Latest"
 
 #. Color palette name
-#: src/components/layout/VariantPanel.tsx
+#: src/components/layout/PalettePicker.tsx
 msgid "Lavender"
 msgstr "Lavender"
 
@@ -2612,6 +2651,10 @@ msgstr "Link copied"
 #: src/pages/shuttlekaos/useShareSession.ts
 msgid "Link copied. Anyone with it can follow along."
 msgstr "Link copied. Anyone with it can follow along."
+
+#: src/pages/shuttlekaos/useShareSession.ts
+msgid "Link copied. Anyone with it can see the results."
+msgstr "Link copied. Anyone with it can see the results."
 
 #: src/pages/shuttlekaos/LinkPlayers.tsx
 msgid "Link my account"
@@ -3106,6 +3149,10 @@ msgstr "No rankings yet"
 msgid "No score"
 msgstr "No score"
 
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "No sessions played here yet."
+msgstr "No sessions played here yet."
+
 #: src/pages/events/EventPage.tsx
 msgid "No shifts listed yet. Tell the board you can help."
 msgstr "No shifts listed yet. Tell the board you can help."
@@ -3305,6 +3352,11 @@ msgstr "Once"
 #: src/pages/shuttlekaos/SettingsForm.tsx
 msgid "One game"
 msgstr "One game"
+
+#. Filter chip while the hall name is loading
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "One hall"
+msgstr "One hall"
 
 #: src/pages/shuttlekaos/Stepper.tsx
 msgid "One less: {label}"
@@ -3689,9 +3741,22 @@ msgctxt "ShuttleKaos: play games"
 msgid "Play"
 msgstr "Play"
 
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "Play {title} again with the same setup"
+msgstr "Play {title} again with the same setup"
+
 #: src/pages/shuttlekaos/labels.ts
 msgid "Play a set number of rallies. Every point counts."
 msgstr "Play a set number of rallies. Every point counts."
+
+#. Table heading for the Play again button
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "Play again"
+msgstr "Play again"
+
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "Play again with the same setup"
+msgstr "Play again with the same setup"
 
 #: src/pages/shuttlekaos/SettingsSummary.tsx
 msgid "Play as long as you like."
@@ -3842,6 +3907,8 @@ msgstr "Print shift plan"
 #: src/components/layout/SiteFooter.tsx
 #: src/pages/board/visitors/pageNames.ts
 #: src/pages/privacy/PrivacyPage.tsx
+#: src/pages/shuttlekaos/home/AboutPage.tsx
+#: src/pages/shuttlekaos/home/HomeShell.tsx
 msgid "Privacy"
 msgstr "Privacy"
 
@@ -3960,6 +4027,11 @@ msgstr "Ready for chaos?"
 #: src/pages/board/halls/HallDialogs.tsx
 msgid "Reason"
 msgstr "Reason"
+
+#. Heading for public sessions that are over, newest first
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "Recently played"
+msgstr "Recently played"
 
 #. Rankings level: one region, picked in the list next to it
 #: src/pages/shuttlekaos/rankings/RankingsPage.tsx
@@ -4128,6 +4200,7 @@ msgid "Report a concern"
 msgstr "Report a concern"
 
 #: src/pages/shuttlekaos/halls/ReportHall.tsx
+#: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Report this hall"
 msgstr "Report this hall"
 
@@ -4209,6 +4282,11 @@ msgstr "Round {number} · Court {court}"
 #: src/pages/shuttlekaos/RoundBrowser.tsx
 msgid "Round {previous}"
 msgstr "Round {previous}"
+
+#. Which round a live session is on, e.g. Round 3
+#: src/pages/shuttlekaos/PublicSessions.tsx
+msgid "Round {round}"
+msgstr "Round {round}"
 
 #. Card for a round the chosen player sat out, e.g. Round 2 · Resting
 #: src/pages/shuttlekaos/MatchGrid.tsx
@@ -4463,6 +4541,13 @@ msgstr "Session settings"
 msgid "Sessions"
 msgstr "Sessions"
 
+#. Link from a hall's photos to the list of sessions played at that hall
+#. Link from a hall's photos to the list of sessions played at that hall
+#: src/pages/shuttlekaos/halls/HallPhotos.tsx
+#: src/pages/shuttlekaos/SessionMenu.tsx
+msgid "Sessions at this hall"
+msgstr "Sessions at this hall"
+
 #: src/pages/shuttlekaos/LocationPicker.tsx
 msgid "Set location"
 msgstr "Set location"
@@ -4507,10 +4592,13 @@ msgstr "Share link"
 msgid "Share the code or QR"
 msgstr "Share the code or QR"
 
-#: src/pages/shuttlekaos/SessionMenu.tsx
-#: src/pages/shuttlekaos/ShareButton.tsx
+#: src/pages/shuttlekaos/useShareSession.ts
 msgid "Share the live scores"
 msgstr "Share the live scores"
+
+#: src/pages/shuttlekaos/useShareSession.ts
+msgid "Share the results"
+msgstr "Share the results"
 
 #: src/pages/shuttlekaos/Podium.tsx
 msgid "Shared win"
@@ -4542,6 +4630,14 @@ msgstr "Show all events"
 msgid "Show all news"
 msgstr "Show all news"
 
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "Show past sessions at all halls"
+msgstr "Show past sessions at all halls"
+
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "Show past sessions at all halls, not only {hallName}"
+msgstr "Show past sessions at all halls, not only {hallName}"
+
 #. placeholder {0}: index + 1
 #: src/pages/shuttlekaos/halls/HallPhotos.tsx
 msgid "Show photo {0}"
@@ -4550,6 +4646,11 @@ msgstr "Show photo {0}"
 #: src/pages/shuttlekaos/SessionMenu.tsx
 msgid "Show QR code"
 msgstr "Show QR code"
+
+#. placeholder {0}: place.name
+#: src/pages/shuttlekaos/home/PastSessions.tsx
+msgid "Show sessions at {0}"
+msgstr "Show sessions at {0}"
 
 #: src/pages/board/visitors/ViewsChart.tsx
 msgid "Show the numbers"
@@ -4689,10 +4790,6 @@ msgstr "Something in this session doesn't add up."
 msgid "Something missing?"
 msgstr "Something missing?"
 
-#: src/components/auth/UserMenu.tsx
-msgid "something new in ShuttleKaos"
-msgstr "something new in ShuttleKaos"
-
 #: src/components/auth/errors.ts
 #: src/pages/board/LoadError.tsx
 msgid "Something went wrong. Try again."
@@ -4730,6 +4827,11 @@ msgstr "Start"
 msgctxt "table heading"
 msgid "Start"
 msgstr "Start"
+
+#. Choice after tapping New session: set everything up from the beginning
+#: src/pages/shuttlekaos/NewSessionButton.tsx
+msgid "Start from scratch"
+msgstr "Start from scratch"
 
 #: src/pages/shuttlekaos/SetupPage.tsx
 msgid "Start now"
@@ -5684,9 +5786,16 @@ msgid "Width"
 msgstr "Width"
 
 #. Heading above the session winner
+#. Table heading: who won the session
+#: src/pages/shuttlekaos/home/PastSessions.tsx
 #: src/pages/shuttlekaos/Podium.tsx
 msgid "Winner"
 msgstr "Winner"
+
+#. Read before the name of the player who won a session
+#: src/pages/shuttlekaos/home/SessionPeople.tsx
+msgid "Winner:"
+msgstr "Winner:"
 
 #. Stats tile: sessions the player finished first
 #: src/pages/shuttlekaos/MyStats.tsx
