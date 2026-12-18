@@ -27,7 +27,7 @@ export const ProgressLine: FC<{ session: Session }> = ({ session }) => {
           value={(covered / total) * PERCENT}
           size="sm"
           radius="xl"
-          color="brand"
+          color="var(--bk-cta)"
           aria-label={t`Pairings played`}
         />
         <Text size="xs" c="dimmed" className={classes.progressText}>
@@ -42,7 +42,13 @@ export const ProgressLine: FC<{ session: Session }> = ({ session }) => {
   const done = session.rounds.filter((r) => isRoundComplete(session, r.number)).length;
   return (
     <Stack gap={4}>
-      <Progress value={(done / rounds) * PERCENT} size="sm" radius="xl" color="brand" aria-label={t`Rounds played`} />
+      <Progress
+        value={(done / rounds) * PERCENT}
+        size="sm"
+        radius="xl"
+        color="var(--bk-cta)"
+        aria-label={t`Rounds played`}
+      />
       <Text size="xs" c="dimmed" className={classes.progressText}>
         <Trans>
           {done} of {rounds} rounds played

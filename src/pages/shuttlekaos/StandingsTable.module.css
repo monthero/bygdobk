@@ -105,7 +105,7 @@
   display: block;
   margin-inline: auto;
   font-size: 18px;
-  color: var(--bk-accent-strong);
+  color: var(--bk-cta-text);
 }
 
 .name :global(.mantine-AvatarGroup-group) {

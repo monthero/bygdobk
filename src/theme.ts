@@ -1,5 +1,7 @@
 import {
   Avatar,
+  Badge,
+  Button,
   Card,
   Container,
   createTheme,
@@ -153,6 +155,42 @@ const DARK_NEUTRALS: Record<Palette, Omit<Neutrals, 'logo'> & { surface: string 
   },
 };
 
+type CtaTone = { bg: string; hover: string; ink: string; text: string };
+type Cta = { light: CtaTone; dark: CtaTone };
+
+const pastelCta = (bg: string, hover: string, ink: string, strong: string): Cta => ({
+  light: { bg, hover, ink, text: strong },
+  dark: { bg, hover, ink, text: bg },
+});
+
+const CTA: Record<Palette, Cta> = {
+  [Palette.enum.fjord]: pastelCta('#bfe264', '#afd64a', '#1c2600', '#5c7a0c'),
+  [Palette.enum.glacier]: pastelCta('#f7b84a', '#f3a92b', '#2b1c00', '#b3740a'),
+  [Palette.enum.lavender]: pastelCta('#6fdcc0', '#57cdb0', '#06261f', '#1c8a72'),
+  [Palette.enum.club]: {
+    light: { bg: '#cf3f22', hover: '#b6351b', ink: '#ffffff', text: '#b6351b' },
+    dark: { bg: '#d24426', hover: '#bd3a1f', ink: '#ffffff', text: '#ee6a4c' },
+  },
+};
+
+const CTA_VARS = {
+  root: {
+    '--button-bg': 'var(--bk-cta)',
+    '--button-hover': 'var(--bk-cta-hover)',
+    '--button-color': 'var(--bk-cta-ink)',
+  },
+};
+const NO_VARS = { root: {} };
+const PILL = { radius: 'xl' };
+const TAG = { radius: 'var(--bk-radius-tag)' };
+
+const ctaVars = ({ bg, hover, ink, text }: CtaTone) => ({
+  '--bk-cta': bg,
+  '--bk-cta-hover': hover,
+  '--bk-cta-ink': ink,
+  '--bk-cta-text': text,
+});
+
 export const PALETTE_SWATCH: Record<Palette, string> = {
   [Palette.enum.fjord]: PALETTES.fjord[3],
   [Palette.enum.club]: PALETTES.club[5],
@@ -187,8 +225,14 @@ export const HEADING_FONTS: Record<HeadingFont, FontSpec> = {
 
 const RADII: Record<Shape, MantineThemeOverride['radius']> = {
   [Shape.enum.sharp]: { xs: '0px', sm: '2px', md: '3px', lg: '4px', xl: '6px' },
-  [Shape.enum.soft]: { xs: '4px', sm: '6px', md: '12px', lg: '20px', xl: '28px' },
-  [Shape.enum.round]: { xs: '8px', sm: '14px', md: '22px', lg: '32px', xl: '999px' },
+  [Shape.enum.soft]: { xs: '2px', sm: '4px', md: '8px', lg: '12px', xl: '16px' },
+  [Shape.enum.round]: { xs: '4px', sm: '6px', md: '12px', lg: '20px', xl: '28px' },
+};
+
+const TAG_RADII: Record<Shape, string> = {
+  [Shape.enum.sharp]: '2px',
+  [Shape.enum.soft]: '4px',
+  [Shape.enum.round]: '999px',
 };
 
 const SCALES: Record<Density, number> = {
@@ -212,12 +256,20 @@ export const buildTheme = ({ palette, shape, density, width, font }: ThemeOption
     defaultRadius: 'md',
     radius: RADII[shape],
     cursorType: 'pointer',
-    other: { palette, font },
+    other: { palette, font, shape },
     components: {
       Container: Container.extend({ defaultProps: { size: 'lg', fluid: width === Width.enum.full } }),
       Card: Card.extend({ classNames: { root: surfaces.card } }),
       Tabs: Tabs.extend({ classNames: { list: surfaces.tabsList } }),
       Menu: Menu.extend({ classNames: { item: surfaces.menuItem } }),
+      Button: Button.extend({
+        defaultProps: shape === Shape.enum.round ? PILL : undefined,
+        vars: (_theme, props) => {
+          const filled = props.variant === undefined || props.variant === 'filled';
+          return filled && !props.color ? CTA_VARS : NO_VARS;
+        },
+      }),
+      Badge: Badge.extend({ defaultProps: TAG }),
       Avatar: Avatar.extend({ defaultProps: { allowedInitialsColors: INITIALS_COLORS } }),
     },
   });
@@ -282,16 +334,19 @@ export const bodyColor = (palette: Palette, scheme: 'light' | 'dark') =>
 export const cssVariablesResolver: CSSVariablesResolver = (theme) => {
   const palette = Palette.catch(Palette.enum.fjord).parse(theme.other.palette);
   const font = HeadingFont.catch(HeadingFont.enum.chakra).parse(theme.other.font);
+  const shape = Shape.catch(Shape.enum.soft).parse(theme.other.shape);
   const brand = theme.colors.brand ?? PALETTES.fjord;
   const light = LIGHT_NEUTRALS[palette];
   const dark = DARK_NEUTRALS[palette];
   const me = theme.colors[ME_COLORS[palette]] ?? theme.colors.blue;
+  const cta = CTA[palette];
   return {
     variables: {
       '--bk-font-display': HEADING_FONTS[font].family,
       '--bk-font-display-weight': HEADING_FONTS[font].weight,
       '--bk-font-display-stretch': HEADING_FONTS[font].stretch ?? '100%',
       '--bk-page-width': '1120px',
+      '--bk-radius-tag': TAG_RADII[shape],
       '--bk-header-height': '64px',
     },
     light: {
@@ -302,6 +357,7 @@ export const cssVariablesResolver: CSSVariablesResolver = (theme) => {
       '--mantine-color-anchor': brand[7],
       '--bk-surface': '#ffffff',
       '--bk-popup': '#ffffff',
+      ...ctaVars(cta.light),
       '--bk-surface-2': light.surface2,
       '--bk-border': light.border,
       '--bk-accent': brand[3],
@@ -331,6 +387,7 @@ export const cssVariablesResolver: CSSVariablesResolver = (theme) => {
       '--mantine-color-anchor': brand[3],
       '--bk-surface': dark.surface,
       '--bk-popup': mix(dark.body, '#000', 35),
+      ...ctaVars(cta.dark),
       '--bk-surface-2': dark.surface2,
       '--bk-border': dark.border,
       '--bk-accent': brand[3],

@@ -70,6 +70,7 @@
 
   &[aria-current='page'] {
     background: var(--bk-accent-soft);
+    box-shadow: inset 3px 0 0 var(--bk-cta);
     color: var(--bk-accent-strong);
     font-weight: 800;
   }
@@ -114,6 +115,11 @@
 
 .tabbar {
   composes: glass from '../glass.module.css';
+
+  --glass-edge: none;
+  --glass-border: var(--glass-line);
+  --glass-density: 94%;
+
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
@@ -121,10 +127,6 @@
   border-width: 1px 0 0;
   border-style: solid;
   border-radius: 0;
-}
-
-:root[data-mantine-color-scheme='light'] .tabbar {
-  background: color-mix(in srgb, var(--mantine-color-body) 94%, transparent);
 }
 
 .tab {
@@ -155,7 +157,8 @@
     );
     box-shadow:
       0 6px 16px color-mix(in srgb, var(--mantine-color-brand-filled) 35%, transparent),
-      inset 0 1px 0 rgb(255 255 255 / 0.25);
+      inset 0 1px 0 rgb(255 255 255 / 0.25),
+      inset 0 -3px 0 var(--bk-cta);
     color: var(--mantine-color-brand-contrast, var(--bk-accent-ink));
     font-weight: 800;
   }
@@ -204,7 +207,7 @@
   height: 58px;
   padding-inline: 18px 22px;
   box-shadow:
-    0 10px 24px color-mix(in srgb, var(--mantine-color-brand-filled) 45%, transparent),
+    0 10px 24px color-mix(in srgb, var(--bk-cta) 45%, transparent),
     0 2px 6px rgb(0 0 0 / 0.25);
 
   --watermark-size: 52px;
@@ -212,18 +215,6 @@
 
   .dock & {
     position: absolute;
-  }
-
-  :where([data-mantine-color-scheme='light']) .dock & {
-    background: var(--bk-accent-strong);
-    color: #fff;
-    box-shadow:
-      0 10px 24px color-mix(in srgb, var(--bk-accent-ink) 40%, transparent),
-      0 2px 6px rgb(0 0 0 / 0.25);
-
-    &:hover {
-      background: var(--bk-accent-ink);
-    }
   }
 
   &[aria-label] {

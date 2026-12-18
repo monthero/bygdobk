@@ -82,6 +82,10 @@
   text-decoration: none;
   transition: color 0.2s;
 
+  .nav &::after {
+    background: var(--bk-cta);
+  }
+
   &::after {
     transform: scaleX(0);
     transition:

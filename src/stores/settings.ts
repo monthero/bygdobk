@@ -126,5 +126,5 @@ const selectDesign = (s: SettingsState): Design => ({
 
 export const useDesign = (fixed: boolean): Design => {
   const chosen = useSettings(useShallow(selectDesign));
-  return fixed ? { ...DESIGN_DEFAULTS, palette: chosen.palette } : chosen;
+  return fixed ? { ...DESIGN_DEFAULTS, palette: chosen.palette, shape: chosen.shape } : chosen;
 };

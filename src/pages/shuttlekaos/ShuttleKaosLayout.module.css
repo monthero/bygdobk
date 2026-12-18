@@ -55,7 +55,7 @@
 
   :where([data-mantine-color-scheme='dark']) & {
     --kaos-me-soft: color-mix(in srgb, var(--kaos-me) 20%, transparent);
-    --kaos-field: color-mix(in srgb, var(--mantine-color-brand-9) 35%, transparent);
+    --kaos-field: rgb(255 255 255 / 0.06);
     --kaos-field-border: rgb(255 255 255 / 0.14);
   }
 

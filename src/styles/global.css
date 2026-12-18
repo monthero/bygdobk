@@ -58,6 +58,10 @@ body {
   text-transform: uppercase;
 }
 
+::selection {
+  background: color-mix(in srgb, var(--bk-cta) 45%, transparent);
+}
+
 :root {
   --bk-popup-texture: linear-gradient(180deg, color-mix(in srgb, var(--bk-accent) 7%, transparent), transparent 140px);
   --bk-popup-line: color-mix(in srgb, var(--bk-accent) 18%, var(--bk-border));

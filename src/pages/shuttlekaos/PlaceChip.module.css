@@ -4,7 +4,7 @@
   min-width: 36px;
   height: 28px;
   padding-inline: 6px;
-  border-radius: 999px;
+  border-radius: var(--bk-radius-tag);
   background: var(--kaos-field);
   box-shadow: inset 0 0 0 1px var(--kaos-field-border);
   color: var(--mantine-color-text);

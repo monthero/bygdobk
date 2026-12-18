@@ -8,6 +8,11 @@
 
 .bar {
   composes: glass from './glass.module.css';
+
+  --glass-edge: none;
+  --glass-border: var(--glass-line);
+  --glass-density: 92%;
+
   position: sticky;
   bottom: 0;
   z-index: 60;

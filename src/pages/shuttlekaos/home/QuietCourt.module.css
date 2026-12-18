@@ -1,6 +1,10 @@
 .empty {
   composes: glass from '../glass.module.css';
   composes: watermark from '../watermark.module.css';
+
+  --glass-edge: none;
+  --glass-border: var(--glass-line);
+
   display: flex;
   align-items: center;
   gap: 18px;

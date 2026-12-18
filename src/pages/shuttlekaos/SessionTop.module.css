@@ -1,5 +1,10 @@
 .top {
   composes: glass from './glass.module.css';
+
+  --glass-edge: none;
+  --glass-border: var(--glass-line);
+  --glass-density: 90%;
+
   border-width: 0 0 1px;
   border-style: solid;
   border-radius: 0;
